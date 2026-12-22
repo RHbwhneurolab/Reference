@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-21",
+  "window": "1 to 21 December (first issue catches up on the month)",
+  "lead": "Three threads today. Automated RANO classification from segmentation volumes over-calls progression after surgery (MD Anderson, AJNR). A new brain MRI benchmark finds that frontier vision-language models fail most longitudinal readings on 2D slices, and that the tooling around the model matters more than the model. Three major labs shipped models this week, all with vendor-reported numbers and no radiology image-interpretation evidence.",
+  "sections": [
+    {
+      "id": "neuro-onc",
+      "title": "Neuro-oncology imaging AI",
+      "items": [
+        {
+          "title": "Utility and limitations of machine learning tumor segmentation for automated longitudinal response assessment",
+          "source": "AJNR 47(12):3017-3024 (Kamel et al., MD Anderson)",
+          "date": "2026-12-01",
+          "url": "https://www.ajnr.org/content/47/12/3017",
+          "type": "journal",
+          "brief": "An nnU-Net trained on 4,162 pre- and post-treatment MRIs assigned RANO categories across 233 pairwise comparisons in 60 patients. Progression vs non-progression accuracy was 77.7% (sensitivity 92.1%, specificity 60.4%), and partial response accuracy was only 14.3%.",
+          "take": "A useful negative result. False progression calls came mostly from evolving resection-cavity enhancement, and the test set excluded T2/FLAIR-based and clinical progression, so real-world performance is probably worse.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Radiologists and AI each improve when shown the other's read of brain tumour MRI",
+          "source": "Nature Communications, via UCL News release",
+          "date": "2026-12-10",
+          "url": "https://www.ucl.ac.uk/news/2026/dec/ai-and-radiologists-do-best-when-each-helps-other",
+          "type": "journal",
+          "brief": "Eleven consultant radiologists predicted contrast enhancement from non-contrast MRI on 564 tumour scans from 10 datasets, with and without a deep-learning overlay. With AI, 8 of 11 readers were more accurate, read time fell by about a third, and well-calibrated readers rose from 2 to 8. The model alone was highly confident in every one of its errors.",
+          "take": "The calibration finding is the notable part. It is one tool on a surrogate task with London-only readers, and the release gives no absolute accuracy. This entry rests on the press release; the journal page could not be opened.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Gray matter changes following proton radiotherapy in IDH-mutant grade 2-3 glioma",
+          "source": "Neuro-Oncology Advances (advance article)",
+          "date": "2026-12-07",
+          "url": "https://academic.oup.com/noa/advance-article/doi/10.1093/noajnl/vdag292/9200269",
+          "type": "journal",
+          "brief": "Longitudinal volumetric MRI in 95 adults, before postoperative proton therapy and about 2.7 years later. Whole-brain gray matter fell 3.2%, with loss rising from 3.0% at 0.5 to 10 Gy to 11.7% at 50 Gy or more, about 0.37% extra loss per Gy of mean dose.",
+          "take": "Not an AI paper and there is no photon or untreated comparator, but it gives dose-response numbers for a quantitative imaging endpoint in long-surviving patients.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Automated 2HG MR spectroscopy for IDH status: vendor validation presented at SNO 2026",
+          "source": "AuntMinnie (industry news, BrainSpec)",
+          "date": "2026-12-08",
+          "url": "https://www.auntminnie.com/clinical-news/mri/news/16580725/brainspec-highlights-study-of-mr-spectroscopy-for-glioma-biomarker",
+          "type": "industry",
+          "brief": "Retrospective, pathology-blinded validation on 691 spectra from 3T Siemens scanners. The 2HG call matched IHC-confirmed IDH status in 67 of 78 mutant and 555 of 613 IDH-negative samples, roughly 86% sensitivity and 91% specificity (computed from the counts, not stated in the article).",
+          "take": "Vendor-reported conference data without peer review. The IDH-negative group includes volunteers, which inflates specificity, and IHC as the reference misses non-canonical mutations.",
+          "confidence": "verified page"
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical neuroradiology",
+      "items": [
+        {
+          "title": "Neuroimaging within an evolving stroke care paradigm: updates from the March 2026 Brain Attack Coalition meeting",
+          "source": "AJNR (early release)",
+          "date": "2026-12-17",
+          "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9476",
+          "type": "journal",
+          "brief": "Expert consensus on stroke imaging. Noncontrast CT plus CTA are treated as essential at primary stroke centers. Perfusion and MRI are strongly recommended but not required, and AI is framed as supportive.",
+          "take": "Opinion without quantitative data in the abstract. Its weight is practical: it sets a CT/CTA floor and leaves perfusion optional, which matters for network protocol and resourcing arguments.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Photon-counting vs energy-integrating CT myelography for CSF-venous fistulas",
+          "source": "AJNR (early release)",
+          "date": "2026-12-17",
+          "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9507",
+          "type": "journal",
+          "brief": "Retrospective comparison of 628 CT myelograms in 456 patients (148 photon-counting, 480 energy-integrating). Photon-counting exams had higher odds of a higher reader-confidence category (OR 1.66, 95% CI 1.17 to 2.36), but detection rates (69.6% vs 61.0%) did not differ significantly (P = .07).",
+          "take": "Large but non-randomised, with likely era and technique confounding. The endpoint is confidence, not proven yield.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Validation of automated ASPECTS software in a multireader multicase study",
+          "source": "AJNR (early release)",
+          "date": "2026-12-17",
+          "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9504",
+          "type": "journal",
+          "brief": "Eight clinicians scored 100 noncontrast CTs with confirmed MCA/ICA occlusion, unaided then aided by StrokeSENS ASPECTS. Balanced accuracy rose 5.7 points, sensitivity 9.7 points, and Fleiss kappa went from 0.323 to 0.608.",
+          "take": "Regulatory-style enriched design, and three authors are affiliated with Circle Cardiovascular Imaging. The agreement gain is the useful result. There is no evidence on treatment decisions or outcomes.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "T1w/T2w ratio for brain microstructural damage in multiple sclerosis: a multicenter study",
+          "source": "AJNR (early release)",
+          "date": "2026-12-17",
+          "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9488",
+          "type": "journal",
+          "brief": "Italian INNI network analysis of 918 people with MS and 272 controls. The ratio was lower in lesions, normal-appearing white matter and cortex, and higher in thalamus and deep gray matter, with associations to EDSS, disease duration and SDMT.",
+          "take": "Large sample from conventional sequences, but cross-sectional with mixed 3D and 2D T2 acquisition. The opposite direction in deep gray matter, probably iron, shows the ratio is not a specific myelin marker.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "CTA tortuosity index and recanalization in distal M2 thrombectomy",
+          "source": "AJNR (early release)",
+          "date": "2026-12-17",
+          "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9519",
+          "type": "journal",
+          "brief": "Retrospective cohort of 51 distal M2 thrombectomies with a tortuosity index measured on routine CTA reformats. A sagittal index of 1.19 or more was associated with less complete recanalization (39% vs 70%) and less 90-day independence (16.7% vs 72.7%).",
+          "take": "Hypothesis-generating only: 51 patients, a data-derived cutoff and no external validation. Relevant to case selection given the neutral distal-vessel trials.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Circle of Willis integrity and hemodynamic change after bypass in moyamoya disease, by 4D flow MRI",
+          "source": "AJNR (early release)",
+          "date": "2026-12-17",
+          "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9520",
+          "type": "journal",
+          "brief": "Prospective cohort of 45 consecutive patients imaged before bypass, with 43 short-term and 23 late scans. Patients with an incomplete circle showed late falls in bridge artery flow with rising pulsatility; those with a partial circle showed no significant change.",
+          "take": "Prospective, but small, with late follow-up in about half and no clinical outcome linked to the flow changes.",
+          "confidence": "verified page"
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "Imaging methodology",
+      "items": [
+        {
+          "title": "FiberField: adaptive information theory-guided neural fields for white matter microstructure",
+          "source": "arXiv 2612.22923 (eess.IV)",
+          "date": "2026-12-14",
+          "url": "https://arxiv.org/abs/2612.22923",
+          "type": "preprint",
+          "brief": "A two-stage diffusion MRI model estimates per-voxel fiber count and orientation, choosing the count by Bayesian information criterion with a neural field for spatial context, then fits microstructure per fiber. In simulation it resolved crossings at up to 10 degrees smaller separation than MRtrix3, and on HCP data intra-axonal estimates were more consistent along tracts than voxel-level fits.",
+          "take": "Validated on simulation and high-quality HCP data only. Performance on clinical-grade diffusion or in tumor and edema is untested.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Iteration- and coordinate-adaptive feature modulation for zero-shot self-supervised accelerated MRI reconstruction",
+          "source": "arXiv 2612.26168 (eess.IV)",
+          "date": "2026-12-16",
+          "url": "https://arxiv.org/abs/2612.26168",
+          "type": "preprint",
+          "brief": "A small network conditioned on spatial coordinate and unrolled-iteration index modulates the shared backbone of a scan-specific self-supervised reconstruction. The abstract claims better image quality on knee, MP-RAGE and diffusion data, and better reproducibility of fiber orientations.",
+          "take": "The abstract gives no numbers and does not address per-scan training cost. Mainly relevant to sites without large fully sampled training sets.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "0.55T MRI with deep learning reconstruction for stereotactic and functional neurosurgery: preliminary experience",
+          "source": "AJNR 47(12):3045-3052",
+          "date": "2026-12 (December issue)",
+          "url": "https://www.ajnr.org/content/47/12/3045.full",
+          "type": "journal",
+          "brief": "One healthy adult was scanned at 0.55T, 1.5T and 3.0T to tune four sequences with Deep Resolve Boost, then 10 more healthy adults were scanned at 0.55T and rated by four blinded readers. Outcome figures were behind the paywall.",
+          "take": "Feasibility only, in 11 healthy volunteers. Nothing yet on targeting accuracy, geometric distortion or surgical use.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "PET-guided assessment of amyloid clearance in Alzheimer disease patients on antiamyloid therapy",
+          "source": "AJNR 47(12):3087-3097 (Ivanidze et al.)",
+          "date": "2026-12 (December issue)",
+          "url": "https://www.ajnr.org/node/133809",
+          "type": "journal",
+          "brief": "Real-world longitudinal amyloid PET in 32 patients with early Alzheimer disease. Nearly 90% of evaluable patients reached partial or full clearance, and larger Centiloid reduction tracked with greater MMSE improvement. Clearance did not differ by APOE e4 status or ARIA occurrence.",
+          "take": "Small, uncontrolled, single cohort. The Centiloid to MMSE link is hypothesis-level at this size. The link opens the issue contents page (DOI 10.3174/ajnr.A9387).",
+          "confidence": "verified page"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "General AI",
+      "items": [
+        {
+          "title": "BrainTRACE v2: benchmarking vision-language models and tool-using agents on multi-disease, longitudinal brain MRI",
+          "source": "arXiv 2612.27086 (cs.CV)",
+          "date": "2026-12-16",
+          "url": "https://arxiv.org/abs/2612.27086",
+          "type": "preprint",
+          "brief": "A physician co-designed benchmark from 18 datasets, with 10,262 single-step questions and 35 multi-visit full readings, tested five frontier models. On 2D slices they failed more than half of the longitudinal reports and plain 3D access barely helped, while a purpose-built harness of 18 tools added 21 to 26 points of first-reading accuracy.",
+          "take": "The message that tooling matters more than the base model is plausible, but the longitudinal arm is 35 cases, the authors benchmark their own harness, there is no per-disease breakdown in the abstract, and code and data were not yet released.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
+          "source": "Anthropic (official announcement)",
+          "date": "2026-12-21",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "type": "industry",
+          "brief": "Two new models at unchanged prices, with claimed gains in coding, spatial reasoning and dense chart and document reading. Reported scores include 76.7% (Opus) and 76.1% (Sonnet) on HealthBench Professional.",
+          "take": "All numbers are vendor-reported, partly from internal evaluations, and none test radiology image interpretation. Conservative biology classifiers may block some legitimate biomedical requests.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "OpenAI launches Voyager, a gated early-access program, with the model GPT-Ada",
+          "source": "OpenAI (official announcement)",
+          "date": "2026-12-21",
+          "url": "https://openai.com/index/voyager/",
+          "type": "industry",
+          "brief": "Selected organizations get early access to emerging capabilities. Headline claims cover chip design, engineering, robotics and forecasting (14.5% lower error than consensus on 824 ForecastBench questions).",
+          "take": "Selected showcase results, mostly internal or partner-measured, with restricted access. No medical or imaging evidence.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Google releases Gemini Helium",
+          "source": "Google (blog.google)",
+          "date": "2026-12-18",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "type": "industry",
+          "brief": "A fast, lower-cost model for high-volume coding and subagent work with a 1M-token context window. It scores 86.8% vs 58.5% for its predecessor on long-context GraphWalks.",
+          "take": "A cost and efficiency tier, not a frontier advance, with mostly Google-run evaluations. The long-context gain is the part that matters for agent pipelines over large record sets.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Measuring human oversight of agent-mediated AI research",
+          "source": "OpenAI (research post)",
+          "date": "2026-12-18",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/",
+          "type": "industry",
+          "brief": "About 150,000 internal agent sessions were classified for research design decisions made by the coding agent. Such decisions grew 16-fold against an 8-fold rise in traffic, the agent disclosed just under half of them, and researchers were unsure what the agent had done 43% of the time.",
+          "take": "Single-company, classifier-based data, but rare quantitative evidence that oversight erodes as agents take on more decisions. It applies directly to agent-run imaging research analysis.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Anthropic expands safeguards on AI research",
+          "source": "Anthropic (official announcement)",
+          "date": "2026-12-18",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "type": "industry",
+          "brief": "Starting with its next Opus model, the company will block work on LLM pretraining data, tokenizers, architectures, optimizers and scaling. It also reported delaying its next major pretraining run by at least six weeks.",
+          "take": "Voluntary policy with blocks the company admits are imprecise. Non-LLM machine learning is exempt, so conventional imaging models should be unaffected, but groups training radiology language or vision-language models could be blocked in error.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Anthropic introduces Claude Conjectures, an open catalog of AI-generated biology hypotheses",
+          "source": "Anthropic (official announcement)",
+          "date": "2026-12-17",
+          "url": "https://www.anthropic.com/conjectures",
+          "type": "industry",
+          "brief": "Teams of agents mined public genomics data for about two months and produced a curated catalog of several hundred untested hypotheses. Up to $100 million in grants is offered for labs to test them, with null results to be shared.",
+          "take": "Hypothesis generation at scale, not discovery. Only four conjectures have preliminary in-house support. No imaging content.",
+          "confidence": "verified page"
+        },
+        {
+          "title": "Interpret like a radiologist: deliberative inference for medical vision-language models",
+          "source": "arXiv 2612.27418",
+          "date": "2026-12-16",
+          "url": "https://arxiv.org/abs/2612.27418",
+          "type": "preprint",
+          "brief": "RADLER spends extra computation only on findings likely to benefit and uses a prior over co-occurring findings to stop early. Across three models on abdominal CT it matched classification performance with 65 to 80% fewer refinement steps.",
+          "take": "An efficiency result, not an accuracy gain, shown only on abdominal CT classification.",
+          "confidence": "verified page"
+        }
+      ]
+    }
+  ]
+}

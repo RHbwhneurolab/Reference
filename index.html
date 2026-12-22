@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuroradiology and AI daily journal</title>
+<meta name="claude:search" content="A daily journal of new advances in AI and neuroradiology. Each dated issue lists short briefs on new papers, preprints, society news and AI releases across neuro-oncology imaging AI, clinical neuroradiology, imaging methodology and general AI, each with a critical take and a link to the source. Readers pick an issue by date, filter by section and search. Also called a research digest or literature watch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single reading column like a journal's table of contents; issue rail on top, sections as ruled blocks, each item a brief with one link out. */
+:root{
+  --paper:#f4f6f8; --surface:#ffffff; --ink:#15202b; --muted:#5b6b7a; --rule:#d5dce3;
+  --accent:#0b5c8a; --accent-soft:#e3eff6;
+  --c-onc:#8a3b6b; --c-clin:#0b5c8a; --c-meth:#2f6b4f; --c-ai:#8a5a12;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0e151c; --surface:#16202a; --ink:#e6edf3; --muted:#93a3b3; --rule:#2a3846;
+  --accent:#6bb8e0; --accent-soft:#1b2f3d;
+  --c-onc:#d48bb8; --c-clin:#6bb8e0; --c-meth:#7fc4a0; --c-ai:#e0b467; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e151c; --surface:#16202a; --ink:#e6edf3; --muted:#93a3b3; --rule:#2a3846;
+  --accent:#6bb8e0; --accent-soft:#1b2f3d;
+  --c-onc:#d48bb8; --c-clin:#6bb8e0; --c-meth:#7fc4a0; --c-ai:#e0b467; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.mast{padding:28px 0 14px;border-bottom:2px solid var(--ink)}
+.mast h1{font:600 clamp(26px,6vw,36px)/1.1 var(--display);margin:0;text-wrap:balance}
+.mast p{margin:6px 0 0;color:var(--muted);font-size:14px}
+</style>
+<header class="mast">
+  <h1>Neuroradiology and AI daily journal</h1>
+  <p>New advances in AI and neuroradiology, gathered each morning by four scout agents and one editor.</p>
+</header>
+
+<style>
+.rail{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:thin}
+.rail button{flex:none;font:500 13px var(--mono);padding:7px 11px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer}
+.rail button[aria-current="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0 4px}
+.chip{font:500 13px var(--body);padding:6px 11px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--dot)}
+#q{flex:1 1 160px;min-width:0;font:15px var(--body);padding:8px 11px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--ink)}
+</style>
+<nav class="rail" id="rail" aria-label="Issues by date"></nav>
+<div class="tools">
+  <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  <input id="q" type="search" placeholder="Search this issue" aria-label="Search this issue">
+</div>
+
+<style>
+.issue-head{padding:18px 0 4px}
+.issue-head h2{font:600 24px/1.2 var(--display);margin:0}
+.issue-head .count{font:13px var(--mono);color:var(--muted)}
+.lead{margin:10px 0 0;padding:12px 14px;background:var(--surface);border-left:3px solid var(--accent);font-size:15.5px}
+.sec{margin-top:30px}
+.sec h3{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;margin:0;padding-bottom:7px;border-bottom:1px solid var(--rule);color:var(--tone)}
+.item{padding:16px 0;border-bottom:1px solid var(--rule)}
+.item h4{font:600 19px/1.28 var(--display);margin:0;text-wrap:balance}
+.item h4 a{color:var(--ink);text-decoration:none}
+.item h4 a:hover{text-decoration:underline;text-decoration-color:var(--tone)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font:12.5px var(--mono);color:var(--muted);margin:5px 0 8px}
+.pill{border:1px solid var(--rule);border-radius:3px;padding:0 6px}
+.pill.warn{border-color:var(--c-ai);color:var(--c-ai)}
+.item p{margin:0 0 8px}
+.take{color:var(--muted);font-size:15px;padding-left:10px;border-left:2px solid var(--tone)}
+.take b{color:var(--ink);font-weight:600}
+.more{font:500 14px var(--body)}
+.empty{padding:28px 0;color:var(--muted)}
+footer{margin-top:36px;font-size:13px;color:var(--muted)}
+</style>
+<main id="issue" aria-live="polite"><p class="empty">Loading the latest issue.</p></main>
+<footer>Briefs are written by AI agents from the linked sources and can contain errors. Open the source before citing or acting on an item. Items marked "snippet only" were not verified against the full page.</footer>
+</div>
+
+<script>
+const SECTIONS={
+  "neuro-onc":{label:"Neuro-oncology AI",tone:"--c-onc"},
+  "clinical":{label:"Clinical neuroradiology",tone:"--c-clin"},
+  "methods":{label:"Imaging methodology",tone:"--c-meth"},
+  "ai":{label:"General AI",tone:"--c-ai"}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
+const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+let dates=[],current=null,day=null,off=new Set(),cache={};
+
+function drawRail(){
+  $("rail").innerHTML=dates.map(d=>`<button data-d="${d}" aria-current="${d===current}">${d}</button>`).join("");
+}
+function drawChips(){
+  $("chips").innerHTML=Object.entries(SECTIONS).map(([k,s])=>`<button class="chip" data-k="${k}" aria-pressed="${!off.has(k)}" style="--dot:var(${s.tone})"><i></i>${s.label}</button>`).join("");
+}
+function drawIssue(){
+  if(!day){$("issue").innerHTML='<p class="empty">No issue found for this date.</p>';return}
+  const q=$("q").value.trim().toLowerCase();
+  let n=0;
+  const secs=(day.sections||[]).filter(s=>!off.has(s.id)).map(s=>{
+    const tone=(SECTIONS[s.id]||{tone:"--accent"}).tone;
+    const items=(s.items||[]).filter(it=>!q||JSON.stringify(it).toLowerCase().includes(q));
+    if(!items.length)return"";
+    n+=items.length;
+    return `<section class="sec" style="--tone:var(${tone})"><h3>${esc(s.title||(SECTIONS[s.id]||{}).label||s.id)}</h3>`+items.map(it=>`
+      <article class="item">
+        <h4><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${esc(it.title)}</a></h4>
+        <div class="meta"><span>${esc(it.source)}</span><span>${esc(it.date)}</span><span class="pill">${esc(it.type)}</span>${/snippet/i.test(it.confidence||"")?'<span class="pill warn">snippet only</span>':""}</div>
+        <p>${esc(it.brief)}</p>
+        ${it.take?`<p class="take"><b>Take.</b> ${esc(it.take)}</p>`:""}
+        <a class="more" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">Read the source for the full detail</a>
+      </article>`).join("")+"</section>";
+  }).join("");
+  $("issue").innerHTML=`<div class="issue-head"><h2>${fmt(day.date)}</h2><span class="count">${n} item${n===1?"":"s"}${day.window?" · covers "+esc(day.window):""}</span>${day.lead?`<p class="lead">${esc(day.lead)}</p>`:""}</div>`+(secs||'<p class="empty">Nothing matches the current filter.</p>');
+}
+async function show(d){
+  current=d;drawRail();
+  try{day=cache[d]||(cache[d]=await (await fetch("days/"+d+".json",{cache:"no-store"})).json())}catch(e){day=null}
+  drawIssue();
+  try{history.replaceState(null,"","#d-"+d)}catch(e){location.hash="d-"+d}
+}
+$("rail").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.d)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;off.has(k)?off.delete(k):off.add(k);drawChips();drawIssue()});
+$("q").addEventListener("input",drawIssue);
+addEventListener("hashchange",()=>{const d=location.hash.replace("#d-","");if(dates.includes(d)&&d!==current)show(d)});
+(async()=>{
+  drawChips();
+  try{
+    const m=await (await fetch("manifest.json",{cache:"no-store"})).json();
+    dates=(m.dates||[]).slice().sort().reverse();
+  }catch(e){$("issue").innerHTML='<p class="empty">The issue list could not be loaded. Reload the page to try again.</p>';return}
+  const h=location.hash.replace("#d-","");
+  if(dates.length)show(dates.includes(h)?h:dates[0]);else $("issue").innerHTML='<p class="empty">No issues yet.</p>';
+})();
+</script>
+</body>
+</html>
