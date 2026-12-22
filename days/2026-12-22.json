@@ -1,0 +1,191 @@
+{
+ "date": "2026-12-22",
+ "window": "15 to 22 December (quiet pre-holiday stretch; most items are from 15 to 18 December)",
+ "lead": "A quiet pre-holiday day with little dated after 18 December. The item most relevant to response assessment is an AJNR study showing that adding T1 subtraction maps changes measured enhancing volume in minimally enhancing pediatric tumors by a median of 42%, and more than doubles it in a third of cases. Elsewhere: a candid near-negative radiomics preprint on glioblastoma epilepsy, a proposed punctate-enhancement sign for Susac syndrome, an FDA clearance for eight-finding head CT triage with no public performance data, and an unverified AI-generated claim of a proof of a Millennium Prize problem.",
+ "sections": [
+  {
+   "id": "neuro-onc",
+   "title": "Neuro-oncology imaging AI",
+   "items": [
+    {
+     "title": "Quantitative impact of T1 subtraction maps on enhancing component delineation and measured volumes in minimally enhancing pediatric brain tumors",
+     "source": "AJNR (online early)",
+     "date": "2026-12-17",
+     "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9497",
+     "type": "journal",
+     "brief": "Two pediatric neuroradiologists segmented the enhancing component by consensus in 20 treatment-naive, mildly enhancing pediatric tumors from the Children's Brain Tumor Network, first on pre- and postcontrast T1 alone and then with coregistered subtraction maps. Enhancing volume was larger with subtraction in every case (median 3917 to 9222 mm3, P<.001; median increase 41.9%, range 0.8% to 1143%) and more than doubled in 7 of 20.",
+     "take": "Small, fixed reading order (without, then with subtraction), and no pathologic or outcome reference, so it shows that subtraction changes the measurement, not that the larger volume is more correct. Still directly relevant to RAPNO/RANO volumetric thresholds and to the ground-truth labels used to train segmentation models; full text was not read.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "Imaging and clinical features associated with epilepsy in glioblastoma: an exploratory consensus feature-selection analysis",
+     "source": "medRxiv",
+     "date": "2026-12-15",
+     "url": "https://www.medrxiv.org/content/10.64898/2026.12.11.26370244v1",
+     "type": "preprint",
+     "brief": "Preoperative MRI from 176 glioblastoma patients (107 with epilepsy) was segmented by fusing four BraTS algorithms, and 952 morphologic, location, radiomic and clinical features were screened, keeping only those selected by correlation, logistic regression and XGBoost/SHAP together. Two features survived (smaller enhancing volume and one texture feature of the enhancing tissue), both weak (|r| at most 0.29), and in 57% of 1,000 random 80% subsamples no feature passed FDR correction.",
+     "take": "Not peer reviewed, single-centre and retrospective, with a threshold relaxed post hoc. Its value is as an honest near-negative result showing that radiomic markers of tumor-related epilepsy are unstable, not as a predictor.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "The effect of white matter disruption by brain metastases on neurological deficits and survival",
+     "source": "medRxiv",
+     "date": "2026-12-16",
+     "url": "https://www.medrxiv.org/content/10.64898/2026.12.13.26370378v3",
+     "type": "preprint",
+     "brief": "Metastasis masks from 904 radiosurgery patients in the public NYUMets and PROTEAS datasets were mapped onto a normative structural connectome to score disruption of 80 white matter tracts. Corticospinal tract disruption carried a volume-adjusted risk ratio of 3.39 (95% CI 2.26 to 5.07) for motor deficit and was the only tract linked to survival (median 21.4 vs 37.4 months; adjusted HR 1.48, 95% CI 1.16 to 1.88).",
+     "take": "Not peer reviewed and not an AI study (lesion-network mapping with regression). It uses a normative rather than patient-specific connectome, and survival models adjusted only for age and lesion volume, so confounding by systemic disease and histology is likely.",
+     "confidence": "verified page"
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical neuroradiology",
+   "items": [
+    {
+     "title": "Atrial fibrillation and atherosclerotic intraplaque hemorrhage: a vessel wall MRI study",
+     "source": "AJNR (accepted manuscript)",
+     "date": "2026-12-18",
+     "url": "https://www.ajnr.org/content/early/2026/12/18/ajnr.A9771",
+     "type": "journal",
+     "brief": "Retrospective review of 805 consecutive post-stroke patients with 3D pre- and postcontrast head and neck vessel wall MRI, scored by three blinded readers. AF was present in 24.8% and intraplaque hemorrhage in 15.7%; AF was independently associated with hemorrhage (OR 1.93, 95% CI 1.19 to 3.12), more strongly in the 455 antithrombotic-naive patients (OR 3.68, 95% CI 1.75 to 7.66).",
+     "take": "Argues against stopping the etiologic work-up once AF is found, but the design is retrospective, the association lost significance after adjusting for calcified segments (OR 1.63, 95% CI 0.98 to 2.68), and causality cannot be inferred. Abstract only.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "Spotted white matter enhancement in Susac syndrome: a potential new MRI diagnostic sign",
+     "source": "AJNR (accepted manuscript)",
+     "date": "2026-12-21",
+     "url": "https://www.ajnr.org/content/early/2026/12/21/ajnr.A9769",
+     "type": "journal",
+     "brief": "French multicenter case-control study: two blinded readers assessed 3D postcontrast T1 MIP images in 23 Susac patients and 25 MS controls. Punctate white matter enhancement was seen in 12 of 23 Susac cases and 0 of 25 MS cases (sensitivity 52.2%, specificity 100%, kappa 0.83).",
+     "take": "Cheap to look for on MIPs, but with 25 controls the lower confidence bound on specificity is about 86%, and it was tested only against MS, not against vasculitis, CLIPPERS, lymphoma or other causes of punctate enhancement. No independent validation yet.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "A deep learning model for accurate estimation of patient age from routine clinical non-contrast head CT",
+     "source": "AJNR (accepted manuscript)",
+     "date": "2026-12-18",
+     "url": "https://www.ajnr.org/content/early/2026/12/18/ajnr.A9770",
+     "type": "journal",
+     "brief": "A single-institution model trained on 5,861 routine head CTs was tested on 1,713 internal exams and 683 external exams from a public hemorrhage dataset. Mean absolute error was 3.72 years internally and 5.71 years externally (5.17 after offset calibration); the predicted age gap rose with reported volume loss and microvascular change.",
+     "take": "Skull and face input alone predicted age better than brain alone (MAE 4.25 vs 4.86 years), so the 'brain age' signal is partly bone. The external error jump and need for recalibration show site dependence, and there is no outcome linkage.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "Acute-phase T2-FLAIR radiomics in acute carbon monoxide poisoning: deep white matter vulnerability and prediction of delayed encephalopathy",
+     "source": "AJNR (online early, open access)",
+     "date": "2026-12-17",
+     "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9479",
+     "type": "journal",
+     "brief": "Single-center retrospective study: of 786 adults with acute CO poisoning, 201 had acute-phase FLAIR and were split 140/61 to train and test a stacked radiomics model for delayed encephalopathy. Test AUROC was 0.876 (sensitivity 0.80, specificity 0.84), driven mostly by deep white matter texture features.",
+     "take": "The gain over clinical plus visual MRI assessment (AUROC 0.680 to 0.830) was not statistically significant (P = .10) in a 61-patient test set, MRI was obtained selectively, and the 44.3% event rate points to a severe referral population. The authors restrict the nomogram to research use.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "Sex differences in non-acute subdural hematoma: presentation, comorbidities, treatment utilization, and clinical outcomes",
+     "source": "AJNR (accepted manuscript)",
+     "date": "2026-12-18",
+     "url": "https://www.ajnr.org/content/early/2026/12/18/ajnr.A9767",
+     "type": "journal",
+     "brief": "Propensity-matched analysis of two databases (44,759 newly diagnosed non-acute SDH in TriNetX; 35,148 surgically treated in the Nationwide Readmissions Database). Women had surgery within 6 months less often (11.6% vs 15.7%) and received middle meningeal artery embolization less often (4.8% vs 6.2%); sex did not modify the embolization effect (interaction P = .45).",
+     "take": "Administrative coding data with no imaging variables (thickness, midline shift, membranes), so residual confounding could explain the treatment gap. Relevant mainly to embolization referral patterns.",
+     "confidence": "verified page"
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Imaging methodology",
+   "items": [
+    {
+     "title": "Superior visualization of intracavernous cranial nerves with 3D T1 VIBE compared with MPRAGE in patients with neuro-ophthalmic symptoms",
+     "source": "AJNR (online early)",
+     "date": "2026-12-17",
+     "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9482",
+     "type": "journal",
+     "brief": "Retrospective comparison of contrast-enhanced, fat-suppressed coronal 3D T1 VIBE and MPRAGE in 54 neuro-ophthalmic MRI exams, rated by one neuroradiologist and two residents. VIBE showed the full intracavernous course far more often: CN III 96-98% vs 69-74%, V1 65-70% vs 6-9%, CN VI 70-78% vs 19-22% (all P<.001).",
+     "take": "Single-center, one attending reader, one vendor's sequence, and visibility rather than lesion detection as the endpoint. It still supports a gradient-echo sequence without inversion preparation over MPRAGE for postcontrast cavernous sinus protocols.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "FDA clears multi-finding AI triage software for head and chest CT",
+     "source": "Diagnostic Imaging (trade news)",
+     "date": "2026-12-15",
+     "url": "https://www.diagnosticimaging.com/view/fda-new-ai-software-head-chest-ct-triage",
+     "type": "industry",
+     "brief": "a2z Radiology AI received 510(k) clearance for two CT triage products usable on contrast and non-contrast scans. The head product flags eight findings: subdural, subarachnoid, intraventricular and intraparenchymal hemorrhage, midline shift, obstructive hydrocephalus, orbital fracture and pneumocephalus.",
+     "take": "A regulatory event only: the report gives no sensitivity, specificity or validation cohort, and the FDA summary was not located. Multi-finding worklist triage cannot be judged until that or a peer-reviewed validation is available.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "Ultra-high-resolution NeuroEXPLORER FDG PET/CT reveals ophthalmic artery inflammation in giant cell arteritis",
+     "source": "Journal of Nuclear Medicine (illustrated post, online early)",
+     "date": "2026-12-17",
+     "url": "https://jnm.snmjournals.org/content/early/2026/12/17/jnumed.126.273726",
+     "type": "journal",
+     "brief": "An image-led report using the brain-dedicated NeuroEXPLORER PET/CT with FDG in giant cell arteritis, with the title reporting visible ophthalmic artery wall uptake. Only the opening of the abstract was accessible, so patient numbers and uptake values are unconfirmed.",
+     "take": "An illustration, not a study. Relevant as a demonstration that next-generation brain PET can resolve small cranial vessel walls; no diagnostic accuracy is implied.",
+     "confidence": "verified page"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "General AI",
+   "items": [
+    {
+     "title": "OpenAI posts AI-generated manuscripts claiming a proof of the Birch and Swinnerton-Dyer rank conjecture over Q",
+     "source": "OpenAI (public math repository on GitHub)",
+     "date": "2026-12-19",
+     "url": "https://github.com/openai/math/blob/main/history.md",
+     "type": "preprint",
+     "brief": "OpenAI's public math repository added four manuscripts on 19 December, headed by a claimed proof that rank equals the order of vanishing of the L-function for every elliptic curve over the rationals. Secondary coverage describes the main paper as roughly 900 pages, credited to an unreleased internal model, with partial Lean 4 files.",
+     "take": "An unreviewed claim: no independent mathematician or complete machine check has confirmed it, and the length, authorship and Lean status come from secondary reporting, not the repository entry. Worth watching as a test of whether AI-generated results at this scale can be verified at all.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "Meta releases Muse Glimmer 1.5, a 30B open-weight multimodal model with 1M-token context",
+     "source": "Meta (research blog)",
+     "date": "2026-12-18",
+     "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+     "type": "industry",
+     "brief": "Meta released a 30-billion-parameter model under Apache 2.0 that takes text, image and video input, with quantized variants; Meta says 32 GB of RAM holds a million tokens of context. Vendor-reported scores include DeepSWE v1.1 74.1 and OSWorld v2.1 32.1, both ahead of a comparable open model chosen by Meta.",
+     "take": "All benchmarks are vendor-reported and none are medical. The practical point is an Apache-licensed, video-capable model that can run on premises, which matters for PHI-constrained imaging research where cloud APIs are not an option.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "Mistral 5 Flash and Nano: open-weight mixture-of-experts previews",
+     "source": "Mistral AI",
+     "date": "2026-12-17",
+     "url": "https://mistral.ai/news/mistral-5/",
+     "type": "industry",
+     "brief": "Mistral opened its Mistral 5 family with two preview models, Nano (95B total, 7B active parameters) and Flash (422B total, 24B active), with weights published. Vendor-reported Artificial Analysis Intelligence Index scores are 40.4 (Flash) and 35.6 (Nano).",
+     "take": "The licence is a modified MIT with revenue-based restrictions, not unrestricted open source, and comparisons are against open models chosen by the vendor. Mainly of interest as a European, self-hostable option.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "Gemini Titanium: Google's access-gated cyber-defense model",
+     "source": "Google",
+     "date": "2026-12-16",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "type": "industry",
+     "brief": "Google announced a cybersecurity-specialised model restricted to vetted critical-infrastructure operators, allied governments and authorised security researchers. Vendor-reported figures include 92.2% pass@1 on SEC-bench Pro and 140 previously unknown Chromium vulnerabilities found.",
+     "take": "All numbers are Google's own and the model is not available for outside evaluation. The relevance for hospitals is indirect: AI vulnerability discovery at this level raises the bar for patching PACS and device software.",
+     "confidence": "verified page"
+    },
+    {
+     "title": "OpenAI and Etched: models write inference kernels for an unfamiliar chip",
+     "source": "OpenAI",
+     "date": "2026-12-18",
+     "url": "https://openai.com/index/faster-inference-with-etched/",
+     "type": "industry",
+     "brief": "OpenAI and Etched had OpenAI models write and tune inference software for Etched's chip architecture from its documentation alone. Vendor-reported results include an attention kernel built from scratch to 97% of the theoretical ceiling in 28 hours and 14.2% more prefill throughput per chip than an engineer-tuned baseline.",
+     "take": "Self-described early results with no independent replication, and correctness judged only by output-similarity metrics. Relevance to practice is indirect (cheaper inference), but it is a concrete data point on AI doing AI-infrastructure engineering.",
+     "confidence": "verified page"
+    }
+   ]
+  }
+ ]
+}
