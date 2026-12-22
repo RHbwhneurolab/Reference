@@ -2,6 +2,204 @@
  "date": "2026-12-22",
  "window": "15 to 22 December (quiet pre-holiday stretch; most items are from 15 to 18 December)",
  "lead": "A quiet pre-holiday day with little dated after 18 December. The item most relevant to response assessment is an AJNR study showing that adding T1 subtraction maps changes measured enhancing volume in minimally enhancing pediatric tumors by a median of 42%, and more than doubles it in a third of cases. Elsewhere: a candid near-negative radiomics preprint on glioblastoma epilepsy, a proposed punctate-enhancement sign for Susac syndrome, an FDA clearance for eight-finding head CT triage with no public performance data, and an unverified AI-generated claim of a proof of a Millennium Prize problem.",
+ "deep": [
+  {
+   "beat": "Neuroradiology",
+   "title": "How much does a T1 subtraction map change the enhancing tumor you measure?",
+   "status": "Peer-reviewed, 20 cases; read from the abstract",
+   "summary": "A study from Children's Hospital of Philadelphia in AJNR found that adding a pre- and postcontrast T1 subtraction map enlarged the segmented enhancing volume in all 20 mildly enhancing pediatric tumors, by a median of 42% per case. That is the size of the 40% volumetric threshold for progression. The study shows that subtraction changes the measurement. It does not show that the added volume is tumor, and neither RANO 2.0 nor the RAPNO criteria say whether to use it.",
+   "sections": [
+    {
+     "heading": "What the study did",
+     "text": "Bagheri and colleagues took 20 treatment-naive, mildly enhancing tumors from the Children's Brain Tumor Network. Two pediatric neuroradiologists segmented the enhancing component by consensus, first on pre- and postcontrast T1 and then again with a coregistered subtraction map. The volume grew in every case: median per-case increase 41.9%, range 0.8% to 1143%, more than doubled in 7 of 20. The group median went from 3917 to 9222 mm3.\n\nThe design limits what follows from this. The reading order was fixed, the same readers did both passes, and there is no reference standard: no histology, perfusion or outcome. The abstract mentions no intensity normalization before subtraction. The full text is behind a subscription and was not read, so tumor types, field strength and 2D versus 3D acquisition are not known here."
+    },
+    {
+     "heading": "How a subtraction map works, and how it fails",
+     "text": "MR signal intensity has no fixed scale, so enhancement is judged by comparing two images by eye. A subtraction map does the comparison voxel by voxel: register the precontrast T1 to the postcontrast T1, bring both to a common intensity scale, subtract, and keep the positive differences. The UCLA recipe (Ellingson, Radiology 2014) used a 12-parameter linear registration, divided each image by the standard deviation of whole-brain intensity, and kept positive voxels inside the FLAIR abnormality; contrast-to-noise ratio rose 56%. The Medical College of Wisconsin version, delta T1 (Schmainda, AJNR 2019), standardizes intensities with a trained piecewise-linear mapping and applies a fixed threshold.\n\nThe gain is twofold: intrinsic T1 shortening from blood products, melanin or calcification drops out, and faint enhancement becomes visible. The failure modes are as specific. Pre- and postcontrast images must share sequence, parameters and receiver gain; in ACRIN 6677 only 83 of 105 datasets had matched pairs. Without normalization there is no true zero: normal white matter differs between pre- and postcontrast images depending on echo time, injection timing and sequence type, so non-enhancing tissue can read as positive."
+    },
+    {
+     "heading": "What earlier work established",
+     "text": "The key adult study is Ellingson's analysis of the BRAIN trial: 160 patients with recurrent glioblastoma on bevacizumab. Subtraction volumes were about 30% larger than conventional segmentation at baseline (22.35 versus 17.14 cm3). In about one patient in five they were smaller, because T1-bright blood products had been counted as enhancement. Change in volume stratified progression-free survival only on subtraction, and the area under the ROC curve for 12-month survival was 0.69 against 0.60. These are modest values, and the survival evidence comes from one group; no independent replication was found.\n\nSchmainda's independent delta T1 analysis of ACRIN 6677 agreed with adjudicated central reads on progression in 100% of cases at week 8 and 73.7% at week 16.\n\nIn children the main precedent is Conway's 2014 series of 61 diffuse intrinsic pontine gliomas: 10 (16%) showed enhancement only on subtraction, and those regions had higher blood volume than non-enhancing tumor."
+    },
+    {
+     "heading": "Where the response criteria stand",
+     "text": "The 2015 Brain Tumor Imaging Protocol requires parameter-matched pre- and postcontrast 3D T1, partly so that subtraction is possible. The 2017 modified RANO criteria went further, recommending that enhancing tumor be measured on subtraction maps and setting volumetric thresholds of a 65% decrease for response and a 40% increase for progression. These are the spherical equivalents of the familiar 50% and 25% changes in area.\n\nRANO 2.0 (2023) kept those thresholds as an option, with 2D measurement still primary, but its main text does not mention subtraction. The RAPNO papers for pediatric low-grade glioma and for pontine glioma (2020) do not mention it either. They rest on T2 and FLAIR, and the low-grade paper says a change in enhancement alone should not define response. For low-grade and pontine tumors the enhancing component is therefore a secondary measurement by design."
+    },
+    {
+     "heading": "What a 42% shift means in practice",
+     "text": "A gain applied uniformly at every visit cancels out of a percentage change. The risk is inconsistency. Take a stable tumor read without subtraction at baseline and with it at follow-up: at the study's median it measures 42% larger, past the 40% line for progression. In the other direction, a true 65% decrease would read as roughly 50% and miss partial response. The gain is also far from uniform, from under 1% to more than tenfold, so it will not cancel even with consistent use if treatment alters how conspicuous the enhancement is.\n\nWhether the added volume is tumor remains open. The same group's 2024 review in Neuro-Oncology shows a mildly enhancing tumor whose subtraction signal could not be told apart from adjacent normal tissue. The evidence on thresholds is itself thin: in the PNOC-001 low-grade glioma trial, volume classified progression better than 2D area (AUC 0.96 versus 0.78), and increases of 15% to 25% already gave about 80% sensitivity."
+    },
+    {
+     "heading": "For segmentation models, and what to watch",
+     "text": "The enhancing-tumor label does not mean the same thing across training sets. The BraTS-PEDs paper, from the same Philadelphia group, describes annotation from the four standard sequences and does not mention subtraction images. The 2024 BraTS post-treatment glioma challenge did give annotators a subtraction image. A model trained on one convention and evaluated on the other inherits a systematic offset in enhancing volume, largest in exactly the faintly enhancing tumors where it matters.\n\nFor reporting and for trials, the practical step is to state whether subtraction was used and to hold that constant across time points and sites.\n\nThree things would settle more: a study that tests the added volume against perfusion or histology; inter-reader agreement with and without subtraction, which this study did not measure; and RAPNO volumetric criteria that say how enhancement is to be delineated."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Quantitative impact of T1 subtraction maps on enhancing component delineation and measured volumes in minimally enhancing pediatric brain tumors",
+     "source": "AJNR, Bagheri et al. (abstract only)",
+     "date": "17 Dec 2026",
+     "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9497"
+    },
+    {
+     "title": "Recurrent glioblastoma treated with bevacizumab: contrast-enhanced T1-weighted subtraction maps improve tumor delineation and aid prediction of survival",
+     "source": "Radiology, Ellingson et al.",
+     "date": "2014",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4263651/"
+    },
+    {
+     "title": "Quantitative delta T1 (dT1) as a replacement for adjudicated central reader analysis of contrast-enhancing tumor burden",
+     "source": "AJNR, Schmainda et al.",
+     "date": "2019",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6620020/"
+    },
+    {
+     "title": "Consensus recommendations for a standardized Brain Tumor Imaging Protocol in clinical trials",
+     "source": "Neuro-Oncology, Ellingson et al.",
+     "date": "2015",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4588759/"
+    },
+    {
+     "title": "Modified criteria for radiographic response assessment in glioblastoma clinical trials",
+     "source": "Neurotherapeutics, Ellingson, Wen and Cloughesy",
+     "date": "2017",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5398984/"
+    },
+    {
+     "title": "RANO 2.0: update to the Response Assessment in Neuro-Oncology criteria for high- and low-grade gliomas in adults",
+     "source": "Journal of Clinical Oncology, Wen et al.",
+     "date": "2023",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10860967/"
+    },
+    {
+     "title": "Response assessment in paediatric low-grade glioma: recommendations from the RAPNO working group",
+     "source": "Lancet Oncology, Fangusaro et al.",
+     "date": "2020",
+     "url": "https://doi.org/10.1016/S1470-2045(20)30064-4"
+    },
+    {
+     "title": "Towards consistency in pediatric brain tumor measurements: challenges, solutions, and the role of artificial intelligence-based segmentation",
+     "source": "Neuro-Oncology, Familiar et al.",
+     "date": "2024",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11376457/"
+    },
+    {
+     "title": "\"Occult\" post-contrast signal enhancement in pediatric diffuse intrinsic pontine glioma is the MRI marker of angiogenesis?",
+     "source": "Neuroradiology, Conway et al.",
+     "date": "2014",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4249726/"
+    },
+    {
+     "title": "Comparison of volumetric and 2D-based response methods in the PNOC-001 pediatric low-grade glioma clinical trial",
+     "source": "Neuro-Oncology Advances, von Reppert et al.",
+     "date": "2023",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10785766/"
+    },
+    {
+     "title": "The Brain Tumor Segmentation (BraTS) Challenge 2023: focus on pediatrics (BraTS-PEDs)",
+     "source": "arXiv 2305.17033, Fathi Kazerooni et al.",
+     "date": "version of 23 May 2024",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10246083/"
+    },
+    {
+     "title": "The 2024 Brain Tumor Segmentation (BraTS) Challenge: glioma segmentation on post-treatment MRI",
+     "source": "arXiv 2405.18368, de Verdier et al.",
+     "date": "28 May 2024",
+     "url": "https://arxiv.org/abs/2405.18368"
+    }
+   ]
+  },
+  {
+   "beat": "AI",
+   "title": "Did a Zhejiang PhD student solve JEPA?",
+   "status": "Unverified claim",
+   "summary": "On 13 December Junhan Sun, a first-year PhD student at Zhejiang University, posted that he had \"completely solved JEPA\". Nine days later nothing tied to that post has been released. What can be checked is two earlier preprints from his group, which fix one training failure in small simulated control tasks.",
+   "sections": [
+    {
+     "heading": "What was claimed",
+     "text": "Sun's post on X, as relayed by Huxiu and several English-language outlets, said he had completely solved JEPA, that a multimodal era was coming, and that he would open-source the work. It named no model, benchmark or release date, and was reported to have passed 12 million views within four days. Yann LeCun, who proposed JEPA, answered with an eyes emoji and is reported to have added that results will tell and that the road from a paper to a technology takes years. Chinese headlines read this as endorsement; the replies as reported are non-committal.\n\nAs of 22 December a tracker that checks Sun's publication list and his group's repositories found no new paper, code, weights or demonstration."
+    },
+    {
+     "heading": "Background: what JEPA is and why collapse is its central problem",
+     "text": "A joint-embedding predictive architecture, proposed by LeCun in 2022, learns by predicting the representation of a hidden part of the input from a visible part, instead of reconstructing pixels. Meta's I-JEPA (2023) and V-JEPA 2 (2025) applied it to images and video, the latter to robot planning.\n\nThe weakness is that the model sets its own target. The cheapest way to predict perfectly is to output the same vector for every input, which carries no information. This is representation collapse. It was long held off with tuning-sensitive devices: a slow-moving teacher network, stop-gradient, variance penalties. LeJEPA (November 2025) proposed a principled regularizer, SIGReg, and LeWorldModel (March 2026; NeurIPS 2026) used it to train a world model of about 15 million parameters directly from pixels."
+    },
+    {
+     "heading": "What the evidence shows",
+     "text": "The checkable work is two arXiv preprints with public code and checkpoints. SADL (16 November; revised 17 December) argues that a well-behaved projector output can hide an encoder that is collapsing underneath, and adds a penalty on the encoder that switches on only when its between-sample variation falls too low. In the authors' runs the LeWorldModel baseline collapsed in 5 of 10 random seeds, and in none with SADL. INTACT (July) trains a world model to turn a goal image into an action plan without search, and reports about 95.6% success on four simulated control tasks after one epoch, plus one real-robot task at 24 of 40 trials.\n\nThe limits are plain. The numbers are self-reported, from four small simulated tasks, three to ten seeds, and models of about 18 million parameters. The headline jump from 28.2% to 95.6% is measured after a single epoch, so it speaks to speed and stability early in training. On small image benchmarks the gains were small. No independent reproduction of the headline numbers was found."
+    },
+    {
+     "heading": "What critics say",
+     "text": "JEPA is a family of architectures and a research program, so \"solved\" has no defined meaning. Preventing collapse is one link. Planning over long horizons, contact-rich manipulation and grounding in language are separate open problems, and the post's multimodal claim has nothing public behind it.\n\nAvoiding collapse also does not guarantee a useful representation. A single-author preprint by Tianhao Chen (16 December, not peer reviewed) constructs cases in which every optimum of the JEPA and LeJEPA objectives discards most task-relevant information, and includes a counterexample aimed at SADL.\n\nSome coverage described a Tianjin University robot demonstration (Roll-JEPA) as a reproduction of Sun's model. It is a separate project, and its repository does not mention his work."
+    },
+    {
+     "heading": "Why it matters for neuroimaging, and what to watch",
+     "text": "JEPA-style pretraining is already in use in this field: NeuroVFM (Nature Medicine, 2026) was trained on 5.24 million clinical MRI and CT volumes, and Brain-JEPA on resting-state fMRI. Head-to-head evidence is mixed. A controlled brain MRI comparison (Ergün and colleagues, preprint) found masked autoencoders ahead of a baseline JEPA, with fine-tuned AUC for Alzheimer's detection on ADNI of 0.866 against 0.759, and found JEPA more sensitive to hyperparameters. The large single-institution models report the reverse.\n\nA dependable anti-collapse fix would matter most where that sensitivity bites: medium-sized medical datasets with little room for tuning. SADL has not been tested on medical images.\n\nWatch for three things: the promised release with a paper, an independent reproduction of the seed result on larger encoders, and a first trial on 3D medical pretraining."
+    }
+   ],
+   "sources": [
+    {
+     "title": "SADL: On the Demand-Supply Geometry of Representation Collapse",
+     "source": "arXiv 2611.21596, Sun et al.",
+     "date": "16 Nov 2026, revised 17 Dec 2026",
+     "url": "https://arxiv.org/abs/2611.21596"
+    },
+    {
+     "title": "INTACT: Isomorphic Intent-to-Action Learning for Search-Free World Models",
+     "source": "arXiv 2607.26056, Sun et al.",
+     "date": "28 Jul 2026, revised 3 Dec 2026",
+     "url": "https://arxiv.org/abs/2607.26056"
+    },
+    {
+     "title": "Official SADL code and checkpoints",
+     "source": "GitHub, zju3dv",
+     "date": "last commit 18 Dec 2026",
+     "url": "https://github.com/zju3dv/SADL"
+    },
+    {
+     "title": "Why JEPA and LeJEPA Can Fail at Every Global Optimum: A Mathematical Impossibility Result for Predictive Representation Learning",
+     "source": "arXiv 2612.26987, Tianhao Chen",
+     "date": "16 Dec 2026",
+     "url": "https://arxiv.org/abs/2612.26987"
+    },
+    {
+     "title": "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+     "source": "arXiv 2603.19312, Maes et al.",
+     "date": "13 Mar 2026",
+     "url": "https://arxiv.org/abs/2603.19312"
+    },
+    {
+     "title": "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics",
+     "source": "arXiv 2511.08544, Balestriero and LeCun",
+     "date": "11 Nov 2025",
+     "url": "https://arxiv.org/abs/2511.08544"
+    },
+    {
+     "title": "Explainer on the claim and LeCun's replies (in Chinese)",
+     "source": "Huxiu, Miao Zhengqing",
+     "date": "19 Dec 2026",
+     "url": "https://m.huxiu.com/article/4914795.html"
+    },
+    {
+     "title": "Did Junhan Sun Solve JEPA? Code and Replication Status",
+     "source": "JEPA.fyi, an anonymous tracker",
+     "date": "updated 22 Dec 2026",
+     "url": "https://jepa.fyi/pulse/solved-jepa-tracker/"
+    },
+    {
+     "title": "Health system learning enables generalist neuroimaging models (NeuroVFM)",
+     "source": "Nature Medicine; arXiv 2511.18640, Kondepudi et al.",
+     "date": "2026",
+     "url": "https://arxiv.org/abs/2511.18640"
+    },
+    {
+     "title": "Masked and Predictive Self-Supervised Pretraining for Brain MRI: Effects of Objective Design on Disease Detection",
+     "source": "arXiv 2606.13315, Ergün et al.",
+     "date": "11 Jun 2026",
+     "url": "https://arxiv.org/abs/2606.13315"
+    }
+   ]
+  }
+ ],
  "sections": [
   {
    "id": "neuro-onc",
@@ -14,8 +212,29 @@
      "url": "https://www.ajnr.org/content/early/2026/12/17/ajnr.A9497",
      "type": "journal",
      "brief": "Two pediatric neuroradiologists segmented the enhancing component by consensus in 20 treatment-naive, mildly enhancing pediatric tumors from the Children's Brain Tumor Network, first on pre- and postcontrast T1 alone and then with coregistered subtraction maps. Enhancing volume was larger with subtraction in every case (median 3917 to 9222 mm3, P<.001; median increase 41.9%, range 0.8% to 1143%) and more than doubled in 7 of 20.",
-     "take": "Small, fixed reading order (without, then with subtraction), and no pathologic or outcome reference, so it shows that subtraction changes the measurement, not that the larger volume is more correct. Still directly relevant to RAPNO/RANO volumetric thresholds and to the ground-truth labels used to train segmentation models; full text was not read.",
-     "confidence": "verified page"
+     "context": "A subtraction map is the voxel-by-voxel difference between coregistered post- and precontrast T1 images, ideally after both are brought to a common intensity scale. It removes intrinsic T1 brightness and makes faint enhancement visible, but without normalization non-enhancing tissue can read as positive. In adults, Ellingson and colleagues found subtraction volumes about 30% larger than conventional segmentation in 160 patients with recurrent glioblastoma; in children, Conway and colleagues saw enhancement only on subtraction in 16% of pontine gliomas. RANO 2.0 does not say whether to use it.",
+     "refs": [
+      {
+       "title": "Recurrent glioblastoma treated with bevacizumab: contrast-enhanced T1-weighted subtraction maps improve tumor delineation and aid prediction of survival",
+       "source": "Radiology, Ellingson et al.",
+       "date": "2014",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4263651/"
+      },
+      {
+       "title": "\"Occult\" post-contrast signal enhancement in pediatric diffuse intrinsic pontine glioma is the MRI marker of angiogenesis?",
+       "source": "Neuroradiology, Conway et al.",
+       "date": "2014",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4249726/"
+      },
+      {
+       "title": "RANO 2.0: update to the Response Assessment in Neuro-Oncology criteria for high- and low-grade gliomas in adults",
+       "source": "Journal of Clinical Oncology, Wen et al.",
+       "date": "2023",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10860967/"
+      }
+     ],
+     "take": "Small, fixed reading order (without, then with subtraction), and no pathologic, perfusion or outcome reference, so it shows that subtraction changes the measurement, not that the larger volume is more correct. The median shift equals the 40% volumetric threshold for progression, so mixing assisted and unassisted reads across visits, sites or training labels would matter; see today's deep dive.",
+     "confidence": "abstract only"
     },
     {
      "title": "Imaging and clinical features associated with epilepsy in glioblastoma: an exploratory consensus feature-selection analysis",
@@ -135,6 +354,16 @@
    "id": "ai",
    "title": "General AI",
    "items": [
+    {
+     "title": "Claim to have \"completely solved JEPA\" is still unbacked nine days on",
+     "source": "X post by Junhan Sun (Zhejiang University); arXiv preprints SADL and INTACT",
+     "date": "13 to 22 Dec 2026",
+     "url": "https://arxiv.org/abs/2611.21596",
+     "type": "preprint",
+     "brief": "A first-year PhD student's 13 December post that he had completely solved JEPA drew millions of views and a non-committal reply from Yann LeCun, but no paper, code or weights tied to it have appeared. The group's earlier SADL preprint does report a real, narrow result: with its added penalty none of 10 training runs of a small simulated world model collapsed, against 5 of 10 without it.",
+     "take": "Treat it as one fix for one failure mode, self-reported on four simulated tasks, and not as a solved architecture; see today's deep dive.",
+     "confidence": "verified page"
+    },
     {
      "title": "OpenAI posts AI-generated manuscripts claiming a proof of the Birch and Swinnerton-Dyer rank conjecture over Q",
      "source": "OpenAI (public math repository on GitHub)",
