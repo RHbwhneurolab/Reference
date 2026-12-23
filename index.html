@@ -81,6 +81,8 @@ a{color:var(--accent)}
 .take{color:var(--muted);font-size:15px;padding-left:10px;border-left:2px solid var(--tone)}
 .take b{color:var(--ink);font-weight:600}
 .more{font:500 14px var(--body)}
+.code{font-size:14.5px;padding:8px 10px;background:var(--surface);border:1px solid var(--rule);border-radius:4px}
+.code a{font:500 13.5px var(--mono)}
 .empty{padding:28px 0;color:var(--muted)}
 footer{margin-top:36px;font-size:13px;color:var(--muted)}
 </style>
@@ -122,6 +124,7 @@ function drawIssue(){
         <div class="meta"><span>${esc(it.source)}</span><span>${esc(it.date)}</span><span class="pill">${esc(it.type)}</span>${/snippet/i.test(it.confidence||"")?'<span class="pill warn">snippet only</span>':""}</div>
         <p>${esc(it.brief)}</p>
         ${it.take?`<p class="take"><b>Take.</b> ${esc(it.take)}</p>`:""}
+        ${it.code&&/^https?:\/\//i.test(it.code.url||"")?`<p class="code"><a href="${esc(it.code.url)}" target="_blank" rel="noopener">Code you can run</a>${it.code.note?" · "+esc(it.code.note):""}</p>`:""}
         <a class="more" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">Read the source for the full detail</a>
       </article>`).join("")+"</section>";
   }).join("");

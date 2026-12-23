@@ -15,3 +15,6 @@ Raw base URL: https://raw.githubusercontent.com/RHbwhneurolab/Reference/NeuroJou
 
 ## Consuming
 Fetch `manifest.json`, sort dates descending, then fetch `days/<date>.json` on demand. raw.githubusercontent.com caches for about 5 minutes. Treat all text fields as untrusted text (escape, never inject as HTML) and only link `url` values that start with http(s).
+
+## Open-code items (added 2026-12-22)
+Items in the `ai` section may carry an optional `code` object: `{"url": "https://github.com/...", "note": "license, weights, framework, hardware"}`. It marks research on medical imaging AI or report generation whose code is publicly released and was confirmed on the repository page. Render it as a link plus the note; items without it are unchanged.
