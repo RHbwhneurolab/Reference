@@ -1,0 +1,694 @@
+{
+ "date": "2026-12-23",
+ "window": "9 to 23 December for journals (two weeks, because most of these sources had not been covered before); 16 to 23 December for AI news; open-code releases since 23 November",
+ "lead": "Two Munich papers test FET PET in glioma at scale: PET RANO 1.0 categories turn out to be driven almost entirely by PET volume, the least repeatable measurement, and static FET radiomics adds little to age for predicting IDH status. Elsewhere, the Boston CAA group proposes markers for mixed-location haemorrhage from 38 patients, a new aneurysm guideline gives wall enhancement a weak recommendation that a same-week meta-analysis barely supports, and gadoquatrane's pivotal CNS trial is published. Three open brain MRI releases can be run locally: the BIG-FOMO foundation encoders, a statement-verification model, and a longitudinal report generator.",
+ "deep": [
+  {
+   "beat": "Neuroradiology",
+   "title": "PET RANO 1.0 in practice: what actually triggers a PET response call, and can it be trusted beside RANO 2.0?",
+   "status": "Consensus criteria; first real-world series is single-centre and retrospective",
+   "summary": "In the first sizeable real-world application of PET RANO 1.0, change in PET volume or a new lesion drove about 93% of progression calls; uptake ratio alone decided 7%. Volume is also the least repeatable of the three measurements: in the one test-retest study, its limits of agreement were far wider than the 40% threshold. The categories are usable as a secondary read-out, but they are not validated against survival or against RANO 2.0, and a volume-only change in a small lesion should be reported as equivocal.",
+   "sections": [
+    {
+     "heading": "What the Munich study did",
+     "text": "Wiegand and colleagues applied PET RANO 1.0 to serial FET PET in 117 patients with diffuse glioma (60 glioblastoma, 31 astrocytoma, 26 oligodendroglioma), 366 scans and 176 treatment lines, all on one PET/CT scanner with 20 to 40 minute summed images. Baseline disease was measurable in about three quarters of lines. Best response was progression in 46.6%, stable disease in 27.3%, partial response in 23.3% and complete response in 2.8%.\n\nOf 102 progression events, 41.2% were triggered by volume alone, 26.5% by volume plus uptake, 25.5% by a new lesion and 6.9% by uptake alone. Partial responses were also mostly volumetric. PET progression went with a shorter time to next intervention: 2.6 vs 34.8 months in IDH-mutant glioma and 1.6 vs 7.8 months in glioblastoma. The Discussion also quotes a pooled 25.8 vs 2.3 months that matches no analysis in the Results; several other counts in the paper do not add up exactly."
+    },
+    {
+     "heading": "How the criteria work",
+     "text": "FET enters cells through L-type amino acid transport, at the endothelium and at the tumour cell, so uptake does not need a leaky blood-brain barrier. That is why PET shows non-enhancing tumour and is less fooled by antiangiogenic pseudoresponse, and also why inflammation, recent haematoma or infarction and radiation injury can be positive.\n\nPET RANO 1.0 measures mean uptake in a crescent of normal contralateral brain. Tumour is every voxel at least 1.6 times that background; the tumour-to-background ratio is lesion uptake divided by background. Disease is measurable above 0.5 mL. Progression is a rise of at least 30% in the maximum ratio, 10% in the mean ratio or 40% in volume in any target, or a new measurable lesion; the mirror-image falls define partial response. Any one criterion is enough. The criteria use PET alone, say nothing about how to reconcile PET with MRI, and recommend themselves as a secondary or exploratory endpoint."
+    },
+    {
+     "heading": "Where the thresholds came from, and the noise around them",
+     "text": "The cut-offs descend from single-centre studies collected in the 2019 joint practice guideline (for example, a fall of more than 20% in maximum ratio after chemoradiation, or more than 45% in volume on bevacizumab) and were rounded by consensus. The authors of the criteria called for validation of thresholds and reproducibility.\n\nThe one prospective test-retest study (Chehri and colleagues, 20 patients scanned twice within a week) puts numbers on the noise. In fasting patients the limits of agreement were about plus or minus 10% for the mean ratio, +20% and -12% for the maximum ratio, and +220% and -57% for volume, or about 2 mL in absolute terms. A protein meal lowered background uptake by about a quarter. In a multicentre credentialing exercise, observers' volumes varied with a median coefficient of variation of 21.5%. So the volume threshold sits inside its own measurement noise for small lesions, the mean-ratio threshold sits at the edge, and only the maximum ratio has clear headroom."
+    },
+    {
+     "heading": "What outcome studies show so far",
+     "text": "Before the criteria, two Cologne studies linked FET change to survival: in 41 newly diagnosed patients, any fall in PET volume after two temozolomide cycles went with overall survival of 29 vs 12 months while MRI response did not predict; in 36 patients on lomustine, responders by maximum ratio lived 13.7 vs 9.1 months.\n\nTests of the formal categories are weaker. In a phase II trial of nivolumab plus bevacizumab with 17 evaluable patients, PET RANO and MRI RANO predicted survival about equally and neither significantly. In 20 patients on regorafenib, PET RANO categories were not associated with survival, though a fall in mean ratio alone was. Under vorasidenib in non-enhancing IDH-mutant glioma, PET RANO gave an objective response rate of 60.9% where volumetric RANO 2.0 gave 0%, and five of six PET progressions were stable on MRI, with no outcome data yet to say which is right. The Munich study adds a link to time to next intervention, but treating clinicians saw the PET, so that outcome is contaminated by the test."
+    },
+    {
+     "heading": "What it means for reporting",
+     "text": "A report that assigns a PET RANO category should state the tracer and activity, fasting status, scanner and whether the comparison was on the same one, the background value, both ratios and the volume as absolute numbers and percent change, and which criterion triggered the category. A category that rests on volume alone, in a lesion of a few millilitres or with an absolute change of about 2 mL or less, is better called equivocal, with repeat PET in four weeks or more, which the criteria allow.\n\nWhen PET and MRI disagree, report both: neither RANO 2.0 nor PET RANO adjudicates. In the United States, FET was approved in September 2026 only for distinguishing recurrent or progressive glioma from treatment-related change, read with absolute cut-offs. Response monitoring is outside the label, and the SNMMI appropriate-use criteria of November 2026 rate it as may be appropriate, as reported by AuntMinnie; the full text was not read."
+    },
+    {
+     "heading": "What it means for AI, and what to watch",
+     "text": "PET volume is a deterministic function of the background value, the threshold and manual pruning of vessels and sinuses. A network trained on such masks learns one centre's background habit, and its ground truth carries the observer variation noted above. An FDOPA segmentation network published this year reached a Dice of 0.85 on external data, yet its volume limits of agreement spanned several millilitres, which is large against a 40% change in a small lesion. Models should output continuous change with uncertainty and be judged on category agreement and on sensitivity to the threshold and background, not on overlap. Predicting the category from the three numbers that define it, as the Munich random-forest analysis did, is circular.\n\nStill missing: a prospective comparison with RANO 2.0 against survival, inter-reader agreement on categories, an absolute-volume floor for small lesions, and outcome data from the vorasidenib cohorts."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Application of the PET RANO 1.0 criteria in diffuse glioma: a retrospective, single-center, real-world experience",
+     "source": "European Journal of Nuclear Medicine and Molecular Imaging, Wiegand et al.",
+     "date": "2026-12-16",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13877683/"
+    },
+    {
+     "title": "PET-based response assessment criteria for diffuse gliomas (PET RANO 1.0): a report of the RANO group",
+     "source": "Lancet Oncology, Albert et al. (open copy on eScholarship)",
+     "date": "2024",
+     "url": "https://escholarship.org/content/qt7480171k/qt7480171k.pdf"
+    },
+    {
+     "title": "Joint EANM/EANO/RANO practice guidelines/SNMMI procedure standards for imaging of gliomas using PET with radiolabelled amino acids and FDG",
+     "source": "European Journal of Nuclear Medicine and Molecular Imaging, Law et al.",
+     "date": "2018-12-05",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6351513"
+    },
+    {
+     "title": "RANO 2.0: update to the Response Assessment in Neuro-Oncology criteria for high- and low-grade gliomas in adults",
+     "source": "Journal of Clinical Oncology, Wen et al.",
+     "date": "2023-09-29",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10860967"
+    },
+    {
+     "title": "Protein intake and test-retest repeatability of FET PET uptake and volume",
+     "source": "EJNMMI Research, Chehri et al.",
+     "date": "2024-06-26",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11208353/"
+    },
+    {
+     "title": "FET PET interobserver variability in the FIG (TROG 18.06) credentialing program",
+     "source": "PubMed Central, Barry et al.",
+     "date": "2023-08-11",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10611835/"
+    },
+    {
+     "title": "Early treatment response assessment using FET PET compared with MRI after adjuvant temozolomide in glioblastoma",
+     "source": "Journal of Nuclear Medicine, Ceccon et al.",
+     "date": "2021-07",
+     "url": "https://jnm.snmjournals.org/content/62/7/918"
+    },
+    {
+     "title": "FET PET response assessment in recurrent glioma treated with lomustine-based chemotherapy",
+     "source": "Neuro-Oncology, Wollring et al.",
+     "date": "2022-10-10",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10158105"
+    },
+    {
+     "title": "FET PET and MRI response criteria in a phase II trial of nivolumab and bevacizumab for recurrent glioblastoma",
+     "source": "Neuro-Oncology Advances, Henriksen et al.",
+     "date": "2024-10-24",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11630048"
+    },
+    {
+     "title": "PET RANO 1.0 response assessment in recurrent glioma treated with regorafenib",
+     "source": "Journal of Nuclear Medicine, Werner et al.",
+     "date": "2026-03",
+     "url": "https://jnm.snmjournals.org/content/67/3/366"
+    },
+    {
+     "title": "VORAFET: FET PET and volumetric RANO 2.0 response to vorasidenib in non-enhancing IDH-mutant glioma",
+     "source": "Neuro-Oncology (advance article)",
+     "date": "2026-10-30",
+     "url": "https://academic.oup.com/neuro-oncology/advance-article/doi/10.1093/neuonc/noag273/9005324"
+    },
+    {
+     "title": "Pixclara (floretyrosine F 18) prescribing information",
+     "source": "US Food and Drug Administration",
+     "date": "2026-09",
+     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218592Orig1s000lbl.pdf"
+    }
+   ]
+  },
+  {
+   "beat": "AI",
+   "title": "Does scale finally give a usable generalist brain MRI foundation model?",
+   "status": "Preprint with open code and weights; not replicated",
+   "summary": "Partly. On the authors' own 30-task benchmark, the 610M-parameter BIG-FOMO encoder is the first self-supervised brain MRI model to edge past a from-scratch nnU-Net with full training data, by under one Dice point and with no significance test. Its real advantage is with 20 labelled cases on an unseen site. What scaled was model size and training length, not the amount of data, and classification, including IDH and MGMT, barely moved.",
+   "sections": [
+    {
+     "heading": "What was built",
+     "text": "The Copenhagen group trained four 3D vision transformers with 97M, 331M, 610M and 978M encoder parameters on FOMO3M: 2,800,476 scans from 224,834 subjects in 981 public datasets. Two hospital-derived collections, BIND (Boston and Stanford) and MR-RATE (Istanbul), supply 70% of the scans. About half the scans are 2D acquisitions; field strengths run from 0.3 to 7 T, with 38% at 1.5 T; T1, T2, FLAIR and diffusion each make up 17 to 28% of labelled sequences.\n\nPreprocessing is deliberately minimal: reorientation and intensity normalisation only, with no resampling, registration or skull stripping. The models see 160-voxel cubes cut into 8 x 8 x 8 voxel tokens. Pretraining ran on 16 to 32 H100 GPUs; total GPU-hours are not reported."
+    },
+    {
+     "heading": "How the pretraining works",
+     "text": "The objective is masked autoencoding: 75% of the tokens are hidden and the network must reconstruct the image. The authors add a twist they call augmentation reversal. The visible input is corrupted with blur, bias field, motion ghosting, ringing or simulated low resolution, and the target is the clean image, so the encoder also learns to see through common artifacts. It is not a contrastive or JEPA method, and no reports are used even though both large clinical sources have them.\n\nThe encoder takes one sequence at a time. For a multi-sequence task, each sequence is encoded separately and the features are combined afterwards, or the sequences are stacked as channels at fine-tuning, which is about twice as fast and nearly as accurate. There is therefore no pretrained reasoning across sequences, such as comparing T1 before and after contrast. Segmentation uses a small convolutional decoder; classification uses a frozen encoder with a trained attention probe."
+    },
+    {
+     "heading": "What earlier work established",
+     "text": "The background is a run of sobering results. Isensee and colleagues (2024) showed that most claimed improvements over the U-Net vanish under rigorous validation. Wald and colleagues (2024) then found that masked autoencoding on about 39,000 brain MRI volumes did help, by about 3 Dice points, when applied to a convolutional network. The same Copenhagen group's FOMO25 challenge, reported in April 2026, concluded that small models did well and that scaling size and training length did not reliably help; its winner was a convolutional U-Net with anatomical priors, a tenth the size of the transformer entries.\n\nOn the clinical-data side, NeuroVFM trained a JEPA-style model on 5.24 million volumes from one health system and reported strong diagnosis classification. In BIG-FOMO's benchmark it ranks well on classification but near the bottom on segmentation. A September 2026 preprint on 88 Nigerian subjects found frozen foundation models collapsing to majority-class prediction, beaten by a network trained end to end."
+    },
+    {
+     "heading": "What the new evidence adds, and what is missing",
+     "text": "Across 17 segmentation and 13 classification tasks, the 610M model's mean rank is 3.57 against 10.33 for the best existing method. Mean Dice with full training data is 0.730 against 0.721 for nnU-Net; on unseen sites 0.761 against 0.732 for the best earlier model; with 20 training cases on unseen sites 0.660 against 0.494 for nnU-Net. Going from the 97M to the 610M model added 0.015 Dice with full data and 0.034 few-shot; the 978M model added nothing. A convolutional network pretrained on the same data did not benefit from scale, and at a fixed training budget more unique data had no consistent effect. So the title's claim holds for model size and training duration in a transformer, not for the 2.8 million scans.\n\nMissing: significance tests; any statement that test datasets were excluded from pretraining; fine-tuned classification; and per-task numbers in the text. The tumour results (post-treatment glioma and metastasis segmentation, IDH and MGMT) sit in a supplementary figure that could not be read. No independent replication or named expert commentary was found."
+    },
+    {
+     "heading": "How to try it",
+     "text": "Everything here is the authors' documentation, not tested. Code is the asparagus framework (Apache-2.0, 200 commits, installed with pip); weights for all four sizes are on Hugging Face, ungated, under a non-commercial share-alike licence. The checkpoints are for fine-tuning and probing; there is no zero-shot use and no released tumour model.\n\nThe route: install asparagus and its companion preprocessing package; write a short dataset script from the supplied template that maps your NIfTI images and label masks; run the preprocessing and split commands; then run the segmentation fine-tuning command with the Hugging Face model id, adding the frozen-encoder option if memory is tight; test, which writes predictions back as NIfTI. For IDH or MGMT, use the attentive-probe command. Run a from-scratch nnU-Net on the same split as the control. The paper used one 40 GB A100 per run; whether the 610M model fine-tunes on a 24 GB card is undocumented. Multi-sequence inputs should be co-registered within each study."
+    },
+    {
+     "heading": "What it means for neuro-oncology imaging",
+     "text": "The supported use is narrow and real: lesion segmentation on a new protocol or site when only a few dozen labelled cases exist, on ordinary clinical scans including 2D and 1.5 T acquisitions. With a few hundred labels, a tuned nnU-Net remains the control to beat and the expected gain is about one Dice point.\n\nIt does not yet address the problems that matter most in tumour follow-up. Each timepoint is segmented alone, so there is no longitudinal or response modelling; there is no pretrained fusion across sequences, no perfusion, diffusion-metric or spectroscopy input, no language alignment, and molecular prediction from a frozen encoder is weak. One caution for evaluation: BIND contains scans from Massachusetts General, Brigham and Women's and Stanford, and MR-RATE from Istanbul Medipol, so local data from those hospitals may overlap the pretraining set and is not a clean external test. Watch for the tumour-task numbers, a leakage audit, and results from the FOMO26 challenge."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Scaling enables generalist brain MRI foundation models (BIG-FOMO)",
+     "source": "arXiv 2612.07385, Munk et al.",
+     "date": "2026-12-04",
+     "url": "https://arxiv.org/abs/2612.07385"
+    },
+    {
+     "title": "BIG-FOMO-H model card",
+     "source": "Hugging Face, FOMO-MRI",
+     "date": "2026-12",
+     "url": "https://huggingface.co/FOMO-MRI/BIG-FOMO-H"
+    },
+    {
+     "title": "Asparagus framework repository",
+     "source": "GitHub, sllambias",
+     "date": "2026-12",
+     "url": "https://github.com/sllambias/asparagus"
+    },
+    {
+     "title": "Asparagus documentation",
+     "source": "Project documentation site",
+     "date": "2026-12",
+     "url": "https://sllambias.github.io/asparagus/"
+    },
+    {
+     "title": "BIG-FOMO project page",
+     "source": "Authors' project site",
+     "date": "2026-12",
+     "url": "https://big-fomo.github.io"
+    },
+    {
+     "title": "Findings of the FOMO25 challenge",
+     "source": "arXiv 2604.11679, Munk et al.",
+     "date": "2026-04-13",
+     "url": "https://arxiv.org/abs/2604.11679"
+    },
+    {
+     "title": "A large-scale heterogeneous 3D magnetic resonance brain imaging dataset for self-supervised learning",
+     "source": "arXiv 2506.14432, Cerri, Munk et al.",
+     "date": "2025-06-17",
+     "url": "https://arxiv.org/abs/2506.14432"
+    },
+    {
+     "title": "nnU-Net revisited: a call for rigorous validation in 3D medical image segmentation",
+     "source": "arXiv 2404.09556, Isensee et al.",
+     "date": "2024-04-15",
+     "url": "https://arxiv.org/abs/2404.09556"
+    },
+    {
+     "title": "Revisiting MAE pre-training for 3D medical image segmentation",
+     "source": "arXiv 2410.23132, Wald et al.",
+     "date": "2024-10-30",
+     "url": "https://arxiv.org/abs/2410.23132v2"
+    },
+    {
+     "title": "Health system learning achieves generalist neuroimaging models (NeuroVFM)",
+     "source": "Research Square preprint via PubMed Central, Kondepudi et al.",
+     "date": "2025-12-04",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12687827/"
+    },
+    {
+     "title": "Brain Imaging and Neurophysiology Database (BIND) preprint record",
+     "source": "medRxiv via Sciety, Maschke et al.",
+     "date": "2025-10-02",
+     "url": "https://sciety.org/articles/activity/10.1101/2025.10.01.25337054"
+    },
+    {
+     "title": "Evaluation of brain MRI foundation models on an African cohort",
+     "source": "arXiv 2609.23983, Akinmuleya et al.",
+     "date": "2026-09-21",
+     "url": "https://arxiv.org/abs/2609.23983"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "neuro-onc",
+   "title": "Neuro-oncology imaging AI",
+   "items": [
+    {
+     "title": "Application of the PET RANO 1.0 criteria in diffuse glioma: a retrospective, single-center, real-world experience",
+     "source": "European Journal of Nuclear Medicine and Molecular Imaging (Wiegand et al., LMU Munich)",
+     "date": "2026-12-16",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13877683/",
+     "type": "journal",
+     "brief": "Retrospective single-centre study applying PET RANO 1.0 to serial FET PET in 117 patients (60 glioblastoma, 31 astrocytoma, 26 oligodendroglioma; 366 scans, 176 treatment lines) selected from 1,301 screened. One reader applied the criteria; there was no MRI RANO comparison and no histological reference, and the outcome was time to next intervention. PET progression went with a shorter time to next intervention: 2.6 vs 34.8 months in IDH-mutant glioma (unadjusted HR 4.05, 95% CI 1.42 to 10.8) and 1.6 vs 7.8 months in IDH-wildtype glioblastoma (HR 2.22, 95% CI 1.26 to 3.90). Of 102 progression events, about 93% involved a volume increase or a new lesion; a rise in uptake ratio alone decided 6.9%.",
+     "context": "FET is an amino acid tracer carried into tumour by L-type transporters, so uptake does not depend on blood-brain barrier breakdown and shows tumour beyond the enhancing margin. PET RANO 1.0 (Albert and colleagues, 2024) defines PET-positive tissue as uptake at least 1.6 times mean contralateral background, measurable disease as more than 0.5 mL, and progression as a rise of at least 30% in maximum tumour-to-background ratio, 10% in mean ratio or 40% in volume, or a new measurable lesion; the mirror-image falls define partial response. Those cut-offs were expert consensus awaiting validation, and this is the first sizeable account of which one fires in practice: volume.",
+     "refs": [
+      {
+       "title": "PET-based response assessment criteria for diffuse gliomas (PET RANO 1.0): a report of the RANO group",
+       "source": "Lancet Oncology, Albert et al. (open copy on eScholarship)",
+       "date": "2024",
+       "url": "https://escholarship.org/content/qt7480171k/qt7480171k.pdf"
+      },
+      {
+       "title": "Impact of protein intake on test-retest repeatability of FET PET (prospective, 20 patients)",
+       "source": "EJNMMI Research, Chehri et al.",
+       "date": "2024",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11208353/"
+      }
+     ],
+     "take": "The outcome is not independent of the test: these were clinical scans, and a PET progression call plausibly triggered the next treatment, so the short interval shows that clinicians act on PET, not that the category predicts biology. The paper comes from the criteria's home institution, kept 9% of screened patients, and its Discussion quotes a pooled 25.8 vs 2.3 months that appears nowhere in the Results. See today's deep dive.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Large-scale evaluation of [18F]FET PET radiomics for the characterization of IDH mutation status in newly diagnosed gliomas",
+     "source": "European Journal of Nuclear Medicine and Molecular Imaging (LMU Munich)",
+     "date": "2026-12-17",
+     "url": "https://link.springer.com/article/10.1007/s00259-026-08354-8",
+     "type": "journal",
+     "brief": "Single-centre retrospective study of 684 newly diagnosed gliomas (285 IDH-mutant, 399 wildtype) scanned 2005 to 2023 on two PET scanners, using 153 standardised radiomic features from static 20 to 40 minute FET images and five-fold nested cross-validation, with no external test set. Radiomics alone reached AUC 0.75 to 0.76, or 0.80 after ComBat harmonisation. Age alone reached 0.79, and radiomics plus age 0.83 (sensitivity 76.8%, specificity 78.2%). In FET-positive tumours only, radiomics alone fell to 0.69 to 0.76 against 0.78 for age.",
+     "context": "Radiomics turns the pattern of uptake inside a segmented tumour into shape and texture numbers that a classifier can use; ComBat is a statistical correction that removes scanner-specific shifts in those numbers. IDH-wildtype gliomas tend to show higher FET uptake with an early peak and washout, while IDH-mutant astrocytomas show lower, rising uptake and oligodendrogliomas are FET-avid despite the mutation. Lohmann and colleagues (2018, 84 patients) found the dynamic curve parameters were the best single predictors (AUC about 0.8) and static texture weak. At eight times the size, this study confirms a modest ceiling for static radiomics.",
+     "refs": [
+      {
+       "title": "Predicting IDH genotype in gliomas using FET PET radiomics",
+       "source": "Scientific Reports, Lohmann et al.",
+       "date": "2018",
+       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6127131/"
+      }
+     ],
+     "take": "A deflationary result reported straight: age does most of the work, and much of the radiomics-only figure comes from FET-negative tumours, 73% of which were IDH-mutant. Dynamic data were acquired but not used, and no baseline from simple uptake ratios or from MRI signs was built, so the study cannot say whether radiomics adds anything to what a PET reader already has. Several authors have industry ties and Telix part-funded the work.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Iterative performance enhancement of AI brain metastasis detection and segmentation in successive commercial versions: optimizing success via human guidance",
+     "source": "Neuro-Oncology (accepted manuscript; Akdemir et al., Miami Cancer Institute)",
+     "date": "2026-12-09",
+     "url": "https://academic.oup.com/neuro-oncology/advance-article-abstract/doi/10.1093/neuonc/noag316/9204604",
+     "type": "journal",
+     "brief": "Single-institution comparison of a legacy commercial AI module with its experimental successor for radiosurgery planning, against a multidisciplinary consensus standard of 236 metastases in 50 patients on co-registered T1 MPRAGE and 3D turbo spin echo MRI. Lesion sensitivity was 74.6% for the old version and 76.3% for the new, with 0.26 false positives per scan for both. Below 3 mm, sensitivity was 41.3% vs 42.5%; at 3 mm or more, 91.7% vs 93.6%. The gain was in contours: those needing labour-intensive editing fell from 27.3% to 2.8%.",
+     "context": "Small metastases are the standing weak point of detection networks: a lesion under 3 mm occupies a handful of voxels, is easily confused with a vessel on gradient-echo T1 (the reason for adding a spin echo sequence, on which flowing blood is dark), and contributes almost nothing to the overlap-based loss the network is trained on. Earlier open work such as HD-BM (Pflueger and colleagues, 2022) reported lesion sensitivity of 0.81 to 0.85 with 0.2 to 0.9 false positives per scan. The lower figure here probably reflects a reference standard richer in tiny lesions.",
+     "refs": [
+      {
+       "title": "Automated detection and quantification of brain metastases on clinical MRI data using artificial neural networks",
+       "source": "Neuro-Oncology Advances, Pflueger et al.",
+       "date": "2022",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9466273"
+      }
+     ],
+     "take": "A rare version-to-version audit of a deployed product, and an unflattering one: the upgrade improved drawing, not finding. With 50 patients and no confidence intervals, 74.6% and 76.3% cannot be told apart. The abstract does not name the product (Brainlab appears as a keyword) and the funding and conflict statements could not be read.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Separating signal from shortcuts: negative controls for learning dose-response from brain MRI after glioblastoma radiotherapy",
+     "source": "arXiv 2612.14068 (Shenoy and Savjani)",
+     "date": "2026-12-10",
+     "url": "https://arxiv.org/abs/2612.14068",
+     "type": "preprint",
+     "brief": "Secondary analysis of open data asking whether voxel-wise links between radiation dose and MRI change in normal-appearing brain survive negative controls: 144 patients from the CFB-GBM collection for discovery and 19 from SAILOR for a pre-specified confirmation. Ordinary regression found significant dose slopes for FLAIR signal, local volume and ADC. The FLAIR and volume effects reappeared when another patient's dose map was applied to tissue that received under 5 Gy, and vanished 6 mm or more from CSF. A 3D U-Net given dose did no better than one given anatomy alone (difference 0.001, 95% CI -0.008 to 0.011), and the one surviving candidate, an ADC rise, did not replicate (p = 0.88).",
+     "context": "A negative-control exposure is one that cannot cause the outcome but shares the confounding structure, so any association it shows is bias; the idea comes from epidemiology (Lipsitch and colleagues, 2010). Planned dose is high near the tumour and falls with distance, which ties it to anatomy: CSF borders, depth, and the places where registration error and atrophy concentrate. A model, linear or deep, can therefore appear to learn dose from geometry alone. Earlier small studies reported dose-dependent diffusion change in white matter months after treatment; this preprint does not refute them, but shows how easily such maps arise without any dose effect.",
+     "refs": [
+      {
+       "title": "Negative controls: a tool for detecting confounding and bias in observational studies",
+       "source": "Epidemiology, Lipsitch et al.",
+       "date": "2010",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3053408"
+      },
+      {
+       "title": "Multi-component diffusion characterization of radiation-induced white matter damage (14 glioblastoma patients)",
+       "source": "PubMed Central copy, UCSD group",
+       "date": "2017",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5462441"
+      }
+     ],
+     "take": "The borrowed-dose and anatomy-only controls are cheap, general, and worth demanding of any imaging study that claims a model learned a treatment effect. The null confirmation is weak: 19 patients imaged mostly during and just after radiotherapy, with 18% power for an effect that starts late. Not peer reviewed; code is public, and several controls were designed after seeing the data.",
+     "confidence": "full text read"
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical neuroradiology",
+   "items": [
+    {
+     "title": "Cerebral amyloid angiopathy diagnosis in patients with mixed hemorrhage locations: Boston criteria v2.0, mixed with CAA features",
+     "source": "Neurology (Charidimou et al., Boston Criteria v2.0 Group)",
+     "date": "2026-12-14",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43186200/",
+     "type": "journal",
+     "brief": "Subanalysis of the Boston criteria v2.0 MRI-pathology cohort (341 patients aged 50 or older) limited to the 38 with both lobar and deep haemorrhagic lesions; histopathology was the reference and 16 of 38 (42%) had CAA. Cortical superficial siderosis gave sensitivity 62.5% (95% CI 35.4 to 84.8) and specificity 90.9% (70.8 to 99.9). A lobar-to-deep microbleed ratio of 4 or more gave sensitivity 68.8% (41.3 to 89.0) and specificity 81.8% (59.7 to 94.8). Either marker raised sensitivity to 81.3% at lower specificity.",
+     "context": "Boston v2.0 requires that there be no deep haemorrhagic lesion, so a patient with lobar microbleeds plus a few in the basal ganglia or thalamus cannot be classified. Superficial siderosis marks leakage from leptomeningeal and superficial cortical vessels, the territory of amyloid deposition, whereas deep microbleeds reflect hypertensive disease of perforating arterioles; a high lobar-to-deep ratio is read as amyloid-dominant disease on a hypertensive background. Pasi and colleagues (2018) concluded that mixed-location haemorrhage is mostly hypertensive small vessel disease, with yearly recurrence of 5.1% against 10.4% for CAA. The new paper refines that: most mixed cases are not CAA, but a recognisable subset is.",
+     "refs": [
+      {
+       "title": "The Boston criteria version 2.0 for cerebral amyloid angiopathy: a multicentre, retrospective, MRI-neuropathology diagnostic accuracy study",
+       "source": "Lancet Neurology, Charidimou et al.",
+       "date": "2022",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9389452/"
+      },
+      {
+       "title": "Mixed-location cerebral hemorrhage/microbleeds: underlying microangiopathy and recurrence risk",
+       "source": "Neurology, Pasi et al.",
+       "date": "2018",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5772153"
+      }
+     ],
+     "take": "Sixteen cases give confidence intervals about 50 points wide, and the ratio cut-off of 4 was derived from the same data with no validation set. A microbleed ratio also depends on field strength and on SWI versus gradient echo, and is unstable when the deep count is 1 or 2. Reasonable to mention in a report; not yet a basis for anticoagulation or anti-amyloid eligibility decisions, as the authors themselves say.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Aneurysm wall enhancement: a new SNIS guideline gives it a weak recommendation while a size-adjusted meta-analysis cannot exclude no effect",
+     "source": "Journal of NeuroInterventional Surgery (SNIS standards and guidelines committee; companion meta-analysis)",
+     "date": "2026-12-21",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43212077/",
+     "type": "journal",
+     "brief": "The SNIS committee reviewed 2015 to 2025 evidence on unruptured saccular aneurysms up to 2.5 cm and issued 13 graded recommendations (18 December); wall enhancement is listed with size, irregular shape and growth as a possible marker of higher rupture risk at class 2B. A meta-analysis in the same journal three days later (https://pubmed.ncbi.nlm.nih.gov/43223710/) pooled 9 reports that form only 3 independent cohorts: 1,638 patients, 1,754 aneurysms, 276 growth-or-rupture events. Size-adjusted hazard ratios were 5.06 (95% CI 2.13 to 12.02) for any enhancement and 2.21 (1.56 to 3.13) for circumferential enhancement, but the overall pooled estimate was 3.19 (0.96 to 10.63), with a prediction interval of 0.40 to 25.67 and low certainty.",
+     "context": "Wall enhancement is gadolinium uptake in the aneurysm wall on black-blood T1 vessel wall MRI, a sequence that nulls flowing blood so the thin wall can be seen; it is thought to reflect inflammation, with macrophages and new vasa vasorum. The standing objection is that enhancement tracks size. In an individual-patient cohort of 559 aneurysms (van der Kamp and colleagues), the hazard ratio fell from 3.1 to 1.4 (95% CI 0.5 to 3.7) after adjusting for size, and the 2022 European Stroke Organisation guideline declined to recommend it. The SNIS wording is a cautious step beyond that.",
+     "refs": [
+      {
+       "title": "Gadolinium-enhanced intracranial aneurysm wall imaging and risk of aneurysm growth and rupture: a multicentre longitudinal cohort study",
+       "source": "European Radiology, van der Kamp et al.",
+       "date": "2024",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11213723"
+      },
+      {
+       "title": "European Stroke Organisation (ESO) guidelines on management of unruptured intracranial aneurysms",
+       "source": "European Stroke Journal, Etminan et al.",
+       "date": "2022",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9446328"
+      }
+     ],
+     "take": "Three cohorts, a pooled interval that includes 1, and an endpoint that is mostly growth, not rupture: enhancement is a tie-breaker and a research marker, not a treatment trigger, which is what class 2B means. Slow flow next to the wall can mimic enhancement and definitions differ between studies. Other imaging-relevant recommendations: screening with two or more affected first-degree relatives (class 1) and non-invasive surveillance of untreated aneurysms (class 2A).",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Performance of a non-contrast CT software for the identification of large vessel occlusion stroke in the extended window",
+     "source": "Journal of NeuroInterventional Surgery (Yugueros-Baena et al., Catalan Stroke Registry)",
+     "date": "2026-12-11",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43173030/",
+     "type": "journal",
+     "brief": "Retrospective test of Methinks NCCT-LVO on 1,314 consecutive registry patients presenting 6 to 24 hours after last seen well with NIHSS of 6 or more (2019 to 2021). The reference was a core-lab read of non-contrast CT and CT angiography, with occlusion defined as intracranial ICA or M1. With 413 occlusions (31.4%), sensitivity was 81.5%, specificity 78.7%, positive predictive value 63.7%, negative predictive value 90.3% and AUC 0.855; no confidence intervals are given. Adding NIHSS helped only marginally.",
+     "context": "Software of this kind learns two things from unenhanced CT: the hyperdense vessel sign (fresh thrombus is denser than flowing blood) and early asymmetry of the parenchyma. Human reading of the hyperdense artery sign is specific but insensitive (52% and 95% in the meta-analysis by Mair and colleagues), so the software trades specificity for sensitivity. The original validation of this product in 1,453 suspected strokes reported AUC 0.87, sensitivity 83% and specificity 71%, rising to AUC 0.91 with NIHSS and onset time. The new study reproduces the imaging-only result in late-window patients but not the gain from NIHSS, probably because the entry threshold already compresses that signal.",
+     "refs": [
+      {
+       "title": "Sensitivity and specificity of the hyperdense artery sign for arterial obstruction in acute ischemic stroke",
+       "source": "Stroke, Mair et al.",
+       "date": "2015",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4338528"
+      },
+      {
+       "title": "Deep learning based software to identify large vessel occlusion on noncontrast computed tomography (original validation)",
+       "source": "PubMed record 32842922",
+       "date": "2020",
+       "url": "https://www.pubmed.gov/32842922/"
+      }
+     ],
+     "take": "Three of the authors are vendor employees and the registry is in the vendor's home region, so overlap with development sites cannot be excluded from the abstract. About one in five ICA or M1 occlusions is missed and about one in three flags is false; M2 and basilar occlusions are outside the definition. This is a transfer-triage aid where CT angiography is unavailable, not a replacement for it.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Insights from the Spinal Dural Arteriovenous Fistula International Data and Outcomes Registry",
+     "source": "JAMA Neurology (El-Hajj et al., SPIDER Collaborators)",
+     "date": "2026-12-14",
+     "url": "https://jamanetwork.com/journals/jamaneurology/fullarticle/2857847",
+     "type": "journal",
+     "brief": "Retrospective cohort of 1,916 patients with spinal dural arteriovenous fistula treated from 2000 to 2025 at 72 centres in 15 countries (median age 63, 75% men, median follow-up 20 months). Median time from first symptom to diagnosis was 9 months (IQR 4 to 18), and 35% had at least one wrong initial diagnosis. One-year recurrence-free survival was 97.8% after surgery, 87.8% after combined treatment and 83.6% after embolisation. At last follow-up, disability had improved in 50% and gait in 55%.",
+     "context": "The fistula sits in the dura of a nerve root sleeve, between a radiculomeningeal artery and a radicular vein. Arterial pressure is transmitted into the cord's venous plexus, and the cord swells from venous congestion: long central T2 hyperintensity often reaching the conus, serpentine flow voids on the cord surface, and variable enhancement. In a Mayo series of delayed diagnoses (Brinjikji and colleagues, 2016), the median delay was 6 months and the T2 signal and flow voids were each present in about 96% of the scans on which the diagnosis had been missed. The registry shows the same delay at about twenty times the scale, with no sign of improvement.",
+     "refs": [
+      {
+       "title": "Clinical outcomes of patients with delayed diagnosis of spinal dural arteriovenous fistulas",
+       "source": "AJNR, Brinjikji et al.",
+       "date": "2016",
+       "url": "https://www.ajnr.org/content/37/2/380"
+      },
+      {
+       "title": "Unique gadolinium enhancement pattern in spinal dural arteriovenous fistulas",
+       "source": "JAMA Neurology, Zalewski et al.",
+       "date": "2018",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6583194"
+      }
+     ],
+     "take": "The delay figure is the message for radiologists: the findings are usually on the first MRI. The surgery-versus-embolisation comparison is unadjusted and confounded by anatomy, era and centre, so it is not evidence that surgery is better. The abstract gives no imaging data (which findings were present, what the wrong diagnoses were); those need the full text, which was not available.",
+     "confidence": "abstract only"
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Imaging methodology",
+   "items": [
+    {
+     "title": "Efficacy and safety of gadoquatrane in MRI of the CNS: QUANTI-CNS phase 3 randomized study",
+     "source": "Investigative Radiology (Liu et al.; Bayer-sponsored trial)",
+     "date": "2026-12-09",
+     "url": "https://doi.org/10.1097/rli.0000000000001325",
+     "type": "journal",
+     "brief": "Double-blind randomised crossover trial (July 2023 to May 2024) in adults having contrast-enhanced CNS MRI, comparing gadoquatrane at 0.04 mmol gadolinium per kg with standard macrocyclic agents at 0.1 mmol per kg; 303 patients were analysed. Gadoquatrane was non-inferior for contrast enhancement, border delineation and internal morphology, scored by blinded readers on ordinal scales with a margin of 0.35. Adverse events to 24 hours were 14.0% vs 14.7%, and drug-related events 5.0% vs 5.7%. The FDA approved the agent as Ambelvist in June 2026 for adults and children including term neonates.",
+     "context": "Gadoquatrane joins four macrocyclic gadolinium chelates in one molecule. The large, slowly tumbling molecule relaxes nearby water more efficiently, so each gadolinium ion has a plasma relaxivity of about 10.5 to 11.8 per mmol per second against about 5 for gadobutrol and 3 for gadoterate (Lohrke and colleagues, 2022, all Bayer employees). The dose is therefore relaxivity-matched: 0.04 times 10.5 is about 0.42, against 0.50 for gadobutrol and 0.30 for gadoterate, so expect similar T1 shortening, not more. Gadopiclenol's PICTURE trial used the same design at half the gadolinium dose; this extends the approach to a 60% reduction.",
+     "refs": [
+      {
+       "title": "Preclinical profile of gadoquatrane: a novel tetrameric, macrocyclic high relaxivity gadolinium-based contrast agent",
+       "source": "Investigative Radiology, Lohrke et al.",
+       "date": "2022",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9444293"
+      },
+      {
+       "title": "Efficacy and safety of gadopiclenol for contrast-enhanced MRI of the central nervous system: the PICTURE randomized clinical trial",
+       "source": "Investigative Radiology, Loevner et al.",
+       "date": "2023",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10090311"
+      },
+      {
+       "title": "Ambelvist (gadoquatrane) prescribing information",
+       "source": "US Food and Drug Administration",
+       "date": "2026-06",
+       "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/219627Orig1s000lbl.pdf"
+      }
+     ],
+     "take": "Non-inferiority on 3- and 4-point subjective scales is a low bar, and the FDA label shows wide reader spread: one reader's gain in border delineation from contrast was 0.20 against 1.01 and 1.33 for the other two. Nothing here measures retention, the reason for lowering the dose; the FDA required a post-marketing study for that. Whether enhancement-based measurements (response criteria, perfusion leakage correction) transfer unchanged is untested.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Diagnostic accuracy of edited magnetic resonance spectroscopy for identification of isocitrate dehydrogenase mutant gliomas: a validation study with liquid chromatography-mass spectrometry",
+     "source": "Journal of Magnetic Resonance Imaging (Brun-Vergara et al., Ottawa)",
+     "date": "2026-12-09",
+     "url": "https://onlinelibrary.wiley.com/doi/10.1002/jmri.70638",
+     "type": "journal",
+     "brief": "Prospective single-centre study of 84 glioma patients (36 IDH-mutant, 48 wildtype) scanned before surgery at 3 T with MEGA-PRESS edited spectroscopy, with 2-hydroxyglutarate (2-HG) and cystathionine also measured in resected tissue by mass spectrometry. With a fit-quality threshold of 10% or less, 2-HG gave 67% sensitivity and 98% specificity for IDH mutation, and correlated with tissue 2-HG at rho 0.64. Cystathionine did not separate oligodendroglioma from other types (p = 0.42; sensitivity 53%, specificity 71%).",
+     "context": "2-HG is hard to see on a standard spectrum because its peaks overlap glutamate, glutamine and GABA. Editing exploits J-coupling: a frequency-selective pulse at about 1.9 ppm is applied on alternate acquisitions, which changes the phase only of the coupled 2-HG signal at 4.02 ppm; subtracting the two acquisitions cancels everything that is not coupled to the 1.9 ppm spin. Branzoli and colleagues (2018, 24 patients) reported 100% specificity with sensitivity of 60 to 100% depending on the quality cut-off, and proposed cystathionine as a marker of 1p/19q codeletion in 2019. The Ottawa result confirms the first and fails to replicate the second.",
+     "refs": [
+      {
+       "title": "Highly specific determination of IDH status using edited in vivo magnetic resonance spectroscopy",
+       "source": "Neuro-Oncology, Branzoli et al.",
+       "date": "2018",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6007442"
+      },
+      {
+       "title": "Cystathionine as a marker for 1p/19q codeleted gliomas by in vivo magnetic resonance spectroscopy",
+       "source": "Neuro-Oncology, Branzoli et al.",
+       "date": "2019",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6556848"
+      }
+     ],
+     "take": "A tissue-validated rule-in test: a clear 2-HG peak is trustworthy, but a negative edited spectrum misses a third of mutant tumours, probably the small and low-cellularity ones. The strict quality filter itself biases against weak true positives. No confidence intervals in the abstract; echo time, voxel size and the handling of rejected spectra could not be read.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Biobank-scale benchmarking of automated white matter hyperintensity segmentation methods",
+     "source": "NeuroImage (Rivier et al., Yale)",
+     "date": "2026-12-18",
+     "url": "https://doi.org/10.1016/j.neuroimage.2026.122404",
+     "type": "journal",
+     "brief": "Eight segmentation tools (MARS, TrUE-Net, SHiVAi, PGS, segcsvd, SYSU, DeepWMH and BIANCA) were run at default settings on T1 and FLAIR from 30,083 UK Biobank participants, with no manual reference. Median lesion volume differed about fivefold between tools (577 to 2,847 mm3). Rank agreement was fair to excellent (Spearman 0.61 to 0.98) but voxel overlap moderate (Dice 0.27 to 0.77). The hazard ratio for incident stroke per standard deviation of volume ran from 1.52 to 2.00 depending on the tool, and disagreement was concentrated in deep, not periventricular, lesions.",
+     "context": "White matter hyperintensity volume is the standard imaging measure of small vessel disease, and most of these tools are U-Net variants trained on a few dozen manually outlined scans; SYSU and PGS learned from the 60 training scans of the MICCAI 2017 challenge (Kuijf and colleagues), which first showed that methods do not all generalise to unseen scanners. Earlier comparisons scored tools against manual masks in small samples: Gaubert and colleagues (2023) found Dice of 0.60 to 0.70 on 30 scans. This study asks a different question at population scale: whether the choice of tool changes the scientific answer. It does, for absolute volume, location and effect size, though less for ranking.",
+     "refs": [
+      {
+       "title": "Standardized assessment of automatic segmentation of white matter hyperintensities and results of the WMH segmentation challenge",
+       "source": "IEEE Transactions on Medical Imaging, Kuijf et al. (arXiv copy)",
+       "date": "2019",
+       "url": "https://arxiv.org/abs/1904.00682"
+      },
+      {
+       "title": "Performance evaluation of automated white matter hyperintensity segmentation algorithms in a multicenter cohort on cognitive impairment and dementia",
+       "source": "Frontiers in Psychiatry, Gaubert et al.",
+       "date": "2023",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9877422"
+      }
+     ],
+     "take": "A consensus-and-association study, not an accuracy study: without ground truth, a larger hazard ratio does not identify the better tool, and the stroke comparison rests on 156 events. Two tools were built on or for UK Biobank data, so algorithm is confounded with domain shift, and the cohort is healthy with low lesion load on one scanner model. The practical rule stands: name the tool as a design parameter and confirm deep-versus-periventricular findings with a second method.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Motion-robust submillimeter MP2RAGE and quantitative T1 mapping at ultra-high field with SAMER",
+     "source": "Magnetic Resonance in Medicine (Philippe et al., Lausanne and Siemens Healthineers)",
+     "date": "2026-12-17",
+     "url": "https://doi.org/10.1002/mrm.70709",
+     "type": "journal",
+     "brief": "Feasibility study combining SAMER retrospective motion correction with a deep-learning reconstruction for 7 T MP2RAGE at 0.6 mm isotropic resolution. Five healthy volunteers were scanned repeatedly while performing five set motion patterns. Correction reduced image error and T1 error for every pattern (all p < 0.001) and, against a still scan, reduced T1 bias and variability and improved volume estimates, most in small subcortical structures. One subject was also shown at 0.4 mm and with MPRAGE and FLAWS.",
+     "context": "MP2RAGE acquires two gradient-echo volumes at different inversion times and combines them as a ratio, which cancels receive-coil shading, proton density and T2* and leaves a T1-weighted image from which T1 is read off a simulated lookup table (Marques and colleagues, 2010). Because the map is a ratio of two images, any motion between or within them goes straight into T1. SAMER acquires a few-second low-resolution scout, then finds the rigid position for each shot of k-space that makes the data most consistent with the scout, with no navigators or extra hardware. At 3 T it rescued 11 of 16 non-diagnostic clinical MPRAGE scans but made 8% worse (Lang and colleagues, 2023).",
+     "refs": [
+      {
+       "title": "MP2RAGE, a self bias-field corrected sequence for improved segmentation and T1-mapping at high field",
+       "source": "NeuroImage, Marques et al.",
+       "date": "2010",
+       "url": "https://cibm.ch/wp-content/uploads/1-s2.0-S1053811909010738-main.pdf"
+      },
+      {
+       "title": "Clinical evaluation of scout accelerated motion estimation and reduction technique for 3D MR imaging in the inpatient and emergency department settings",
+       "source": "AJNR, Lang et al.",
+       "date": "2023",
+       "url": "https://www.ajnr.org/content/44/2/125"
+      }
+     ],
+     "take": "Vendor-authored, five cooperative volunteers with instructed motion, no patients, and the comparison scan comes from the same session. Shot-wise rigid correction does not model motion within a shot or the B0 and transmit-field changes that head motion causes at 7 T, and the abstract does not separate the contribution of motion correction from that of the learned reconstruction, which could hide residual artifact while biasing T1 in fine structures.",
+     "confidence": "abstract only"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "General AI",
+   "items": [
+    {
+     "title": "Biologists push back on Anthropic's Claude Conjectures, but no specific error has been published",
+     "source": "MIT Technology Review; The Decoder; Anthropic (catalog page)",
+     "date": "2026-12-21",
+     "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+     "type": "industry",
+     "brief": "Anthropic's catalog of several hundred AI-generated, unconfirmed biology hypotheses, published 17 December with grants of $120,000 plus computing credits and a six-month deadline, drew its first organised criticism. Tom Ellis (Imperial College London) told MIT Technology Review that the deadline is too short and estimated that 90% of the conjectures cannot be tested within it; Steven Salzberg (Johns Hopkins) called them trivialities. A Harvard PhD student, Haoxuan Tang, posted on 21 December that his team found critical biological errors, naming no conjecture and promising a write-up that had not appeared by 23 December. Michael Eisen (UC Berkeley) called the output legitimately cool.",
+     "context": "The sharpest point is about falsifiability. The Decoder reports that Tuomo Kiiskinen (Stanford) formally proved the first conjecture with a theorem prover and no experiment, as satire: a statement that something may play a role is so weak that it is nearly impossible to refute. Anthropic's own page says the conjectures are unconfirmed, that some will prove false, and that its lab has preliminary evidence for four. Sources disagree on the count (more than 250, nearly 300, or 270).",
+     "refs": [
+      {
+       "title": "Claude Conjectures (catalog and grant terms)",
+       "source": "Anthropic",
+       "date": "2026-12-17",
+       "url": "https://www.anthropic.com/conjectures"
+      },
+      {
+       "title": "How a Stanford researcher used the word may to expose a flaw in AI-generated hypotheses",
+       "source": "The Decoder",
+       "date": "2026-12-23",
+       "url": "https://the-decoder.com/how-a-stanford-researcher-used-the-word-may-to-expose-a-flaw-in-ai-generated-hypotheses/"
+      }
+     ],
+     "take": "As of today the error claim is an assertion without evidence; the documented criticisms are hedged wording, prior knowledge and an unrealistic test window. MIT Technology Review also reports unverified allegations, from unnamed researchers, that conjectures drew on users' conversations, which an Anthropic researcher denied. The only validation figure, four with preliminary support, is the company's own.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "OpenAI requires a safety case for every internal research job and publishes a redacted one",
+     "source": "OpenAI (official post)",
+     "date": "2026-12-22",
+     "url": "https://openai.com/index/openai-safety-cases-update/",
+     "type": "industry",
+     "brief": "OpenAI says every internal research job that involves running a model must now be covered by an approved safety case before it starts, enforced automatically. It published a redacted case for an unreleased reinforcement-learning model and disclosed that research with large fleets of agents was paused from 10 September to 20 October, after a result that used about 10,000 agents, then resumed at 64 concurrent agents and was raised to 2,048. From September to November it recorded at least 41 pauses of model output: 33 from failures of monitoring or control systems and 8 from investigations into model behaviour.",
+     "context": "A safety case is a structured written argument, borrowed from aviation and nuclear engineering, that a specific activity is acceptably safe, which reviewers can accept or reject. Here it is applied to internal training and research runs, not product releases, and each case must address whether the model is aligned, whether it can be contained, and whether its reasoning can be monitored.",
+     "refs": [],
+     "take": "Unusually concrete numbers, all self-reported: the published case is redacted and no outside reviewer is named. That 33 of 41 pauses came from the control stack failing, not from the model misbehaving, says as much about the reliability of the safeguards as about the models.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Anthropic reports on a 14-day speed limit on using a new model for AI research",
+     "source": "Anthropic (official post)",
+     "date": "2026-12-21",
+     "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+     "type": "industry",
+     "brief": "Anthropic describes the first run of a waiting period during which a newly trained frontier model may be used internally for safety work but not to improve AI capabilities. For a model that finished training on 3 December, 0.3% of its computing use in the 14 days went to capabilities research (95% CI 0.1 to 1.1%), against 12% for the previous model over its first 14 days. The company lists minor unintended violations and says it could not reliably keep the model's permitted maths and science outputs out of future training data.",
+     "context": "",
+     "refs": [],
+     "take": "A proof of concept on one model, with rules written, interpreted and audited by the company itself and usage classified by another AI system. The admitted failure to trace work products into training data is the informative part: it is the leak any longer or mandatory version would have to close.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Moonshot releases Kimi K3.2 Flash: level with its own Pro model on one index, at 3.4 times the output",
+     "source": "Moonshot AI (blog); The Decoder, citing Artificial Analysis",
+     "date": "2026-12-22",
+     "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+     "type": "industry",
+     "brief": "Moonshot AI released a smaller, cheaper model with a one-million-token context and image and video input, live in its own apps; API access and open weights are promised in the coming weeks, with no licence or parameter count stated. Artificial Analysis, as reported by The Decoder, scores it 43 on its intelligence index, level with Moonshot's K3.1 Pro and ahead of DeepSeek V4.1 Flash at 38. The same source says it writes about 277,000 output tokens per task, 3.4 times the Pro model. Vendor-reported planned prices are $0.30 and $1.20 per million input and output tokens.",
+     "context": "",
+     "refs": [
+      {
+       "title": "Moonshot's Kimi K3.2 Flash matches Pro in benchmarks but burns through far more tokens",
+       "source": "The Decoder",
+       "date": "2026-12-22",
+       "url": "https://the-decoder.com/moonshots-kimi-k3-2-flash-matches-pro-in-benchmarks-but-burns-through-far-more-tokens/"
+      }
+     ],
+     "take": "The tie with the Pro model is bought with tokens, so price per token understates cost per task, and Moonshot itself still recommends Pro for demanding work. Nothing is runnable locally yet. The release date is inferred (between 19 and 22 December); the vendor post is undated and the index figures are second-hand.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "BIG-FOMO: open brain MRI foundation encoders pretrained on 2.8 million scans, with a fine-tuning framework",
+     "source": "arXiv 2612.07385 (Munk, Cerri, Ambsdorf et al., University of Copenhagen)",
+     "date": "2026-12-04",
+     "url": "https://arxiv.org/abs/2612.07385",
+     "type": "preprint",
+     "brief": "Four 3D vision transformers (97M to 978M parameters) were pretrained by masked image reconstruction on 2.8 million brain MRI scans from 981 public datasets and tested on 30 tasks against 15 existing methods. The 610M model has a mean task rank of 3.57 against 10.33 for the best earlier model. With 20 training cases on unseen sites it reaches a mean Dice of 0.660 against 0.494 for nnU-Net; with full training data the margin is 0.730 against 0.721. Out-of-distribution classification, including IDH and MGMT, stays weak (mean AUROC 0.647). No significance tests are reported and there is no independent replication.",
+     "context": "Masked autoencoding hides 75% of the 8 x 8 x 8 voxel patches of a scan and trains the network to reconstruct the clean image, so it learns anatomy and pathology without labels. Scans are used at native resolution with no skull stripping or registration, and each sequence passes through the encoder separately. To try it: install the asparagus framework with pip, write a short conversion script for your NIfTI dataset, then run its fine-tuning or probing commands with the Hugging Face model id; freezing the encoder keeps 94 to 98% of the Dice at lower cost. There is no zero-shot mode, so a labelled local task is required. The paper used one 40 GB A100 per run.",
+     "refs": [
+      {
+       "title": "A large-scale heterogeneous 3D magnetic resonance brain imaging dataset for self-supervised learning (FOMO dataset)",
+       "source": "arXiv 2506.14432, Cerri, Munk et al.",
+       "date": "2025",
+       "url": "https://arxiv.org/abs/2506.14432"
+      },
+      {
+       "title": "Towards scalable and generalizable foundation models for brain MRI: findings of the FOMO25 challenge",
+       "source": "arXiv 2604.11679, Munk et al.",
+       "date": "2026",
+       "url": "https://arxiv.org/abs/2604.11679"
+      }
+     ],
+     "take": "The most credible open option for a researcher with a few dozen labelled cases, and of little benefit over a tuned nnU-Net with a few hundred. Weights are non-commercial share-alike; memory needs on a 24 GB card are undocumented, and per-task tumour results sit in a figure that could not be read. Pretraining drew heavily on hospital data from Boston and Istanbul, so scans from those hospitals are not a clean external test. See today's deep dive.",
+     "confidence": "full text read",
+     "code": {
+      "url": "https://github.com/sllambias/asparagus",
+      "note": "Apache-2.0 code, CC BY-NC-SA 4.0 weights; four encoders at huggingface.co/collections/FOMO-MRI/big-fomo, ungated (610M model is 7.6 GB); PyTorch, Lightning, Hydra; 3D brain MRI as NIfTI, any sequence, native resolution, no skull stripping; fine-tuning or probing only, one 40 GB GPU per run in the paper"
+     }
+    },
+    {
+     "title": "STAVL-MR: a brain MRI model that scores whether a free-text statement is true of a study",
+     "source": "arXiv 2612.15988 (Deepnoid, Seoul)",
+     "date": "2026-12-11",
+     "url": "https://arxiv.org/abs/2612.15988",
+     "type": "preprint",
+     "brief": "Instead of aligning whole images with whole reports, STAVL-MR is trained to verify statements: given a multi-sequence brain MRI study and a sentence, it returns the probability that the sentence is true. It was trained on 88,568 studies from the public MR-RATE dataset with about 3.2 million true and deliberately falsified statements written by a language model. The authors report zero-shot AUROC of 0.835 over 37 findings against 0.785 for the best contrastive baseline, and 0.776 to 0.956 on their own test of altered laterality, location, size and signal, where contrastive models reach at most 0.653. On an external hospital dataset it was second, 0.691 against 0.711.",
+     "context": "Contrastive models learn that a scan and its report belong together, which does not force them to notice whether a lesion is left or right. Here a small verifier head is first trained on text alone to judge statements against an encoded report, then a video transformer (V-JEPA 2, adapted to five MRI channels) is trained to produce that same report encoding from the images and to verify statements directly. To run it: download the 2 GB checkpoint from Hugging Face, point the bundled inference function at a folder of NIfTI or DICOM series (T1, post-contrast T1, T2, FLAIR, SWI, matched by series name) and pass a list of sentences. Preprocessing, including registration to a template, is included. Inference memory is not stated; the model has about 0.5 billion parameters.",
+     "refs": [
+      {
+       "title": "V-JEPA 2: self-supervised video models enable understanding, prediction and planning",
+       "source": "arXiv 2506.09985, Assran et al.",
+       "date": "2025",
+       "url": "https://arxiv.org/abs/2506.09985"
+      },
+      {
+       "title": "MR-RATE dataset card (98,334 brain and spine MRI studies with reports)",
+       "source": "Hugging Face, Forithmus",
+       "date": "2026",
+       "url": "https://huggingface.co/datasets/Forithmus/MR-RATE"
+      }
+     ],
+     "take": "The easiest of today's three to try on a local study, and directly relevant to checking report sentences against images. The largest gains are on a benchmark the authors generated from the same single-institution data, and a simpler baseline won on the one external set. Inference only (training code is promised, not released), no diffusion input, sequence matching by name, a non-commercial licence and a one-commit repository.",
+     "confidence": "full text read",
+     "code": {
+      "url": "https://huggingface.co/Deepnoid/STAVL-MR",
+      "note": "CC BY-NC 4.0 code and weights; 2 GB checkpoint on Hugging Face, ungated; PyTorch and Transformers with remote code; NIfTI or DICOM study folder with T1, T1C, T2, FLAIR, SWI, built-in template registration; inference only, hardware not stated (about 0.5B parameters)"
+     }
+    },
+    {
+     "title": "BrainDiff: follow-up brain MRI report generation from two studies and the prior report, with weights released",
+     "source": "arXiv 2609.00593 (Patel and Liu, Johns Hopkins); weights released 26 November 2026",
+     "date": "2026-11-26",
+     "url": "https://arxiv.org/abs/2609.00593",
+     "type": "preprint",
+     "brief": "BrainDiff takes the prior and current brain MRI (up to four series each: T1, post-contrast T1, T2, FLAIR) plus the prior report and writes a follow-up report centred on change. The paper also proposes Rad-Delta, a metric that labels each finding as new, worse, improved, stable or resolved and scores agreement on those labels. On that metric BrainDiff scores 0.266 on internal and 0.196 on external data (Matthews correlation), against 0.230 and 0.189 for a fine-tuned general vision-language model and 0.090 and 0.081 for MedGemma-27B. No radiologist reader study was done on brain MRI.",
+     "context": "Each series is encoded by NeuroVFM, a neuroimaging encoder trained on one health system's clinical scans, and compressed to 64 tokens, so two four-series studies cost at most 512 visual tokens for the language model, a Qwen3 14-billion-parameter decoder adapted with LoRA. To run it: accept the terms for the gated NeuroVFM weights, fetch the 460 MB adapter with the supplied script, and preprocess both studies to skull-stripped template space at 1 mm. The documented entry point expects the authors' dataset layout, so a single local case needs a mimicked manifest. Hardware is not stated; a 15-billion-parameter model implies roughly 30 GB of GPU memory or more.",
+     "refs": [
+      {
+       "title": "Health system learning enables generalist neuroimaging models (NeuroVFM)",
+       "source": "arXiv 2511.18640, Kondepudi et al.",
+       "date": "2025",
+       "url": "https://arxiv.org/abs/2511.18640"
+      },
+      {
+       "title": "NeuroVFM encoder model card",
+       "source": "Hugging Face, mlinslab",
+       "date": "2026",
+       "url": "https://huggingface.co/mlinslab/neurovfm-encoder"
+      }
+     ],
+     "take": "A research baseline for longitudinal reporting, not a source of usable drafts: change agreement is low in absolute terms, the external margin over a fine-tuned general model is 0.007, and the metric that declares the winner was built by the same authors from language-model labels. The code is MIT-licensed and marked research-only, but depends on a gated non-commercial encoder. The paper predates the 30-day window; it qualifies on the weights release.",
+     "confidence": "full text read",
+     "code": {
+      "url": "https://github.com/jhuldr/BrainDiff",
+      "note": "MIT code and adapter weights, research use only; 460 MB adapter at huggingface.co/kkpatel25/BrainDiff, ungated, but needs gated NeuroVFM (CC BY-NC-SA) and a Qwen3-14B base; PyTorch with flash-attn; skull-stripped template-space T1, T1C, T2, FLAIR for two timepoints plus prior report; hardware not stated, roughly 30 GB GPU memory or more"
+     }
+    }
+   ]
+  }
+ ]
+}
