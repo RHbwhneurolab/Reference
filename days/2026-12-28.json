@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-28",
+  "window": "2026-12-14 to 2026-12-28",
+  "lead": "A thin holiday week whose best material is methodological. A paired-sequence study from NYU shows that counting microbleeds on SWI instead of GRE removes about one in ten candidates from anti-amyloid therapy, and a PLOS One re-analysis shows a brain-metastasis radiomics result falling from AUROC 0.78 to chance once the split is made by patient. In AI, the only frontier-model news is an unverified claim about a 'looped' Grok 4.8, set against the first independent tests of what looping actually buys; three open-code releases (a brain MRI encoder, a report-evaluation metric and a laptop-scale brain segmentation runtime) are ready to try.",
+  "deep": [
+    {
+      "beat": "Neuroradiology",
+      "title": "If you count microbleeds on SWI, are you applying the same anti-amyloid eligibility rule as the trials?",
+      "status": "Peer-reviewed, replicated; adjusted thresholds unvalidated",
+      "summary": "No. The 'more than 4 microhemorrhages' exclusion and the ARIA-H severity scale were built on 2D T2* GRE, and SWI finds roughly 1.3 to 1.9 times as many microbleeds, so the unchanged rule excludes an extra 4 to 11% of candidates depending on the population. Three paired-sequence studies in 2026 now agree on that; the proposed SWI cut-off of 6 is a calibration to GRE, not a threshold validated against ARIA outcomes.",
+      "sections": [
+        {
+          "heading": "What the new study did",
+          "text": "Loftus and colleagues at NYU (Neurology Clinical Practice, online 28 December 2026) reviewed 75 patients screened for anti-amyloid therapy on one 3 T PET/MRI system, each with both T2* GRE and SWI. Two neuroradiologists set a consensus reference and three others read blinded. On SWI 40 of 75 patients (53.3%) were eligible, against 48 of 75 (64.0%) on GRE (p = 0.006). When baseline counts were run through the ARIA-H severity bins, the share graded moderate or severe rose from 25.3% on GRE to 44.0% on SWI. A cut-off of 6 or fewer microbleeds on SWI best reproduced the GRE cut-off of 4 (sensitivity 93%, specificity 94%).\n\nOnly the abstract could be read. It gives no echo times or slice thicknesses, and its wording suggests the cohort was limited to scans on which a microbleed or siderosis had been found, which would inflate the absolute difference. The severity grades are extrapolated from baseline scans; they are not treatment-emergent events."
+        },
+        {
+          "heading": "Why SWI sees more",
+          "text": "Hemosiderin is paramagnetic. It sets up a dipole field that extends beyond the deposit, spins within a voxel precess at different rates, and gradient-echo signal is lost over an area larger than the lesion. Four acquisition choices control how small a deposit crosses the visibility threshold. Dephasing grows with echo time, and SWI typically runs at 20 to 40 ms against 15 to 20 ms for 2D GRE at 3 T. The field offset scales with B0, so 3 T shows more than 1.5 T. Thin 3D partitions reduce the partial-volume dilution that a 4 to 5 mm 2D slice imposes on a sub-millimetre lesion. And SWI multiplies a filtered phase mask into the magnitude image (Haacke, 2004), so voxels with a paramagnetic phase shift are darkened even when magnitude loss is slight.\n\nThe relationship is not a fixed ratio; it depends on the size distribution of the lesions. Vendor products also differ: SWAN-type sequences are multi-echo and magnitude-weighted, not phase-masked."
+        },
+        {
+          "heading": "What earlier work established",
+          "text": "The effect has been known since Nandigam (AJNR 2009), where thick-section 1.5 T GRE found only a third of the microbleeds seen on thin-section SWI. In memory-clinic cohorts Goos (Stroke 2011) reported prevalence of 23% on GRE and 40% on SWI, and Shams (AJNR 2015) 17% against 20 to 21% at 3 T. A 2026 meta-analysis of 13 studies (Yang, Journal of Clinical Neurology) puts the overall ratio at about 1.6, rising to 1.9 with SWI sections under 2 mm.\n\nThe trials used 2D T2* GRE. Clarity AD and TRAILBLAZER-ALZ 2 excluded more than 4 microhemorrhages, and the severity scale counts new lesions: 1 to 4 mild, 5 to 9 moderate, 10 or more severe. The lecanemab and donanemab appropriate use recommendations nonetheless accept SWI as an equivalent or alternative heme-sensitive sequence and do not adjust the number."
+        },
+        {
+          "heading": "What 2026 added, and what is still missing",
+          "text": "Two independent paired series preceded the NYU paper. At Mass General Brigham (Ford, 224 eligibility scans) MRI-ineligibility was 12.7% on SWI against 5.4% on GRE, and raising the SWI cut-off to more than 5 still excluded 11.3%, because siderosis exclusions do not move with a microbleed threshold. At Mayo (Bermudez, 55 patients) SWI found 83 microbleeds against 54 and pushed 9.1% of patients to five or more. Conference data from TRAILBLAZER-ALZ 6, as summarised by Vernooij and colleagues, put the eligibility shift at 4 to 5% in a trial population.\n\nWhat no study has done is follow patients who are over the line on SWI but under it on GRE and compare their ARIA risk with concordant patients. Every adjusted cut-off proposed so far (6 here, 6 to 7 from the meta-analysis) reproduces the GRE classification; none predicts outcome. The limited outcome evidence, including a lecanemab series in which baseline SWI count was the strongest ARIA predictor, suggests SWI-only lesions are informative, which argues against simply relaxing the rule."
+        },
+        {
+          "heading": "What it means for reporting",
+          "text": "The most actionable point concerns follow-up, not screening. ARIA-H grading counts new lesions against baseline, so a GRE baseline followed by SWI monitoring manufactures new microhemorrhages. Keep the sequence, field strength and ideally the scanner constant from baseline onward, and name the sequence, echo time and slice thickness in the report.\n\nA pragmatic position paper from European and UK authors (Vernooij et al., Neuroradiology 2026) advises centres already using SWI to continue, to anchor decisions to the GRE-derived thresholds, to accept that a few more patients will be excluded or paused, and to state this in the report. Practice among North American experts differs: some acquire GRE to match the trials, others acquire both and report conservatively from SWI. For the patient with 4 to 6 microbleeds on SWI the report should say that classification depends on the sequence. No society has endorsed a converted threshold."
+        },
+        {
+          "heading": "What it means for AI tools",
+          "text": "The FDA-cleared ARIA aid icobrain aria (510(k) K240712, November 2024) lists 2D FLAIR and 2D T2* GRE as inputs and was trained on GRE pairs from the aducanumab trials. Its own summary notes that in moderate-grade cases it missed on average 2.2 and falsely added 3.6 new microhemorrhages, an error about the size of the GRE-to-SWI shift under discussion. The same software has since been run on SWI in a published lecanemab series; whether its cleared labelling covers SWI could not be confirmed.\n\nThe general lesson for model builders is that microbleed labels inherit their sequence. A detector trained on GRE has learned GRE-visible lesions, and a set labelled on SWI contains roughly half as many again, and smaller, positives. Counts from one are not on the scale of the other, and no study has tested how detectors transfer between them."
+        }
+      ],
+      "sources": [
+        {"title": "Gradient-Recalled Echo vs Susceptibility-Weighted Imaging for Screening Patients for Anti-Amyloid-Beta Immunotherapy (abstract)", "source": "Neurology Clinical Practice, via PubMed", "date": "2026-12-28", "url": "https://pubmed.ncbi.nlm.nih.gov/43250228/"},
+        {"title": "SWI versus T2*GRE for ARIA-H monitoring: a pragmatic perspective", "source": "Neuroradiology", "date": "2026-08-31", "url": "https://pubmed.ncbi.nlm.nih.gov/42671540/"},
+        {"title": "Ford et al., paired GRE and SWI in 224 anti-amyloid eligibility MRIs", "source": "Alzheimer's and Dementia: Diagnosis, Assessment and Disease Monitoring", "date": "2026-09-14", "url": "https://pubmed.ncbi.nlm.nih.gov/42745918/"},
+        {"title": "Bermudez et al., GRE versus SWAN microhemorrhage burden in 55 patients at 3 T", "source": "Alzheimer's and Dementia: Diagnosis, Assessment and Disease Monitoring", "date": "2026-10-28", "url": "https://pubmed.ncbi.nlm.nih.gov/42959393/"},
+        {"title": "Comparing SWI and T2* GRE for Cerebral Microbleeds Detection: A Systematic Review and Meta-Analysis", "source": "Journal of Clinical Neurology", "date": "2026-03", "url": "https://pubmed.ncbi.nlm.nih.gov/41775374/"},
+        {"title": "Monitoring of amyloid related imaging abnormalities: SWI vs T2*-GRE", "source": "Journal of Prevention of Alzheimer's Disease", "date": "2025-06-18", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12321608/"},
+        {"title": "Lecanemab: Appropriate Use Recommendations", "source": "Journal of Prevention of Alzheimer's Disease", "date": "2023", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10313141/"},
+        {"title": "Donanemab: Appropriate use recommendations", "source": "Journal of Prevention of Alzheimer's Disease", "date": "2025-03-27", "url": "https://pubmed.ncbi.nlm.nih.gov/40155270/"},
+        {"title": "MR imaging detection of cerebral microbleeds: effect of SWI, section thickness, and field strength (abstract)", "source": "AJNR", "date": "2008-11-11", "url": "https://pubmed.ncbi.nlm.nih.gov/19001544/"},
+        {"title": "SWI or T2*: which MRI sequence to use in the detection of cerebral microbleeds? The Karolinska Imaging Dementia Study (abstract)", "source": "AJNR", "date": "2015", "url": "https://pubmed.ncbi.nlm.nih.gov/25698623/"},
+        {"title": "icobrain aria 510(k) summary, K240712", "source": "US Food and Drug Administration", "date": "2024-11-07", "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240712.pdf"},
+        {"title": "A Call to Action: Best Practices for Imaging and Managing Alzheimer Patients", "source": "Applied Radiology", "date": "2025-02-13", "url": "https://appliedradiology.com/articles/a-call-to-action-best-practices-for-imaging-and-managing-alzheimer-patients"}
+      ]
+    },
+    {
+      "beat": "AI",
+      "title": "Does running the same layers twice make a language model reason better?",
+      "status": "Vendor claims; independent preprints on small models only",
+      "summary": "Looping, in which a block of layers is applied more than once with the same weights, is now a production feature, and one 754-billion-parameter looped model has inspectable open weights. The independent evidence, all preprints on models of 26 billion parameters or fewer, says extra loops mostly sharpen an answer the model already holds and lose to a longer visible chain of thought at equal compute. The claim that xAI's Grok 4.8 is a 1.8-trillion-parameter looped model rests on Elon Musk's posts alone.",
+      "sections": [
+        {
+          "heading": "What is claimed and what can be checked",
+          "text": "According to ForkLog and other outlets, Elon Musk posted on 14, 18 and 24 December 2026 that xAI's next model, Grok 4.8, would be a 1.8-trillion-parameter looped model because it 'far outperformed' an unlooped 1.7-trillion one, and that a 3.6-trillion looped model was in training. The posts themselves were not opened for this piece. As of 28 December there was no public release, model card, benchmark or paper; xAI's documentation listed Grok 4.7 as its newest model, and a later post, as reported by TeslaNorth, limited the beta to SpaceX, Tesla and partners.\n\nZhipu's GLM-5.4 can be checked. Its weights were published on 23 December, and its configuration file specifies 78 stored layers arranged as 26, then 28 run for two cycles, then 24. That is 106 layer executions per token. Zhipu's statement that this matches models of 2 to 3 trillion parameters is unexplained, and its only controlled comparison is on a 30-billion-parameter test model."
+        },
+        {
+          "heading": "How looping works",
+          "text": "A standard transformer passes each token through N different layers once. A looped model divides the stack into a prelude, a shared block and a coda, and sends the hidden state through the shared block several times with identical weights. Memory for parameters is unchanged; compute per token and latency rise with the extra passes. Parameter count therefore understates the cost of such a model, and 'equivalent to a bigger model' is a statement about parameters, not about floating-point operations.\n\nThe idea is old: the Universal Transformer (2018) shared one block across depth with a learned halting rule, and deep equilibrium models (2019) solved directly for the fixed point of a weight-tied layer. What changed in 2025 and 2026 is scale, from a 3.5-billion-parameter research model (Geiping and colleagues) to open releases from NVIDIA, Thinking Machines Lab and Zhipu.\n\nThe relation to chain of thought matters. Chain of thought spends extra compute as visible tokens fed back as input. Looping spends it on vectors before any token is written. Vendors report that looped models write shorter reasoning traces."
+        },
+        {
+          "heading": "What the independent tests found",
+          "text": "Zhu and colleagues (University of Illinois and Princeton; arXiv, 15 December 2026) examined eight open-weight looped models from five families, 0.77 to 26.4 billion parameters, by reading out the predicted token after each loop and by patching and steering activations. From the second loop on, a loop kept the top token and raised its probability for 42 to 68% of tokens and replaced it for 3 to 22%. Doubling the loop count changed accuracy by amounts whose confidence intervals all included zero.\n\nOn 128 grade-school maths questions with one model, with no chain of thought, one, three and five loops gave 44, 64 and 56 correct. With unrestricted chain of thought, one loop gave 120 and three gave 119. Of ten multi-loop settings, nine were matched or beaten by a cheaper single-loop setting. Loops helped when the token budget was tight and on in-context lookup chains.\n\nA second preprint from a single author at Columbia reached a similar conclusion. Neither tested GLM-5.4 or any Grok model, and results at 26 billion parameters may not hold at 750 billion."
+        },
+        {
+          "heading": "Why oversight researchers care",
+          "text": "Much current safety practice depends on reading a model's written reasoning. A 2025 position paper by 41 authors called that monitorability 'a new and fragile opportunity'. Moving reasoning from tokens into hidden iterations removes part of the transcript. When The Information reported in September 2026 that an OpenAI model used recurrent depth, researchers including Buck Shlegeris and Ryan Greenblatt objected publicly, as quoted by TechCrunch; OpenAI said the use was limited and the reasoning remained legible.\n\nThe measured evidence is small and mixed. One preprint found that raising loops from 4 to 8 on a 1.4-billion-parameter model cut a monitorability score from 77.9% to 41.8% on logic tasks, with no consistent decline on health tasks. Thinking Machines reports no meaningful reduction at its scale and cautions that this may not hold for larger models. The Illinois preprint adds that per-loop readouts work but loops do not correspond one-to-one to reasoning steps, so a loop-by-loop trace is not a substitute transcript."
+        },
+        {
+          "heading": "What it means for imaging AI",
+          "text": "There is no direct line. No looped language model has a published evaluation on medical question answering, radiology reports or images. The nearest relative in imaging is conceptual: deep equilibrium reconstruction (Gilton and colleagues, 2021) replaces a fixed number of unrolled iterations with a fixed-point solve of one weight-tied operator that includes the forward model. It shares the mathematics of weight-tied iteration and says nothing about language models.\n\nThe practical relevance is indirect and is an inference, not a finding. Tools that draft impressions increasingly display a reasoning trace beside the output. If the underlying models shift work from written steps to hidden passes, that trace becomes a less complete account of how the answer was reached, and an audit that relies on reading it becomes weaker.\n\nWatch for three things: a Grok 4.8 release with independent benchmarks; a matched-compute test on GLM-5.4, the only looped model of frontier size that outsiders can run; and a monitorability study at that scale."
+        }
+      ],
+      "sources": [
+        {"title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models", "source": "arXiv 2612.25599", "date": "2026-12-15", "url": "https://arxiv.org/abs/2612.25599"},
+        {"title": "GLM-5.4 model card and configuration", "source": "Z.ai on Hugging Face", "date": "2026-12-23", "url": "https://huggingface.co/zai-org/GLM-5.4"},
+        {"title": "Musk Revises Grok 4.8 Plans, Announces Beta Version", "source": "ForkLog (crypto and technology news site, AI-translated)", "date": "2026-12-25", "url": "https://forklog.com/en/musk-revises-grok-4-8-plans-announces-beta-version/"},
+        {"title": "Waiting for Grok 4.8? Musk Says the Beta Is Only for SpaceX, Tesla and Partners", "source": "TeslaNorth", "date": "2026-12-28", "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/"},
+        {"title": "Z.ai's GLM-5.4 aims to match models up to four times its size by running 28 layers twice", "source": "VentureBeat", "date": "2026-11-23", "url": "https://venturebeat.com/technology/z-ais-glm-5-4-aims-to-match-models-up-to-four-times-its-size-by-running-28-layers-twice"},
+        {"title": "Loop or Ask? Where Decision Models Should Spend Extra Compute", "source": "arXiv 2612.40766", "date": "2026-12-22", "url": "https://arxiv.org/abs/2612.40766"},
+        {"title": "Introducing Inkling 2 Mini", "source": "Thinking Machines Lab", "date": "2026-11-20", "url": "https://thinkingmachines.ai/news/inkling-2-mini/"},
+        {"title": "Universal Transformers", "source": "arXiv 1807.03819", "date": "2018-07-10", "url": "https://arxiv.org/abs/1807.03819"},
+        {"title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach", "source": "arXiv 2502.05171", "date": "2025-02-07", "url": "https://arxiv.org/abs/2502.05171"},
+        {"title": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety", "source": "arXiv 2507.11473", "date": "2025-07-15", "url": "https://arxiv.org/abs/2507.11473"},
+        {"title": "OpenAI's new reasoning technique alarms AI safety experts", "source": "TechCrunch", "date": "2026-09-02", "url": "https://techcrunch.com/2026/09/02/openais-new-reasoning-technique-alarms-ai-safety-experts/"},
+        {"title": "Wang, Balappanawar and Zhang: monitorability of a looped model under a concealment test", "source": "arXiv 2610.02741", "date": "2026-10-02", "url": "https://arxiv.org/abs/2610.02741"}
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "neuro-onc",
+      "title": "Neuro-oncology imaging AI",
+      "items": [
+        {
+          "title": "Radiomics for receptor status in breast-cancer brain metastases: AUROC 0.78 with lesion-level splits, chance with patient-level splits",
+          "source": "PLOS One 21(12):e0360972 (Alomari ... Hayek; Abu Dhabi University)",
+          "date": "2026-12-28",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0360972",
+          "type": "journal",
+          "brief": "A retrospective re-analysis of the public TCIA BCBM-RadioGenomics collection (140 patients, 1,522 lesions, post-contrast T1, mostly 1.5 T, one centre) asked whether radiomics predicts ER, PR or HER2 status when evaluation is strictly by patient. The reference was clinical receptor status from primary, nodal or metastatic tissue, with the source not recorded per patient. Under patient-level nested cross-validation the 642-feature model was at chance: AUROC 0.46 (95% CI 0.35 to 0.57) for ER, 0.40 (0.29 to 0.52) for PR and 0.57 (0.47 to 0.68) for HER2. The identical pipeline with random lesion-level folds gave 0.77 to 0.78.",
+          "context": "Lesions from one patient share scanner, protocol, contrast timing and biology, so when they are scattered across training and test folds a classifier can score well by recognising the patient. Here two patients supplied 629 of the 1,522 lesions, which makes the effect extreme. Demircioglu (Scientific Reports 2024) showed the same class of error by another route: oversampling before cross-validation biased AUC by up to 0.34 across 15 radiomic datasets. The label is a second problem: Kotecha and colleagues (Neuro-Oncology Advances 2021) pooled primary-to-brain-metastasis receptor discordance at 17% for ER, 23% for PR and 12% for HER2.",
+          "refs": [
+            {"title": "Applying oversampling before cross-validation will lead to high bias in radiomics", "source": "Scientific Reports", "date": "2024-05-21", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11109211"},
+            {"title": "Systematic review and meta-analysis of breast cancer brain metastasis and primary tumor receptor expression discordance", "source": "Neuro-Oncology Advances", "date": "2021-01", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8055057"}
+          ],
+          "take": "The value is the measured gap, about 0.2 to 0.3 AUROC, between leaky and grouped evaluation on a dataset others will use; any lesion-level result near 0.8 from this collection should be read as an artefact. It does not show that MRI carries no receptor signal: labels are not metastasis-specific, only post-contrast T1 was used, there is no external test, and the HER2 interval still reaches 0.68.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Medulloblastoma metastases by molecular group: supratentorial spread marks Group 4, but the laminar-versus-nodular split does not reproduce",
+          "source": "AJNR, ahead of print (Serpa ... Mankad; Great Ormond Street Hospital and collaborators)",
+          "date": "2026-12-21",
+          "url": "https://doi.org/10.3174/ajnr.A9761",
+          "type": "journal",
+          "brief": "A retrospective review of 46 children with methylation-classified medulloblastoma and MRI-confirmed metastases (34 synchronous, 12 metachronous; WNT 3, SHH 7, Group 3 17, Group 4 19) re-tested published group-specific dissemination patterns. In the synchronous cohort only supratentorial involvement differed by group: 13 of 16 in Group 4 (81%, 95% CI 54 to 96) against 0 of 4 in SHH (adjusted p = 0.04). Morphology and other locations did not differ significantly, and exclusively non-enhancing metastases occurred only in Group 4 (3 of 16). Group 3 survival was worse than Group 4 (3-year survival 64%), and imaging pattern did not predict survival.",
+          "context": "Medulloblastoma is divided into WNT, SHH, Group 3 and Group 4 by methylation or expression profiling, and the groups differ in how they seed the leptomeninges. The patterns under test come from two Toronto studies that used an older expression assay: Zapotocky (2018) reported laminar metastases in 14 of 16 Group 3 tumours against 8 of 19 Group 4, and Mata-Mbemba (AJNR 2018) reported that infundibular-recess deposits and non-enhancing, diffusion-restricting ependymal deposits pointed to Group 4. The new cohort supports the Group 4 link with supratentorial and non-enhancing disease but not the morphological split.",
+          "refs": [
+            {"title": "MRI Characteristics of Primary Tumors and Metastatic Lesions in Molecular Subgroups of Pediatric Medulloblastoma: A Single-Center Study", "source": "AJNR", "date": "2018-05", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7410665"},
+            {"title": "Differential patterns of metastatic dissemination across medulloblastoma subgroups", "source": "Journal of Neurosurgery: Pediatrics", "date": "2017-12-08", "url": "https://pubmed.ncbi.nlm.nih.gov/29219788"}
+          ],
+          "take": "A replication with a better molecular reference than the originals, but with four SHH and two WNT patients in the main analysis its negative findings are absence of evidence, as the authors concede. The reporting point stands: about one in five Group 4 patients had only non-enhancing deposits, so diffusion and FLAIR matter for staging. Sequence details and reader blinding could not be checked.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "Federated analysis of 407 patients on IDH inhibitors at three centres, with no imaging in the model",
+          "source": "medRxiv (Montoya ... Schreck, Tong; Johns Hopkins, Dana-Farber, Fred Hutch; Cancer AI Alliance)",
+          "date": "2026-12-23",
+          "url": "https://www.medrxiv.org/content/10.64898/2026.12.22.26371020v1",
+          "type": "preprint",
+          "brief": "A retrospective electronic-record cohort of 407 patients on ivosidenib or vorasidenib at three centres was analysed by federated Cox regression, with only aggregate statistics leaving each site. The endpoint was time to next-line therapy or death; the dataset held no imaging, grade or 1p/19q status, so despite the title no radiographic response was assessed. Event-free probability was 86.5% (95% CI 82.6 to 89.6) at 12 months and 68.0% (61.8 to 73.4) at 18 months. Prior treatment (HR 2.32, 1.56 to 3.47) and abnormal on-treatment liver enzymes (HR 1.64, 1.02 to 2.65) predicted earlier switching.",
+          "context": "Federated Cox regression fits one joint survival model by exchanging risk-set summaries between sites, so patient records never pool. Here it returned nearly the same estimates as a simple meta-analysis of site-level models (2.32 against 2.22 for prior treatment), so what it demonstrates is governance, not added precision. The benchmark is INDIGO (NEJM 2023), in which 331 patients with non-enhancing grade 2 tumours after surgery alone had progression judged by blinded imaging review, with a hazard ratio for progression of 0.39 on vorasidenib.",
+          "refs": [
+            {"title": "Vorasidenib in IDH1- or IDH2-Mutant Low-Grade Glioma (INDIGO)", "source": "New England Journal of Medicine", "date": "2023-06-04", "url": "https://pubmed.ncbi.nlm.nih.gov/37272516/"}
+          ],
+          "take": "An infrastructure demonstration, not a response-prediction study. IDH status is inferred from drug exposure, the endpoint mixes progression with intolerance, and the liver-enzyme association probably reflects toxicity-driven switching with immortal-time bias. For this readership the point is what is absent: real-world evidence on IDH inhibitors is accumulating without enhancement status or volumetrics, which the authors name as the next step.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Serial radiomics after stereotactic radiotherapy for brain metastases: AUC 0.74 for later shrinkage, with half of non-shrinking lesions missed",
+          "source": "Research Square preprint (Hu ... Timmerman, Dohopolski; UT Southwestern)",
+          "date": "2026-12-25",
+          "url": "https://www.researchsquare.com/article/rs-12159711/v1",
+          "type": "preprint",
+          "brief": "A retrospective single-centre study (406 metastases in 206 patients, 1,661 post-contrast T1 scans) fed radiomic features from the first six months after stereotactic radiotherapy into recurrent networks to predict volume response at about 12 months and time to local failure. Response was defined as more than 20% volume decrease against everything else, not by RANO-BM, and local failure by multidisciplinary review without histology. In a later same-centre test set of 129 lesions the time-aware LSTM reached AUC 0.736 (95% CI 0.640 to 0.824), and 0.764 when averaged with a clinical model, but identified only 43 to 55% of non-shrinking lesions. A Cox model for local failure (54 events) had a cross-validated C-index of 0.74.",
+          "context": "Delta-radiomics uses the rate of change of image features between scans as the predictor, on the reasoning that trajectory carries more than any single post-treatment appearance, where enhancement cannot separate tumour from radiation injury. The 20% volume threshold comes from Oft and colleagues (Frontiers in Oncology 2021), in whom regression of at least 20% at three months was the only predictor of later control (one-year local control 88.3% against 72.7%). In this preprint radiomics without timing scored 0.58 and adding change rates raised it to 0.76, which fits that simpler message.",
+          "refs": [
+            {"title": "Volumetric Regression in Brain Metastases After Stereotactic Radiotherapy: Time Course, Predictors, and Significance", "source": "Frontiers in Oncology", "date": "2021-01-08", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7820888/"},
+            {"title": "Volumetric analysis: Rethinking brain metastases response assessment", "source": "Neuro-Oncology Advances", "date": "2023-12-10", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10771272"}
+          ],
+          "take": "Tidy on the point the PLOS One paper raises (folds grouped by patient, a temporally separate test set), but it never compares the network with a one-line rule on early volume change, and shape features that encode size remain among its inputs. It predicts a volume label, not tumour against necrosis, and misses about half of the lesions that matter. Not peer reviewed; no acquisition parameters are given.",
+          "confidence": "full text read"
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical neuroradiology",
+      "items": [
+        {
+          "title": "Anti-amyloid screening: SWI leaves 53% of patients eligible where GRE leaves 64%",
+          "source": "Neurology Clinical Practice 17(1):e200701 (Loftus ... Shepherd; NYU)",
+          "date": "2026-12-28",
+          "url": "https://doi.org/10.1212/CPJ.0000000000200701",
+          "type": "journal",
+          "brief": "A retrospective single-centre study compared T2* GRE and SWI in 75 patients (mean age 78) screened for anti-amyloid therapy on one 3 T PET/MRI system, against a two-reader consensus, with three further neuroradiologists reading blinded. SWI left 40 of 75 eligible (53.3%) and GRE 48 of 75 (64.0%; p = 0.006). ARIA-H grades extrapolated from the baseline counts shifted upward on SWI, moderate or severe rising from 25.3% to 44.0%. An SWI cut-off of 6 or fewer microbleeds best matched the GRE cut-off of 4 (sensitivity 93%, specificity 94%).",
+          "context": "SWI is a thin-section 3D acquisition at longer echo time that also multiplies phase information into the image, so small hemosiderin deposits that a 4 to 5 mm 2D GRE slice averages away become visible. The trials that set the exclusion rule of more than 4 microhemorrhages used 2D GRE, yet the lecanemab appropriate use recommendations (Cummings 2023) call SWI an equivalent sequence. Shams (AJNR 2015) found microbleed prevalence of 17% on T2* against 20 to 21% on SWI in a memory clinic, and a 2025 simulation by Sima and colleagues predicted that thin SWI would raise moderate or severe ARIA-H grading by about half. Today's deep dive covers the physics and the 2026 replications.",
+          "refs": [
+            {"title": "Lecanemab: Appropriate Use Recommendations", "source": "Journal of Prevention of Alzheimer's Disease", "date": "2023", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10313141/"},
+            {"title": "Monitoring of amyloid related imaging abnormalities: SWI vs T2*-GRE", "source": "Journal of Prevention of Alzheimer's Disease", "date": "2025-06-18", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12321608/"},
+            {"title": "SWI or T2*: which MRI sequence to use in the detection of cerebral microbleeds? The Karolinska Imaging Dementia Study", "source": "AJNR", "date": "2015", "url": "https://doi.org/10.3174/ajnr.A4248"}
+          ],
+          "take": "Small, one scanner, and apparently enriched for patients with hemorrhagic findings, so the 10.7-point drop is likely an upper estimate. The proposed cut-off of 6 reproduces GRE classification and has not been tested against ARIA; grades here are extrapolated from baseline scans, not observed on treatment. Sequence parameters and disclosures could not be read.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "ASFNR statement on structural imaging of the ischemic core: no volume threshold for exclusion, and no quantitative method validated for selection",
+          "source": "AJNR, online early (Wolman, Jain ... Albers, Yedavalli; American Society of Functional Neuroradiology)",
+          "date": "2026-12-28",
+          "url": "https://doi.org/10.3174/ajnr.A9789",
+          "type": "society",
+          "brief": "A 15-author state-of-practice statement from the American Society of Functional Neuroradiology on non-perfusion imaging of the ischemic core. Only the publication record and a search-engine paraphrase of the abstract could be read. By that account it reviews the pathophysiology of ischemic edema and the large-core thrombectomy trials, concludes that no volumetric exclusion threshold is established because few trial patients had cores above roughly 110 to 150 mL, and states that net water uptake, dual-energy CT and ADC-based measures are promising but not validated for treatment selection.",
+          "context": "Structural core is defined by tissue change, not flow: hypoattenuation on CT reflects water gained through ionic and vasogenic edema, and reduced ADC reflects cytotoxic edema. Net water uptake expresses the CT density loss of the infarct relative to normal tissue as a percentage of water gained. A meta-analysis of the large-core trials (Li, Neurology 2023) found thrombectomy nearly doubled the chance of mRS 0 to 3 (RR 1.78). In the TENSION analysis (Broocks, Radiology 2025; 207 patients, ASPECTS 3 to 5) median net water uptake was 16.4% and no functional benefit was seen at 15% or above, a finding other trial data have not consistently reproduced.",
+          "refs": [
+            {"title": "Mechanical Thrombectomy for Large Ischemic Stroke: A Systematic Review and Meta-analysis", "source": "Neurology", "date": "2023", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501098/"},
+            {"title": "Net Water Uptake at CT Predicts the Treatment Effect of Thrombectomy for Low ASPECTS Stroke", "source": "Radiology", "date": "2025", "url": "https://doi.org/10.1148/radiol.250708"}
+          ],
+          "take": "Kept because a society position on core imaging after the large-core trials matters, but it was not read: treat every specific above as unverified until the AJNR page is opened. The author list includes investigators closely tied to perfusion and net-water-uptake research, and disclosures could not be checked.",
+          "confidence": "search snippet only"
+        },
+        {
+          "title": "A plasma p-tau217 and amyloid test against PET or CSF in 2,950 symptomatic people: high predictive values once the middle 18.5% is set aside",
+          "source": "JAMA Neurology (Schindler, Rabinovici, Stomrud et al.)",
+          "date": "2026-12-28",
+          "url": "https://jamanetwork.com/journals/jamaneurology/fullarticle/2858438",
+          "type": "journal",
+          "brief": "A cross-sectional accuracy study validated the PrecivityAD2 mass-spectrometry test, which combines plasma %p-tau217 and the amyloid 42/40 ratio into one score, in 2,950 cognitively symptomatic participants pooled from six cohorts, against amyloid PET visual read or CSF. With prespecified cut-offs a positive result had a positive predictive value of 94.3% (95% CI 92.8 to 95.5) and a negative result a negative predictive value of 92.0% (90.3 to 93.3). A 'likely positive' band held 18.5% of patients with a positive predictive value of 72.2%. In a replication set of 395 the negative predictive value was 84.5%.",
+          "context": "Phosphorylated tau 217 rises in plasma in response to amyloid plaque; expressing it as a percentage of unphosphorylated tau removes variation in total tau unrelated to Alzheimer disease, and a two-cut-off scheme buys higher predictive values at the extremes by leaving an indeterminate middle. The earlier validation of the same test (Meyer, 2024; 583 patients, single cut-off) reported sensitivity 88% and specificity 89%. The Alzheimer's Association guideline (2025) asks for at least 90% of both before a blood test can stand in for PET or CSF; this study meets that only with nearly one in five patients set aside, and those are the patients who will still need amyloid PET.",
+          "refs": [
+            {"title": "Clinical validation of the PrecivityAD2 blood test", "source": "Alzheimer's and Dementia", "date": "2024-03-16", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095426/"},
+            {"title": "Clinical practice guideline for blood-based biomarkers in the diagnostic workup of Alzheimer's disease within specialized care settings", "source": "Alzheimer's and Dementia (Alzheimer's Association)", "date": "2025", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12725516/"}
+          ],
+          "take": "Large and prespecified, but funded by the test's maker, with company employees involved in design, analysis and the decision to submit, and company cofounders and an equity-holding university among the authors. The reference standard mixes PET and CSF, the cohort is mostly White and from wealthier countries, and the lower negative predictive value on replication deserves attention.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Portable 0.064 T MRI in posterior circulation stroke: 36 of 79 infarcts detected, and 4 of 18 in the brainstem",
+          "source": "European Stroke Journal 11(12):aakag163, December issue (Ueffing ... Hasan; RWTH Aachen)",
+          "date": "2026-12-18",
+          "url": "https://europepmc.org/articles/PMC13885401",
+          "type": "journal",
+          "brief": "A retrospective single-centre study compared a 0.064 T bedside scanner (turbo spin echo diffusion at 2.4 x 2.4 x 6 mm, b = 900, 23-minute protocol) with 1.5 T or 3 T MRI in 37 patients with suspected posterior circulation stroke scanned within 7 days of onset. By examination, sensitivity was 74.2% (95% CI 56.8 to 86.3) and specificity 85.7% (48.7 to 97.4), with a negative predictive value of 42.9%. By lesion, 36 of 79 infarcts were detected: 22% of brainstem, 39% of cerebellar and 63% of supratentorial lesions. Detection depended strongly on volume, with an exploratory cut-off near 0.27 mL.",
+          "context": "Signal-to-noise falls steeply with field strength, so at 0.064 T diffusion imaging uses spin-echo readouts, 6 mm sections and long acquisitions; an infarct smaller than the voxel is averaged with normal tissue and disappears. Brainstem and cerebellar infarcts are typically small (median 0.12 mL here). The founding study on this class of device (Yuen, Science Advances 2022; 50 mostly supratentorial, subacute patients) reported infarcts seen in 90%, with all misses measuring 4 to 10 mm. The Aachen data confirm the size dependence and show what it costs in the posterior fossa.",
+          "refs": [
+            {"title": "Portable, low-field magnetic resonance imaging enables highly accessible and dynamic bedside evaluation of ischemic stroke", "source": "Science Advances", "date": "2022-04-20", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9020661/"}
+          ],
+          "take": "A candid result with no declared funding or conflicts: a negative portable scan does not exclude brainstem infarction. The study is small (seven reference-negative examinations), readers knew every patient was a suspected posterior stroke, and scanning at a median of one day says little about the hyperacute setting where a bedside scanner would be most wanted.",
+          "confidence": "full text read"
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "Imaging methodology",
+      "items": [
+        {
+          "title": "POPE: slowing EPI ramps only where nerve stimulation is predicted permits 0.3 mm fMRI on a standard 7 T gradient",
+          "source": "Magnetic Resonance in Medicine, Early View (Huber ... Feinberg, Wald, Stirnberg; MGH, Siemens, DZNE)",
+          "date": "2026-12-25",
+          "url": "https://doi.org/10.1002/mrm.70723",
+          "type": "journal",
+          "brief": "The authors reshape each EPI readout ramp so that slew rate is reduced only during the short interval where the vendor's stimulation model predicts a peak, keeping total ramp time unchanged. On a clinical 7 T whole-body gradient (250 T/m/s) simulation gave 7 to 39% faster EPI across 1 to 0.3 mm protocols at the same predicted stimulation. In six volunteers a 0.3 mm isotropic 3D-EPI fMRI protocol (TR 6.2 s, 18 slices) ran within approved limits where the conventional waveform could not, and none reported stimulation. There is no direct comparator at the target resolution and no numeric temporal SNR.",
+          "context": "Switching gradients induce electric fields along peripheral nerves, and the scanner's safety model estimates the nerve response by low-pass filtering the gradient derivative with time constants of roughly 0.2, 0.8 and 12 ms. Stimulation therefore depends on waveform shape, not only peak slew, and the model output peaks late in each ramp; POPE runs at full slew until the prediction reaches the limit and then drops to about 135 T/m/s. The usual answer has been hardware: the head-only Impulse gradient (Feinberg, Nature Methods 2023; 200 mT/m, 900 T/m/s) was designed around nerve simulations and reached 0.35 mm fMRI. POPE approaches that resolution by waveform design alone.",
+          "refs": [
+            {"title": "Next-generation MRI scanner designed for ultra-high-resolution human brain imaging at 7 Tesla", "source": "Nature Methods", "date": "2023-11-27", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703687/"},
+            {"title": "Prediction of peripheral nerve stimulation thresholds of MRI gradient coils using coupled electromagnetic and neurodynamic simulations", "source": "Magnetic Resonance in Medicine", "date": "2018-08-09", "url": "https://doi.org/10.1002/mrm.27382"}
+          ],
+          "take": "An inexpensive sequence-level idea, but 'within limits' means within a confidential vendor model, checked only by asking six people whether they felt anything. Gradient heating forced six-minute pauses between runs, so the practical ceiling at 0.3 mm looks thermal as much as neural. Read from the bioRxiv preprint, whose figures may differ slightly from the published version.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Hypercapnia displaces 4.7 mL of CSF through the foramen magnum, about six times the cardiac stroke volume, measured from an ordinary fMRI stack",
+          "source": "NeuroImage, online ahead of print (Söderström ... Eklund, Wåhlin; Umeå University)",
+          "date": "2026-12-24",
+          "url": "https://doi.org/10.1016/j.neuroimage.2026.122418",
+          "type": "journal",
+          "brief": "Nine adults (mean age 40) were scanned at baseline and during three cycles of 5% CO2. A model of the fMRI inflow effect converted the CSF signal at the foramen magnum into flow and volume, with 4D flow MRI and structural volumetry as cross-checks. The CO2-driven CSF displacement was 4.7 ± 2.7 mL, against 0.83 mL for the cardiac component, 0.49 mL respiratory and 0.28 mL spontaneous low-frequency. Cerebral blood flow rose 40%, brain tissue expanded by 3.4 mL at peak and intracranial CSF fell by 4.1 mL; cardiac and respiratory stroke volumes did not change.",
+          "context": "In a fast EPI stack, CSF entering the edge slice has not been saturated by earlier pulses and appears bright in proportion to its inflow velocity. Fultz and colleagues (Science 2019) used this to show large CSF waves coupled to blood-volume oscillations in sleep; by the Monro-Kellie principle a rise in cerebral blood volume must push CSF out of the skull. The Umeå group's earlier model tracks the magnetisation history of moving spins to turn that signal into millilitres. A rat study from Johns Hopkins published the same week (Aging and Disease) agrees in direction: at 11.7 T, 7% CO2 produced a slow ventricular signal loss that persisted after ferumoxytol, arguing for CSF compression over vascular steal.",
+          "refs": [
+            {"title": "Quantifying cardiac, respiratory, and slow vasomotion components of CSF motion from fMRI inflow effects", "source": "bioRxiv (later Magnetic Resonance in Medicine)", "date": "2025-06", "url": "https://www.biorxiv.org/content/10.1101/2025.06.10.658005v1.full"},
+            {"title": "Total cerebral blood volume changes drive macroscopic cerebrospinal fluid flux in humans", "source": "PLoS Biology", "date": "2025-04-24", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12061420/"},
+            {"title": "CSF Space Is Compressed During Hypercapnia: Evidence From Non-Contrast and Ferumoxytol-Enhanced MRI", "source": "Aging and Disease", "date": "2026-12-21", "url": "https://www.aginganddisease.org/EN/10.14336/AD.2026.1147"}
+          ],
+          "take": "A step from 'CSF moves when vessels dilate' to a volume obtainable from a routine reactivity scan, with a plausible mass balance. But there are nine subjects, the spread is more than half the mean, and the slow component rests on a plug-flow model whose low-frequency phantom correlation was 0.58 and which has no in vivo validation against phase contrast. A large to-and-fro displacement says nothing about net clearance.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "4D ASL angiography reconstructed at 8-fold acceleration by a network pretrained on simulated data from public TOF angiograms and fine-tuned on two scans",
+          "source": "Magnetic Resonance in Medicine, Early View (Li, Dragonu, Jezzard, Okell, Chiew; Oxford, Toronto)",
+          "date": "2026-12-23",
+          "url": "https://doi.org/10.1002/mrm.70730",
+          "type": "journal",
+          "brief": "A 3D unrolled reconstruction network was pretrained on multi-coil k-space synthesised from 341 public time-of-flight angiograms, extended to 4D with small temporal layers, and fine-tuned on two acquired 4D arterial spin labelling angiograms. It was tested at 3 T (0.8 mm isotropic, four frames of 241 ms) on six retrospectively and six prospectively undersampled datasets from healthy volunteers, against compressed sensing and locally low-rank reconstruction. At 8-fold acceleration vessel-masked PSNR was 33.4 dB against 27.2 and 27.3 dB. A slab took 1 min 29 s instead of 11 min 52 s.",
+          "context": "ASL angiography magnetically labels inflowing blood and images it repeatedly as it fills the arterial tree; subtracting unlabelled images leaves vessels on a zero background, a sparse image that tolerates heavy undersampling. Okell's CAPRIA (2019) established time-resolved versions of the technique. The barrier to learned reconstruction is that almost no raw 4D ASL data exist for training. The same group showed in 2025 that a network pretrained on k-space simulated from public TOF images and fine-tuned on two real slabs could reconstruct TOF at 8-fold; this paper carries that recipe across contrast and into time.",
+          "refs": [
+            {"title": "Few-shot learning for highly accelerated 3D time-of-flight MRA reconstruction", "source": "Magnetic Resonance in Medicine", "date": "2025-09-10", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12681298/"},
+            {"title": "Combined angiography and perfusion using radial imaging and arterial spin labeling", "source": "Magnetic Resonance in Medicine", "date": "2018-07-19", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6282709/"}
+          ],
+          "take": "The data-efficiency argument is convincing, but the evidence is similarity metrics on projections from a handful of healthy young men on one scanner. A prior learned from normal arterial anatomy is exactly what could smooth over or invent signal in stenosis, shunts or slow collateral filling; a patient study with reader assessment is the missing step. Read from the bioRxiv preprint.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "T1, T2 and M0 from a single frequency-swept bSSFP scan, and how slow the sweep must be",
+          "source": "arXiv 2612.33118 (Plähn, Peper, Tagliabue, Woods, Bastiaansen; University of Bern)",
+          "date": "2026-12-20",
+          "url": "https://arxiv.org/abs/2612.33118",
+          "type": "preprint",
+          "brief": "The authors test whether frequency-modulated balanced SSFP, in which the RF phase increment sweeps continuously through 360 degrees, can be analysed with the closed-form solution they developed for phase-cycled bSSFP. In Bloch simulation, T1 and T2 errors stayed under 1% for a sweep constant up to 0.1 degrees and exceeded 10% at 1 degree. In a relaxometry phantom at 3 T agreement with nominal values gave R2 of 0.99. In three volunteers (1.5 mm isotropic, TR 5 ms) the swept and 12-step phase-cycled maps differed by 1.1% for T1 and 2.2% for T2 within a 1.5 mm tolerance, in 16 min 55 s against 18 min 45 s.",
+          "context": "The bSSFP steady-state signal traces an ellipse in the complex plane as off-resonance varies, and the shape of that ellipse encodes T1, T2 and M0. Sampling it at several RF phase increments underlies PLANET (Shcherbakova 2018) and the authors' analytical method, but each increment needs its own run-up to steady state. A slow continuous sweep (Roeloffs 2019) removes those run-ups because magnetisation passes through near-steady states, at the price of distorting the ellipse if the sweep is fast. This paper sets a number on slow enough. The approach's known bias, T1 underestimation in white matter, is unchanged.",
+          "refs": [
+            {"title": "PLANET: An ellipse fitting approach for simultaneous T1 and T2 mapping using phase-cycled balanced steady-state free precession", "source": "Magnetic Resonance in Medicine", "date": "2017-05-22", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811804/"},
+            {"title": "Frequency-modulated SSFP with radial sampling and subspace reconstruction: A time-efficient alternative to phase-cycled bSSFP", "source": "Magnetic Resonance in Medicine", "date": "2018-10-25", "url": "https://doi.org/10.1002/mrm.27505"}
+          ],
+          "take": "A validity-range paper, not yet a faster method: the in vivo sweep was about 55 times slower than the limit it derives and saved two minutes of nineteen. Agreement with phase-cycled bSSFP shows equivalence to a method with a known white-matter bias, not accuracy, and there are no repeatability data. The gain would come with 2D or undersampled acquisitions near the limit, which are untested.",
+          "confidence": "full text read"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "General AI",
+      "items": [
+        {
+          "title": "Claim: Grok 4.8 will be a 1.8-trillion-parameter 'looped' model; no release, benchmark or paper, and independent tests of looping are lukewarm",
+          "source": "X posts by Elon Musk as reported by ForkLog; arXiv 2612.25599 (Zhu, Jin, Huang, You; UIUC and Princeton)",
+          "date": "2026-12-25",
+          "url": "https://forklog.com/en/musk-revises-grok-4-8-plans-announces-beta-version/",
+          "type": "industry",
+          "brief": "By ForkLog's account, Elon Musk posted on 24 December that xAI would ship a 1.8-trillion-parameter looped model as Grok 4.8 because it 'far outperformed' an unlooped 1.7-trillion one, reversing a plan stated six days earlier, and that a 3.6-trillion looped model was training. As of 28 December nothing is public: xAI's documentation lists Grok 4.7 as its newest model. Separately, a preprint of 15 December examined eight open-weight looped models up to 26 billion parameters and found that later loops kept and sharpened the top token for 42 to 68% of tokens and changed it for 3 to 22%; at matched compute nine of ten multi-loop settings were matched or beaten by a single loop with longer written reasoning.",
+          "context": "A looped model applies one block of layers several times with the same weights, so compute per token rises while parameter count stays fixed; the idea goes back to the Universal Transformer (2018) and was scaled to a 3.5-billion-parameter language model by Geiping and colleagues in 2025. Today's AI deep dive covers the mechanism, the one looped model of frontier size with open weights, and why hidden iterations worry oversight researchers.",
+          "refs": [
+            {"title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models", "source": "arXiv 2612.25599", "date": "2026-12-15", "url": "https://arxiv.org/abs/2612.25599"},
+            {"title": "Universal Transformers", "source": "arXiv 1807.03819", "date": "2018-07-10", "url": "https://arxiv.org/abs/1807.03819"},
+            {"title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach", "source": "arXiv 2502.05171", "date": "2025-02-07", "url": "https://arxiv.org/abs/2502.05171"}
+          ],
+          "take": "An executive's claim about an unreleased model: the parameter counts and the comparison have no public evidence, and the original posts were read only through secondary coverage. The preprint is the only independent data and it tested neither Grok nor any model within a factor of 25 of that size, so it tempers the claim without refuting it.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Half of 1,233 automated vestibular schwannoma segmentations were edited by a human, but only 3.3% changed volume by more than 20%",
+          "source": "arXiv 2612.34770 (Makarevich ... Verbist, Staring; Leiden University Medical Center)",
+          "date": "2026-12-21",
+          "url": "https://arxiv.org/abs/2612.34770",
+          "type": "preprint",
+          "brief": "The authors audited an in-house nnU-Net on 1,233 contrast-enhanced T1 scans from 339 patients referred from 30 Dutch hospitals between 2004 and 2025. Observers reviewed and corrected every output: 50.2% were edited, 15.0% of all scans needing medium and 6.1% major correction. Among edited scans the median volume error was 3.7%; 41 scans (3.3%) changed volume by more than 20% and 2.7% changed maximum diameter by more than 2 mm. Review and correction took a mean of 2.25 minutes per scan. Correction was far more likely in large tumours (odds ratio 37.8 at the highest size grade) and cystic ones (5.6).",
+          "context": "Schwannoma surveillance turns on growth, commonly defined as a 20% volume or 2 mm diameter change, so the useful question about a segmentation model is how often its error crosses that line, not its average overlap. Earlier work reported overlap: Shapey and colleagues (2019) reached a Dice of 93.4% on 46 single-centre radiosurgery cases, and the crossMoDA challenge (2021) 88.4% on T2 images by domain adaptation.",
+          "refs": [
+            {"title": "An artificial intelligence framework for automatic segmentation and volumetry of vestibular schwannomas from ceT1 and hrT2 MRI", "source": "Journal of Neurosurgery", "date": "2019-12-06", "url": "https://pubmed.ncbi.nlm.nih.gov/31812137/"},
+            {"title": "CrossMoDA 2021 challenge", "source": "arXiv 2201.02831 (Medical Image Analysis)", "date": "2022-01-08", "url": "https://arxiv.org/abs/2201.02831"}
+          ],
+          "take": "A welcome move from overlap scores to 'how often does the edit matter', and a model for auditing any volumetric tool, including tumour response software. The reference is the model's own output after editing, which anchors it toward the model; each patient had one observer, and correction rates ranged from 25% to 56% between observers. No code or weights are released.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "In 1.4 million preprints, statistical rigour terms surged during 2026 while the share of preregistrations that can actually be found fell from 73% to 21%",
+          "source": "arXiv 2612.31175 (Tonneau, Höltgen, Hofmann ... Röttger; Hasso Plattner Institute and collaborators)",
+          "date": "2026-12-21",
+          "url": "https://arxiv.org/abs/2612.31175",
+          "type": "preprint",
+          "brief": "The authors analysed about 1.42 million preprints from arXiv, bioRxiv and medRxiv (2022 to November 2026) and 512,028 peer reviews. On arXiv during 2026, preregistration claims rose 16-fold (0.09% to 1.40% of papers), mentions of multiple-testing correction from 1.06% to 4.08% and bootstrap confidence intervals from 0.83% to 4.76%. The practices were several times more common in papers with markers of AI use. Among papers claiming preregistration, those with a locatable plan fell from 73% in 2024 to 21% in late 2026, and those whose plan predated the first public result from 96% to 30%.",
+          "context": "",
+          "refs": [],
+          "take": "Observational, with imperfect detectors of AI use, and the rigour assessment was itself done by a language model with partial human validation; effects on medRxiv were proportionally smaller. For anyone reviewing imaging manuscripts the practical point is that the vocabulary of rigour is now cheap to produce: a claimed preregistration or correction should be checked, not credited.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Horus: an open brain MRI encoder that takes native NIfTI at any spacing, with ungated weights and modest memory needs",
+          "source": "arXiv 2612.04594 (Correnti et al.; University of Florence, University of Trento)",
+          "date": "2026-12-02",
+          "url": "https://arxiv.org/abs/2612.04594",
+          "type": "preprint",
+          "brief": "Horus is an MRI encoder pretrained by self-supervision on 977,613 public brain volumes from 136,864 subjects. With frozen weights it was compared with eleven other MRI foundation models on 33 tasks (22 brain, 11 body). On volume-level brain tasks its three sizes (121 to 464 million parameters) had win rates of 69 to 80 by the authors' metric; on dense tasks the authors state the lead is within benchmark noise. Code, three sets of weights and commands for encoding, probing, fine-tuning and pretraining are public.",
+          "context": "The model divides a scan into cubic cells of a chosen physical size (16, 8, 4 or 2 mm) and turns each cell into one token directly from the native voxels through a learned continuous kernel, so no resampling, registration, skull stripping or bias correction is needed; training uses a joint-embedding objective across cell sizes. To run it: Linux with an NVIDIA GPU, a conda environment with PyTorch 2.8, one dependency installed from GitHub, and DICOM converted to NIfTI. The README gives peak memory for a head scan as 1.5 GB at 16 mm cells and 10.7 GB at 4 mm. The shortest first test is to encode a few scans to 1,024-number embeddings and train a linear probe on a labelled list of files.",
+          "refs": [],
+          "take": "Brain-only pretraining and no preprocessing make it the most directly usable encoder for a neuroradiology cohort since BIG-FOMO, but it yields embeddings, not diagnoses, and every result is a frozen-encoder probe scored by an unusual win-rate metric. Weights are non-commercial share-alike and a required dependency is non-commercial, which permits academic research and excludes clinical use. The repository is weeks old with four commits. Not run or tested for this issue.",
+          "confidence": "full text read",
+          "code": {
+            "url": "https://github.com/miccunifi/Horus",
+            "note": "Code Apache-2.0; weights CC BY-NC-SA 4.0, ungated on Hugging Face (MICC-UniFi/Horus-*); one dependency under an NVIDIA non-commercial licence; PyTorch 2.8 with CUDA; 3D NIfTI of any contrast and spacing; Linux and NVIDIA GPU, about 1.5 to 11 GB of GPU memory depending on cell size."
+          }
+        },
+        {
+          "title": "OCHRE: an open report-evaluation metric that stops penalising disagreements about normal findings",
+          "source": "arXiv 2612.18376 (Buess et al.; FAU Erlangen-Nürnberg)",
+          "date": "2026-12-11",
+          "url": "https://arxiv.org/abs/2612.18376",
+          "type": "preprint",
+          "brief": "OCHRE modifies the GREEN report metric so that its language-model judge labels each matched, false or missed finding as normal or abnormal; errors about normal findings carry no penalty and matched abnormal findings count three times matched normal ones. The judge is a fine-tuned open model released in three sizes. Against radiologists' preferences the 8-billion-parameter judge scored 0.70 against GREEN's 0.62 on one benchmark and 0.65 against 0.59 on another, and its rank correlation on a multi-modality benchmark was 0.49 against 0.39. Agreement on error counts was unchanged on ReXVal (0.73 against 0.74).",
+          "context": "GREEN (2024) has a language model compare a candidate report with a reference, list matched findings and six kinds of error, and score matched over matched plus errors. Because every statement counts equally, a report that omits 'no pleural effusion' is penalised like one that misses a mass; OCHRE reweights by clinical relevance. To run it: pip-install from GitHub, put report pairs in a two-column file headed reference and candidate, and call one command; weights download without registration. The paper timed the largest judge at 1.7 to 8.3 seconds per pair on a data-centre GPU, and smaller judges are offered for smaller cards. A natural first test is resident draft against attending final for brain MRI reports, run locally on de-identified text.",
+          "refs": [
+            {"title": "GREEN: Generative Radiology Report Evaluation and Error Notation", "source": "Findings of EMNLP 2024", "date": "2024-11", "url": "https://aclanthology.org/2024.findings-emnlp.21/"}
+          ],
+          "take": "A sensible, readable fix with moderate gains and permissive licences (code MIT, weights Apache-2.0, marked research use only). Transfer to brain MRI reports is unproven: training is dominated by chest radiographs, the authors say long CT and MRI reports are untested, and the normal-versus-abnormal labels were produced by other language models. One commit and no issues so far. Inference only; not run or tested for this issue.",
+          "confidence": "full text read",
+          "code": {
+            "url": "https://github.com/lbuess/OCHRE",
+            "note": "Code MIT; weights Apache-2.0, ungated on Hugging Face (lbuess/OCHRE-8B, -4B, -1.7B); PyTorch and transformers; English report pairs as text in CSV, TSV or JSON; GPU recommended, with smaller judges for smaller cards."
+          }
+        },
+        {
+          "title": "brainchop-core: skull stripping and brain parcellation from one pip install, with no deep learning framework and laptop-level hardware",
+          "source": "GitHub project (neuroneural), release 1.2.3; MindGrab paper in NeuroImage 338:122074 (Fani et al.)",
+          "date": "2026-12-25",
+          "url": "https://github.com/neuroneural/brainchop-core",
+          "type": "journal",
+          "brief": "brainchop-core is a C runtime with five small 3D networks compiled in: two skull-stripping models that accept T1, T2, FLAIR, diffusion, EPI, MRA, CT and PET, and three T1-only models giving 18 or 104 labels. The peer-reviewed paper covers only the original skull stripper, trained on synthetic data: mean Dice 95.9 on 606 adult scans, better than SynthStrip in 4 dataset groups, no different in 3 and worse in 9, all within about 3%, and 9 to 40 times faster on a laptop. The parcellation figures (mean Dice 0.79 against about 0.80 for SynthSeg and FastSurfer) are the repository's own.",
+          "context": "The networks are MeshNets: stacks of dilated 3D convolutions applied at full resolution with no down-sampling, which keeps them to tens or hundreds of thousands of parameters, small enough to process a whole volume in a browser or on a CPU. To run it: pip install brainchop on Windows, macOS or Linux, then one command on a NIfTI file; weights are inside the package and scans stay on the machine. The README reports about a second on a GPU and 7 to 15 seconds on a CPU, in 1 to 2 GB of memory.",
+          "refs": [
+            {"title": "MindGrab: A spectrally-motivated architecture for accessible deep learning in neuroimaging", "source": "NeuroImage", "date": "2026-06-23", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13527664/"}
+          ],
+          "take": "The easiest of today's three releases to try and the most actively maintained (40 releases, last on 25 December), under an MIT licence. For clinical scans the README itself lists the limits: T1-only parcellation, lower accuracy on 5 mm slices, sensitivity to head tilt, parenchyma falsely labelled in a third or more of resection-cavity voxels, and untested paediatric performance. For tumour work treat it as a fast skull stripper first. Inference only; not run or tested for this issue.",
+          "confidence": "full text read",
+          "code": {
+            "url": "https://github.com/neuroneural/brainchop-core",
+            "note": "MIT; weights embedded in the package, no download; native C with CUDA, Metal, ROCm and CPU backends plus a WebGPU build, no ML framework; 3D NIfTI, T1 for parcellation and most modalities for skull stripping; runs on a recent laptop in 1 to 2 GB of memory."
+          }
+        }
+      ]
+    }
+  ]
+}
