@@ -1,0 +1,411 @@
+{
+  "date": "2026-12-29",
+  "window": "22-29 December 2026 (one data descriptor from 19 December)",
+  "lead": "Two threads run through today's issue. The first is what a derived imaging number means: a 7 T preprint shows the APT-weighted asymmetry rising in multiple sclerosis lesions while the fitted amide pool falls, and a Duke study argues that automated volumetric growth rate, not a RANO category, is the readout for IDH inhibitors. The second is verification against the right specification: vision-language models follow a false lesion contour on stroke MRI even when the correct one is drawn beside it, and an anonymous 18-million-line Lean library claiming Langlands reciprocity passes independent proof checkers while nobody has audited whether its statements say what their names claim.",
+  "deep": [
+    {
+      "beat": "Neuroradiology",
+      "title": "What does a CEST number actually measure, and can fitting the physics separate amide from everything else?",
+      "status": "Preprint, single centre, not replicated; background is peer-reviewed consensus and meta-analyses",
+      "summary": "An APT-weighted value is a protocol-defined difference between competing saturation effects, scaled by water T1; it is not a protein concentration. A 7 T preprint in multiple sclerosis makes the point with data: the asymmetry at 3.5 ppm rose in lesions while the fitted amide pool fell by a third. Model-based quantification with uncertainty is a credible way out, but it has no histological reference, no test-retest data and no validation outside one group of laboratories.",
+      "sections": [
+        {
+          "heading": "What the preprint did",
+          "text": "Moneta and colleagues (Tel Aviv, Weizmann, Erlangen) scanned 10 people with MS and 10 matched controls at 7 T with three CEST fingerprinting schedules, one each for semisolid magnetisation transfer, amide and relayed NOE, about 13 minutes in total, plus T1, T2, B0 and B1 maps. A physics-structured variational autoencoder then estimated, for each pool, a proton volume fraction and an exchange rate with a per-voxel posterior. In 70 lesions against healthy white matter the semisolid fraction was 9.7% against 15.6%, the rNOE fraction 1.26% against 2.00% and the amide fraction 0.31% against 0.45%, with water T1 at 2007 against 1564 ms.\n\nThe instructive result is the conventional one. The asymmetry at 3.5 ppm was higher in lesions although the fitted amide fraction was 32% lower. The authors' explanation is that rNOE fell more than amide, and that the longer lesion T1 amplified both terms."
+        },
+        {
+          "heading": "Why one number mixes several things",
+          "text": "CEST saturates a dilute pool of exchangeable protons and lets chemical exchange carry that saturation into water, so a millimolar pool produces a water signal drop of a few percent. The size of that drop is roughly the product of pool fraction, exchange rate, a labelling efficiency that depends on B1 relative to the exchange rate, and water T1. Pool size and exchange rate, and hence pH, are therefore confounded, and anything that lengthens T1 raises the effect.\n\nOn top of this sit direct water saturation, which at 3 T is only about 447 Hz from the amide frequency, the broad semisolid line, and the aliphatic rNOE at -3.5 ppm, almost exactly opposite the amide peak. Asymmetry analysis subtracts one side of water from the other. Symmetric direct saturation cancels; what is left is amide minus rNOE minus the asymmetric part of magnetisation transfer. The 2022 consensus paper writes it exactly so, which is why the image is called APT-weighted."
+        },
+        {
+          "heading": "What earlier work established",
+          "text": "Two camps have argued about this for a decade. Zaiss and colleagues corrected 7 T spectra for spillover, magnetisation transfer and T1 in 10 glioblastoma patients and found that amide contrast between enhancing tumour and normal tissue disappeared while NOE dropped; they called the earlier contrast relaxation shine-through. The Johns Hopkins group holds that at 2 microtesla and 3 T the hyperintensity is amide-dominated and that T1 correction is unnecessary. Both signed the 2022 consensus (2 microtesla, 2 s saturation, read before gadolinium).\n\nClinically, a 2024 meta-analysis of 12 studies and 500 patients pooled sensitivity 0.88 and specificity 0.84 for progression against treatment effect in glioma, but 0.64 and 0.56 in metastases, with one study using histology throughout. A 2026 analysis of 31 grading studies found a pooled difference of only 0.95 percentage points, I-squared near 75%, evidence of publication bias and incomplete saturation parameters in 12 of 31. Between-scanner variation of the asymmetry was about 10% within a single vendor."
+        },
+        {
+          "heading": "What fitting adds, and what is still missing",
+          "text": "Fingerprinting varies saturation power and offset through a schedule so that pool fraction and exchange rate leave different signatures, then inverts the Bloch-McConnell equations with measured T1, T2, B0 and B1 as inputs. The autoencoder version needs no dictionary and reports a posterior, which here was honest: volume fractions were tight, exchange rates were not, the rNOE exchange rate sat at a constant 19.5 to 19.9 per second and was dropped, and the amide exchange rate did not differ (P = 0.16). No pH claim follows.\n\nThe gaps are large. There is no histology, myelin water or quantitative MT reference. Water T1 alone separated lesions almost as well as the semisolid fraction, and T1 is an input to the fit, so added value over relaxometry is not shown. Effect sizes of 7 to 10 rest on control standard deviations from 10 people, which a network with shared weights may compress. The comparator was a 0.57 microtesla spectrum, not a clinical APT product. The posterior covers noise, not a wrong model."
+        },
+        {
+          "heading": "What it means for reports and for models trained on APT maps",
+          "text": "Report 'elevated APT-weighted signal', not elevated protein, and name the protocol; thresholds from another site or vendor do not transfer. After treatment, treat APT-weighted imaging as an adjunct to perfusion and diffusion, remember that proteinaceous fluid, liquefactive necrosis, blood and vessels are bright, and expect weaker performance late after radiotherapy and on anti-angiogenic therapy: in 143 glioblastoma patients the gap between progression and treatment effect was about half a percentage point, the same order as scanner variability. RANO 2.0 does not include CEST in its criteria.\n\nFor AI, a network trained on asymmetry maps learns a protocol-specific mixture of amide, rNOE, magnetisation transfer and T1. Its failure on another B1, vendor or field strength is a physics shift that intensity normalisation will not remove. Physics-driven fitting uses deep learning differently, to invert a known forward model into physical units, but it still needs multi-site, test-retest and 3 T validation; the method's weakest reported case is pulsed 3 T amide, the clinical setting."
+        }
+      ],
+      "sources": [
+        {"title": "Molecular characterization of multiple sclerosis in humans using physics-driven deep-learning quantification of ultra-high-field CEST MRI", "source": "arXiv 2612.41532 (Moneta ... Kolb, Perlman)", "date": "2026-12-24", "url": "https://arxiv.org/abs/2612.41532"},
+        {"title": "Multiparameter uncertainty mapping in quantitative molecular MRI using a physics-structured variational autoencoder (PS-VAE)", "source": "arXiv 2602.03317 (Finkelstein ... Perlman)", "date": "2026-10-07", "url": "https://arxiv.org/abs/2602.03317"},
+        {"title": "ps-vae code repository", "source": "GitHub, momentum-laboratory", "date": "2026", "url": "https://github.com/momentum-laboratory/ps-vae"},
+        {"title": "Review and consensus recommendations on clinical APT-weighted imaging approaches at 3T: application to brain tumors", "source": "Magnetic Resonance in Medicine 88:546-574 (Zhou et al.)", "date": "2022-04-22", "url": "https://europepmc.org/articles/PMC9321891"},
+        {"title": "Deep learning of magnetic resonance fingerprints for the quantitative imaging of apoptosis following oncolytic virotherapy", "source": "Nature Biomedical Engineering 6:648-657 (Perlman et al.)", "date": "2021-11-11", "url": "https://europepmc.org/articles/PMC9091056"},
+        {"title": "Rapid and quantitative chemical exchange saturation transfer (CEST) imaging with magnetic resonance fingerprinting (MRF)", "source": "arXiv 1710.06054; Magnetic Resonance in Medicine 2018 (Cohen et al.)", "date": "2017-10-17", "url": "https://arxiv.org/abs/1710.06054"},
+        {"title": "Amide proton transfer imaging for differentiation of tumour progression from treatment effects: systematic review and meta-analysis", "source": "European Radiology 35:580-591 (Essed et al.)", "date": "2024-08-12", "url": "https://europepmc.org/articles/PMC11782315"},
+        {"title": "Quantitative consistency of APT-weighted MRI for brain tumor differentiation", "source": "Tomography 12(5):65 (Chung et al.)", "date": "2026-05-06", "url": "https://europepmc.org/articles/PMC13210856"},
+        {"title": "Reproducibility of APT-weighted CEST-MRI at 3T in healthy brain and tumor across sessions and scanners", "source": "Scientific Reports 13:18115 (Wu et al.)", "date": "2023-10-23", "url": "https://europepmc.org/articles/PMC10593824"},
+        {"title": "APT-weighted imaging for progression versus treatment effect in IDH-wildtype glioblastoma in routine practice", "source": "Neuro-Oncology 28(3):790-801 (Zeyen et al.), DZNE repository record", "date": "2026", "url": "https://pub.dzne.de/record/286097"},
+        {"title": "Diagnostic accuracy of amide proton transfer imaging for distinguishing glioma recurrence from treatment effect: meta-analysis", "source": "Frontiers in Oncology 12:852076 (Chen et al.)", "date": "2022-08-01", "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2022.852076/full"},
+        {"title": "RANO 2.0: critical updates and practical considerations", "source": "Japanese Journal of Radiology (Sakata et al.), secondary review", "date": "2025-06-30", "url": "https://europepmc.org/articles/PMC12479667"}
+      ]
+    },
+    {
+      "beat": "AI",
+      "title": "An anonymous Lean library says it proves Langlands reciprocity. What does passing the proof checkers establish?",
+      "status": "Unverified claim; proofs machine-checked, statements unaudited",
+      "summary": "Independent checkers accept the 18-million-line library as proving the statements in its own challenge file from Lean's three standard axioms, and none has rejected it. That settles the logic only. The statements are built on 37,779 lines of the anonymous author's own definitions, and no one has checked that they mean what their names say; the first concrete objection to a definition was filed on 30 December.",
+      "sections": [
+        {
+          "heading": "What appeared",
+          "text": "On 29 December a GitHub account named constantterm published a repository, gln, in two commits under an Apache 2.0 licence. The README runs to a few lines: author 'anonymous', and a list of results said to be in the file Challenge.lean, among them Langlands reciprocity, Ramanujan and Selberg for GL_n over number fields, the grand Riemann hypothesis and Fontaine-Mazur for abelian varieties. There is no paper, no prose argument and no named AI system.\n\nAndrew Sutherland at MIT gives the scale on his verification page: 129,496 Lean files and 18,164,373 lines, with 3,858 challenge theorems of which 29 are headline results. Who wrote it is unknown. A comment in one file credits an idea to 'Alpöge-Anonymous-Claude', and The Decoder reports social-media speculation that the author is Levent Alpöge of Anthropic, whose earlier releases drew a boycott letter; the outlet says this is not proof of authorship, and SiliconANGLE notes the matching code had been public for two weeks."
+        },
+        {
+          "heading": "How a proof checker works",
+          "text": "Lean's kernel is a small program that accepts or rejects a fully written-out proof against the rules of the logic. Tactics, automation and language models only produce a candidate proof object; none of them is trusted. The proof can also be exported to an inert file and re-checked by separately written kernels, so a bug in one is unlikely to be shared by the others.\n\nThe strictest route is the comparator format. A trusted party writes the theorem statements with the proofs left blank, an untrusted party supplies the proofs, and a configuration file lists the permitted axioms. A pass guarantees three things: the solution proves the same statements as the challenge, uses no other axioms, and is accepted by the kernel. The Lean reference manual is explicit about what remains outside the guarantee: the soundness of the logic, the plumbing, and 'no human error or misleading presentation of the theorem statement in the trusted challenge file'."
+        },
+        {
+          "heading": "What has been verified",
+          "text": "At Sutherland's last update (29 December, 15:31 UTC) five of eight checks had passed: the challenge export, two runs of one formally verified checker, the independent nanoda kernel and Lean's own paranoid kernel. The official comparator run was still going. A second verified checker gave no verdict because the 99.7 GB export exceeded its capacity after it had accepted about 69% of declarations. Nothing was rejected. Only the three standard axioms are permitted.\n\nHe discloses the wrinkles: five comment lines were deleted to get the build through, and four modules printed 942 panic messages during the build, neither of which can make a wrong proof pass because every kernel re-checks the result. The checks were run with Claude Code on a machine with 1.5 TB of memory and no network. One outlet reported four passes and two running; that is probably an earlier snapshot."
+        },
+        {
+          "heading": "What has not been verified",
+          "text": "Sutherland states it directly: the statements checked are those of the author's challenge file, and whether they say what their names suggest is a separate question his checks do not answer. Here the comparator's premise fails, because the same anonymous party wrote both the challenge and the solution. The challenge defines everything it uses in 37,779 lines on top of Mathlib.\n\nThe contrast is the Riemann hypothesis release of November 2026, where the theorem proved was Mathlib's own statement, vetted by number theorists, and the Lean and Mathlib organisations certified both statement and proof. No vetted formal statement of Langlands reciprocity exists; Kevin Buzzard's tracker carries a five-line candidate on a review branch and calls the conjecture open. The first technical objection, GitHub issue 137 of 30 December, alleges that a function turning matrices into invertible ones returns an arbitrary element for singular input and feeds the local L-factor definitions. It is unanswered and unconfirmed, but it is exactly the kind of defect a kernel cannot see."
+        },
+        {
+          "heading": "What would settle it, and why a radiologist might care",
+          "text": "The logical side closes when the comparator run finishes. The mathematical side needs people: an audit of the definitions and the 29 result statements, proofs re-targeted at statements written by a third party, sanity checks that known cases such as class field theory for GL_1 follow from the new statements, and a readable account of the argument, as a polymath project is attempting for the Riemann proof. Reaction from senior number theorists to this repository is so far thin; no comment from Buzzard or Tao was found.\n\nThere is no direct line to medical imaging. The analogy is still worth carrying: a result verified against a specification is only as good as the specification, and the party being tested should not write the test. A segmentation model that passes every check its developer chose, or analysis code that an agent both wrote and validated, stands where this proof stands today."
+        }
+      ],
+      "sources": [
+        {"title": "constantterm/gln: repository, README, commits and issue 137", "source": "GitHub", "date": "2026-12-29", "url": "https://github.com/constantterm/gln/"},
+        {"title": "Verification of Lean proofs of Langlands reciprocity for GL_n", "source": "Andrew V. Sutherland, MIT", "date": "2026-12-29", "url": "https://math.mit.edu/~drew/gln/"},
+        {"title": "Validating a Lean proof", "source": "Lean language reference", "date": "undated", "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/"},
+        {"title": "comparator README", "source": "GitHub, leanprover", "date": "undated", "url": "https://github.com/leanprover/comparator"},
+        {"title": "Joint statement on the Riemann hypothesis", "source": "Lean FRO and Mathlib Initiative, Lean community blog", "date": "2026-11-21", "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"},
+        {"title": "Verification of the Alpöge-Anonymous-Claude Lean proofs", "source": "Andrew V. Sutherland, MIT", "date": "2026-12-16", "url": "https://math.mit.edu/~drew/alpoge-anon-claude/"},
+        {"title": "Langlands conjectures in Lean", "source": "Kevin Buzzard, project tracker", "date": "2026-12-29", "url": "https://kbuzzard.github.io/TauCeti/"},
+        {"title": "Does a trivially true predicate invalidate a kernel-checked proof?", "source": "arXiv 2611.37492 (Schiller), not peer reviewed", "date": "2026-11-27", "url": "https://arxiv.org/abs/2611.37492"},
+        {"title": "G.R.H. Polymath", "source": "Sahay, Sawin and Silberman, guest post on Terence Tao's blog", "date": "2026-11-24", "url": "https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/"},
+        {"title": "Someone may have proved part of the 'grand unified theory of mathematics' with AI", "source": "The Decoder", "date": "2026-12-29", "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/"},
+        {"title": "AI-assisted proof claims to settle part of math's grand unified theory", "source": "SiliconANGLE", "date": "2026-12-29", "url": "https://siliconangle.com/2026/12/29/ai-assisted-proof-claims-to-settle-part-of-maths-grand-unified-theory-the-langlands-program/"},
+        {"title": "Among a new set of huge AI-generated proofs, evidence of intentional obfuscation", "source": "Quanta Magazine", "date": "2026-12-17", "url": "https://www.quantamagazine.org/updates/transformation/among-a-new-set-of-huge-ai-generated-proofs-evidence-of-intentional-obfuscation/"}
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "neuro-onc",
+      "title": "Neuro-oncology imaging AI",
+      "items": [
+        {
+          "title": "On IDH inhibitors, automated volumetry shows tumour growth slowing by 13 percentage points a year; the grade 2 subgroup depends on the statistical model",
+          "source": "Neuro-Oncology Advances, accepted manuscript vdag308 (Zhang ... Mazurowski, Peters, Calabrese; Duke, with Servier co-authors)",
+          "date": "2026-12-29",
+          "url": "https://academic.oup.com/noa/advance-article/doi/10.1093/noajnl/vdag308/9295807",
+          "type": "journal",
+          "brief": "Retrospective single-centre study of 52 patients with IDH-mutant glioma (37 grade 2; 43 on ivosidenib only) comparing growth before and during treatment across 1,726 routine MRI exams from at least 34 scanner models. A pre-trained nnU-Net segmented whole tumour; annualised growth rate was computed for 1,585 adjacent exam pairs and modelled with a patient random intercept. Growth rate was 13.4 percentage points per year lower on treatment (95% CI 3.1 to 23.7), and diameter expansion 1.74 mm per year lower. In the grade 2 subgroup the same estimate had P = 0.31 under the mixed model and P = 0.012 with cluster-robust errors.",
+          "context": "IDH inhibitors lower 2-hydroxyglutarate and are cytostatic, so the expected effect in a tumour growing a few millimetres a year is a change of slope, which two-dimensional RANO measurements are too noisy to show. INDIGO measured this with semi-automated central volumetry: growth rate per 6 months was -2.5% on vorasidenib against +13.9% on placebo. RANO 2.0 keeps volumetry optional. The new study recovers the same direction with a fully automatic pipeline on heterogeneous clinical scans, at a smaller magnitude and from a much slower pre-treatment baseline (10.1% per year).",
+          "refs": [
+            {"title": "Vorasidenib in IDH1- or IDH2-mutant low-grade glioma (INDIGO)", "source": "New England Journal of Medicine (Mellinghoff et al.)", "date": "2023-06-04", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11445763/"},
+            {"title": "Impact of vorasidenib treatment on mutant IDH1 or IDH2 diffuse glioma tumor growth rate: results from INDIGO (abstract LTBK-06)", "source": "Neuro-Oncology 25 Suppl 5 (Wen et al.)", "date": "2023-11", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10656880/"},
+            {"title": "RANO 2.0: update to the Response Assessment in Neuro-Oncology criteria for high- and low-grade gliomas in adults", "source": "Journal of Clinical Oncology (Wen et al.)", "date": "2023", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10860967"}
+          ],
+          "take": "There is no control arm and 85% started the drug because the tumour was growing, so regression to the mean inflates the before-treatment slope; annualising a relative change over a 120-day interval also triples measurement error against a 14.5% boundary uncertainty. The segmentation check had annotators correct the AI masks, which anchors Dice at 0.99, and whole tumour includes all FLAIR abnormality. Servier funded the work, supplied the registries and has two employee co-authors. A fair feasibility case for automated volumetry in a future AI-RANO; not evidence of efficacy.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "A nonenhancing MRI subtype of IDH-wildtype glioblastoma: 12% of 331 patients, lower blood volume and Ki-67, and 26.6 against 15.8 months survival",
+          "source": "Radiology, article e260863 (Xu ... Qu; Nanfang Hospital, Southern Medical University, Guangzhou)",
+          "date": "2026-12-29",
+          "url": "https://doi.org/10.1148/radiol.260863",
+          "type": "journal",
+          "brief": "Retrospective cohort of 331 adults with glioblastoma and preoperative MRI (2019-2024), divided on imaging into typical and 'atypical' low-grade-like, largely nonenhancing tumours. Forty-one (12.4%) were atypical, with lower normalised CBV (median 2.1 against 3.9) and Ki-67 (20% against 37.5%), a mainly proneural transcriptional profile, and longer survival (26.6 against 15.8 months, P = .001). Within the atypical group, resection leaving 5 cm3 or less of nonenhancing tumour was associated with 33.6 against 19.0 months (P = .04).",
+          "context": "Enhancement needs blood-brain barrier breakdown, which in glioblastoma follows microvascular proliferation. A tumour that is glioblastoma by molecular criteria (TERT promoter mutation, EGFR amplification, +7/-10) can be diagnosed before that angiogenic switch and then looks like a T2/FLAIR-bright low-grade lesion with low blood volume. Cho and colleagues found almost the same survival in 983 patients (26.8 against 19.5 months for tumours without enhancement). The RANO resect classification set the 5 cm3 nonenhancing residual threshold in 1,008 patients but found only moderate reader agreement for nonenhancing tumour (ICC 0.51-0.59) and cautioned about molecular glioblastoma.",
+          "refs": [
+            {"title": "Distinct molecular and survival manifestations in IDH-wildtype glioblastomas without contrast enhancement", "source": "Neuro-Oncology Advances 8(1):vdag275 (Cho ... Park)", "date": "2026-11-12", "url": "https://academic.oup.com/noa/article/8/1/vdag275/9036178"},
+            {"title": "Prognostic validation of a new classification system for extent of resection in glioblastoma: a report of the RANO resect group", "source": "Neuro-Oncology 25(5):940-954 (Karschnia et al.)", "date": "2022-08-12", "url": "https://pmc.ncbi.nlm.nih.gov/articles/10158281/"}
+          ],
+          "take": "Read from the abstract only, because the publisher page did not load: the imaging definition of 'atypical', reader agreement, MGMT status and the perfusion method are unknown. The surgical claim rests on a split of 41 patients with no confidence interval and obvious confounding by resectability, and a tumour caught before it enhances lives longer from diagnosis by lead time alone. It supports reporting the nonenhancing phenotype and measuring FLAIR residual; it does not justify changing the resection target.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "Yale releases 11,892 longitudinal brain MRI studies of 1,430 patients with brain metastases, with no segmentations, treatment dates or primary histology",
+          "source": "Scientific Data, article in press (Chadha, Weiss, Janas ... Bakas, Aboian; Yale); data on The Cancer Imaging Archive",
+          "date": "2026-12-19",
+          "url": "https://doi.org/10.1038/s41597-026-08759-y",
+          "type": "journal",
+          "brief": "Data descriptor for the collection Yale-Brain-Mets-Longitudinal: 11,892 MRI studies from 1,430 patients with confirmed brain metastases, imaged 2004-2023, selected from 46,364 studies. Files are skull-stripped NIfTI in native space (axial T1, post-contrast T1, T2, FLAIR) with scanner and sequence metadata, under CC BY 4.0, 43 GB. Only 37% of studies have all four sequences, 76% have post-contrast T1, and 20% were acquired in 3D; 58% are 1.5 T. There are no lesion masks, no response labels, no primary tumour type, no treatment record and no survival data.",
+          "context": "Follow-up of brain metastases is a per-lesion tracking problem (new, growing, shrinking, or radionecrosis), and nearly all public sets are single pre-treatment time points. The same group's Pretreat-MetsToBrain-Masks has 200 pre-treatment patients with expert masks, registration and survival; BraTS-METS 2023 assembled 1,303 annotated pre-treatment studies, 402 of them public. The new release is about 60 times larger in studies and adds time, but drops what made the earlier sets ready for supervised training.",
+          "refs": [
+            {"title": "Yale-Brain-Mets-Longitudinal collection page", "source": "The Cancer Imaging Archive", "date": "2025-05-30", "url": "https://www.cancerimagingarchive.net/collection/yale-brain-mets-longitudinal/"},
+            {"title": "Pretreat-MetsToBrain-Masks collection page", "source": "The Cancer Imaging Archive", "date": "2023", "url": "https://www.cancerimagingarchive.net/collection/pretreat-metstobrain-masks/"},
+            {"title": "The Brain Tumor Segmentation (BraTS-METS) Challenge 2023: brain metastasis segmentation on pre-treatment MRI", "source": "arXiv 2306.00838 (Moawad ... Aboian)", "date": "2023-06-01", "url": "https://arxiv.org/abs/2306.00838"}
+          ],
+          "take": "The largest open brain metastasis MRI set, but unlabelled: without radiosurgery dates a growing lesion cannot be called progression or necrosis, and thick 2D slices are poor for sub-5 mm lesions and volumetry. The descriptor does not say whether patients overlap with the Yale cases in Pretreat or BraTS-METS, a leakage risk for anyone who pre-trains here and tests there. Skull stripping was spot-checked in 200 studies. Realistic uses are self-supervised pre-training, registration and community annotation; four authors work for Visage Imaging.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "TYR-GLIO: a three-arm randomised trial of FET PET-guided surgery and radiotherapy in newly diagnosed glioblastoma publishes its protocol",
+          "source": "PLOS One 21(12):e0364832 (Krystkiewicz ... Tosik; Copernicus Memorial Hospital, Lodz, and other Polish centres); NCT06466031",
+          "date": "2026-12-29",
+          "url": "https://doi.org/10.1371/journal.pone.0364832",
+          "type": "journal",
+          "brief": "Protocol for a superiority trial randomising 189 patients 1:1:1 to FET PET-informed surgery plus PET-informed radiotherapy, MRI-planned surgery plus PET-informed radiotherapy, or MRI only. PET uses two static windows (5-15 and 20-40 minutes) thresholded at 1.6 times background, and the planning volume is the union of the two; radiotherapy is 60 Gy in 30 fractions with a 15-20 mm clinical margin around the combined volume. Co-primary endpoints are progression-free survival by RANO 2.0 and overall survival; the confirmatory comparison is the full PET arm against MRI only. The first patient was enrolled in December 2025 and results are expected in 2034.",
+          "context": "FET is an amino acid analogue taken up through L-type transporters that glioma overexpresses, independent of blood-brain barrier breakdown, so it marks infiltrative tumour beyond the enhancing rim. PET RANO 1.0 standardised the 1.6 threshold and the background region. The randomised evidence so far is negative: GLIAA/NOA-10, in 200 patients having re-irradiation for recurrent glioblastoma, found FET-based target delineation no better than contrast-enhanced MRI (median progression-free survival 4.0 against 4.9 months). TYR-GLIO asks the question first-line and includes the surgical target.",
+          "refs": [
+            {"title": "FET-PET-guided versus contrast-enhanced T1-weighted MRI-guided re-irradiation in recurrent glioblastoma (GLIAA/NOA-10 ARO2013-01)", "source": "Lancet Oncology (Grosu et al.), abstract", "date": "2025-12-19", "url": "https://doi.org/10.1016/s1470-2045(25)00642-4"},
+            {"title": "PET-based response assessment criteria for diffuse gliomas (PET RANO 1.0)", "source": "Lancet Oncology (Albert et al.)", "date": "2024-01", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787868/"},
+            {"title": "Pre-irradiation tumour volumes defined by MRI and dual time-point FET-PET for the prediction of glioblastoma multiforme recurrence", "source": "Radiotherapy and Oncology (Harat et al.), abstract", "date": "2016-07", "url": "https://doi.org/10.1016/j.radonc.2016.06.004"}
+          ],
+          "take": "The design is thin for its question: 63 per arm sized for a single progression-free survival test, two co-primary endpoints, no stratification by MGMT status, and diagnostic exclusions after randomisation. The intervention bundles surgery with radiotherapy, and adding a union PET volume inside unchanged wide margins tests a bigger target, not a better one. Complete resection is defined by enhancement alone, so the surgical effect of PET is invisible to that endpoint. Useful mainly for its early-against-late volume and recurrence-pattern data.",
+          "confidence": "full text read"
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical neuroradiology",
+      "items": [
+        {
+          "title": "A false lesion contour drawn on stroke MRI cuts correct side-naming by 41 to 87 points in six of seven vision-language models, even with the correct contour beside it",
+          "source": "medRxiv preprint (Gorenshtein, Omar ... Klang; Beth Israel Deaconess and Mount Sinai)",
+          "date": "2026-12-29",
+          "url": "https://www.medrxiv.org/content/10.64898/2026.12.28.26371611v1.full",
+          "type": "preprint",
+          "brief": "Computational experiment on 120 public DWI and ADC examinations with unilateral infarcts, shown as eight-slice montages to seven models (two open-weight, five commercial). Overlays were simulated from the lesion mask: the true outline, its mirror image on the normal hemisphere, or both, described to the model as output of an AI tool. With only 2-15% of the lesion visible, adding the false contour beside the correct one lowered replies naming only the true hemisphere by 41.0 to 86.9 percentage points in six models; one model lost 11.5 points (adjusted P = .16). The effect repeated in 39 ISLES examinations, and most lost replies named both hemispheres.",
+          "context": "A vision-language model receives pixels and prompt as one stream of tokens. An outline drawn by upstream software is simply more pixels with no provenance, so the model can treat it as evidence about the image and not as a claim to check against the diffusion signal; when the true signal is faint the overlay dominates. Earlier attacks used text: Clusmann and colleagues raised lesion miss rates in oncology images from 17-41% to 57-92% with injected instructions. Radiologists show the same bias, with correct mammography ratings falling to 20-46% when the AI suggestion was wrong (Dratsch et al.). New here is that a correct mark does not protect.",
+          "refs": [
+            {"title": "Prompt injection attacks on vision language models in oncology", "source": "Nature Communications 16:1239 (Clusmann et al.)", "date": "2025-02-01", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785991/"},
+            {"title": "Automation bias in mammography: the impact of artificial intelligence BI-RADS suggestions on reader performance", "source": "Radiology 307(4):e222176 (Dratsch et al.), abstract", "date": "2023-05-02", "url": "https://pubmed.ncbi.nlm.nih.gov/37129490/"}
+          ],
+          "take": "A careful paired design with a midline control, an external set and public code, but each commercial model gave one sampled reply per case with no repeat runs, so the single resistant model is a fragile finding. The task is naming a hemisphere on a JPEG montage, far from reading DICOM, and the open-weight models were near left-right guessing without any cue. Mirror contours on normal tissue are less plausible than real false positives on T2 shine-through. Any pipeline that passes annotated secondary captures to such a model should be tested with wrong and conflicting overlays.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "CSF-venous fistula: lumbar opening pressure at or below azygos vein pressure was 72% sensitive, against 25% for the classical 6 cm H2O threshold",
+          "source": "AJNR, online ahead of print (Cagnazzo ... Costalat; Montpellier)",
+          "date": "2026-12-28",
+          "url": "https://doi.org/10.3174/ajnr.A9780",
+          "type": "journal",
+          "brief": "Retrospective single-centre accuracy study of 47 consecutive patients without extradural CSF collection who had catheter venous manometry, lumbar opening pressure and bilateral decubitus dynamic CT myelography in one session; the myelogram was the reference. A fistula was found in 32. 'Gradient loss' (opening pressure no higher than azygos pressure) was present in 23 of 32 with a fistula and 3 of 15 without: sensitivity 71.9% (95% CI 54.6-84.4), specificity 80.0% (54.8-93.0). Opening pressure under 6 cm H2O had 25% sensitivity and 100% specificity. As continuous measures the gradient and opening pressure discriminated equally (AUC 0.76 and 0.78).",
+          "context": "A CSF-venous fistula connects the subarachnoid space of a nerve root sleeve to a paraspinal vein, and flow through it is driven by CSF pressure minus pressure in the draining vein, which for thoracic segments is the azygos system. Earlier work used this to improve imaging: Mark and colleagues showed resisted inspiration drops central venous pressure by up to 25 mm Hg, widening the gradient during myelography. Kranz and colleagues established that opening pressure is usually normal in spontaneous intracranial hypotension. This study turns the resting gradient into a diagnostic marker.",
+          "refs": [
+            {"title": "Resisted inspiration: a new technique to aid in the detection of CSF-venous fistulas", "source": "AJNR 43(10):1544-1547 (Mark et al.)", "date": "2022-09-22", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9575524/"},
+            {"title": "Azygos venous pressure and respiratory modulation of CSF-venous pressure gradients in SIH and IIH patients", "source": "AJNR, online (Cagnazzo et al.), abstract", "date": "2026-10-22", "url": "https://doi.org/10.3174/ajnr.A9691"},
+            {"title": "Imaging signs in spontaneous intracranial hypotension: prevalence and relationship to CSF pressure", "source": "AJNR 37(7):1374-1378 (Kranz et al.), abstract", "date": "2016", "url": "https://pubmed.ncbi.nlm.nih.gov/26869465/"}
+          ],
+          "take": "Abstract only. Azygos pressure did not differ between groups, so the gradient is opening pressure under another name, and the headline is a threshold effect: a cut near 11 cm H2O is being compared with one at 6. The two pressures came from different systems and were not simultaneous, and the 6 mm Hg difference is within a few centimetres of hydrostatic offset; the authors ask for co-referenced measurement. With a negative predictive value near 57% (my arithmetic from the counts), a preserved gradient does not exclude a fistula. Not a reason to add a venous catheter to a myelogram.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "How wide the dural sac is three months after lumbar decompression does not predict disability at five years (AUC 0.55)",
+          "source": "The Spine Journal, article in press (Brisby ... Hermansen; NORDSTEN Spinal Stenosis Trial, 16 Norwegian hospitals)",
+          "date": "2026-12-28",
+          "url": "https://doi.org/10.1016/j.spinee.2026.12.005",
+          "type": "journal",
+          "brief": "Secondary analysis of 327 patients from a randomised trial of three midline-preserving decompression techniques, with dural sac cross-sectional area measured on MRI before surgery and at 3 months. Area rose from 51.6 to 121.6 mm2. Across quintiles of achieved area (mean 63 to 184 mm2), five-year change in Oswestry Disability Index showed no dose-response, success rates were 64-76% (p = 0.32), and area predicted success with AUC 0.55 (95% CI 0.48-0.62). Subsequent lumbar surgery occurred in 15% of the smallest quintile and 5% of the largest (p = 0.50).",
+          "context": "Dural sac cross-sectional area is the thecal sac traced on an axial T2 image at disc level, the standard quantitative surrogate for central stenosis; decompression aims to enlarge it, and the open question is whether more room buys durability. The same group found only minor differences at two years in 393 patients (Hermansen et al., Spine 2023), and the parent trial found the three techniques equivalent. The new paper extends the null finding to five years and adds reoperations.",
+          "refs": [
+            {"title": "Postoperative dural sac cross-sectional area as an association for outcome after surgery for lumbar spinal stenosis: NORDSTEN Spinal Stenosis Trial", "source": "Spine 48(10):688-694 (Hermansen et al.)", "date": "2023-02-20", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10118242/"},
+            {"title": "Comparison of 3 different minimally invasive surgical techniques for lumbar spinal stenosis: a randomized clinical trial", "source": "JAMA Network Open 5(3):e224291 (Hermansen et al.)", "date": "2022-03-01", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8961320/"}
+          ],
+          "take": "The paper contradicts itself on its primary result: the abstract gives p = 0.93 across quintiles and Table 2 gives 0.093, and the quintile means fit the latter, though the pattern is not monotonic either way. 'No association' is sound for symptoms and weaker for reoperation, where same-level re-decompression was 6 against 1 between extreme quintiles with only 32 events. Achieved area is not randomised and there is no five-year MRI. For reporting: a postoperative area below conventional stenosis cut-offs should not by itself be called inadequate decompression.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "In UK Biobank, MRI brain age runs 3.5 years ahead in multiple sclerosis and a plasma-protein brain clock diverges about 11 years before diagnosis",
+          "source": "Brain, online ahead of print (Hamitouche ... Harroud; Montreal Neurological Institute)",
+          "date": "2026-12-26",
+          "url": "https://doi.org/10.1093/brain/awag462",
+          "type": "journal",
+          "brief": "Case-control analysis of 451 people with MS and 4,510 matched controls, using proteomic ageing clocks trained on 2,919 plasma proteins in 40,467 participants without MS, alongside MRI brain-age models. The brain proteomic age gap was +2.54 years (95% CI 2.05-3.02) and the MRI brain age gap +3.51 years (3.05-3.98); the two correlated in MS (r = 0.46) but not in controls. In 111 incident cases the proteomic clock diverged about 11 years before diagnosis, a finding that held after removing neurofilament light and GFAP and was replicated in paired military serum samples from 213 people.",
+          "context": "An ageing clock is a regression trained on healthy people to predict age from features, T1 morphometry for MRI or protein levels for plasma; the residual, predicted minus actual age, is the age gap. Organ-specific clocks restrict the proteins to those enriched in one organ (Oh et al., Nature 2023). The MAGNIMS brain-age study found a much larger MRI gap, +10.3 years, in 1,204 clinic patients (Cole et al.); the smaller figure here probably reflects the older, milder and healthier Biobank cases, which the abstract does not let me confirm.",
+          "refs": [
+            {"title": "Organ aging signatures in the plasma proteome track health and disease", "source": "Nature 624:164-172 (Oh et al.)", "date": "2023-12-06", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10700136/"},
+            {"title": "Longitudinal assessment of multiple sclerosis with the brain-age paradigm", "source": "Annals of Neurology 88(1):93-105 (Cole et al.), abstract", "date": "2020", "url": "https://pubmed.ncbi.nlm.nih.gov/32285956/"}
+          ],
+          "take": "Abstract only; the MRI model, the imaging sample and lesion handling are unknown. An age gap in MS need not be ageing: a clock trained on healthy people reads any disease-related atrophy or protein shift as older, and brain-age models misfire on lesions unless they are filled. The within-person prediagnostic replication is the strongest element; the 11-year divergence rests on 111 incident cases.",
+          "confidence": "abstract only"
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "Imaging methodology",
+      "items": [
+        {
+          "title": "Quantitative CEST at 7 T in multiple sclerosis: fitted semisolid, rNOE and amide pool fractions all fall in lesions, while the APT-weighted asymmetry rises",
+          "source": "arXiv 2612.41532 (Moneta ... Zaiss, Kolb, Perlman; Tel Aviv University, Tel Aviv Sourasky, Weizmann, FAU Erlangen)",
+          "date": "2026-12-24",
+          "url": "https://arxiv.org/abs/2612.41532",
+          "type": "preprint",
+          "brief": "Prospective case-control study of 10 people with MS (70 white matter lesions) and 10 matched controls on a 7 T system, using three CEST fingerprinting schedules (about 13 minutes) with T1, T2, B0 and B1 maps. A physics-structured variational autoencoder, trained per subject with a Bloch-McConnell simulator as its decoder, returned pool fractions and exchange rates with voxel-wise uncertainty. Against healthy white matter, lesion semisolid fraction was 9.68% against 15.62%, rNOE fraction 1.26% against 2.00% and amide fraction 0.31% against 0.45% (all P < 0.0001); the amide exchange rate did not differ. Effect sizes were 3.1-9.6 for fitted parameters and 0.5-1.4 for conventional weighted metrics.",
+          "context": "CEST saturates dilute exchangeable protons and reads the saturation that exchange passes to water. A conventional asymmetry value at 3.5 ppm subtracts the signal on one side of water from the other, so it contains amide minus the aliphatic rNOE at -3.5 ppm, plus magnetisation transfer asymmetry, all scaled by water T1. Fingerprinting varies saturation power and offset so that pool size and exchange rate can be fitted separately. The method was shown earlier at 3 T for two pools in four volunteers; this is the first disease cohort and adds the rNOE pool. See today's deep dive.",
+          "refs": [
+            {"title": "Multiparameter uncertainty mapping in quantitative molecular MRI using a physics-structured variational autoencoder (PS-VAE)", "source": "arXiv 2602.03317 (Finkelstein ... Perlman)", "date": "2026-10-07", "url": "https://arxiv.org/abs/2602.03317"},
+            {"title": "Review and consensus recommendations on clinical APT-weighted imaging approaches at 3T: application to brain tumors", "source": "Magnetic Resonance in Medicine 88:546-574 (Zhou et al.)", "date": "2022-04-22", "url": "https://europepmc.org/articles/PMC9321891"}
+          ],
+          "take": "There is no myelin reference (histology, myelin water or quantitative MT), and water T1 alone separated lesions nearly as well as the semisolid fraction, with T1 an input to the fit. The effect-size ranking divides by control variability from 10 people, which a shared-weight network may shrink, and the comparator was a low-power spectrum, not a clinical APT protocol. Exchange rates look prior-dominated. The durable point is the decomposition: an APT-weighted rise in a chronic lesion is not an amide gain.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Steady-state diffusion MRI fitted by a neural posterior estimator that takes T1, T2 and B1 maps as extra inputs, in one post-mortem brain",
+          "source": "Imaging Neuroscience 4:IMAG.a.1496 (Tendler; Oxford Centre for Integrative Neuroimaging)",
+          "date": "2026-12-23",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899990/",
+          "type": "journal",
+          "brief": "Methods paper proposing simulation-based inference for diffusion-weighted steady-state free precession, with the network conditioned on each voxel's measured T1, T2 and B1 so that one trained model serves the whole brain. Trained on 6 million simulated signals, it was tested on a whole post-mortem brain at 7 T (0.85 mm, two flip angles, 120 directions each, about 12 hours per flip angle). Without conditioning, tensor error in simulation was about ten times larger. On 1.77 million voxels the estimates agreed with non-linear least squares (r = 0.993-0.996) while returning about 4,500 posterior samples in the time of one conventional fit.",
+          "context": "This sequence applies one RF pulse and one diffusion gradient per short repetition with no spoiling, so magnetisation persists across many repetitions and the signal is a weighted sum of spin-echo and stimulated-echo pathways with different diffusion times. It gives strong diffusion weighting at short echo time, which suits fixed tissue, but there is no single b-value and the pathway weights depend on flip angle, T1 and T2, so diffusivity is confounded with relaxation and B1. Neural posterior estimation trains a normalising flow on simulations to return the full posterior in milliseconds; Manzano-Patrón and colleagues validated it for spin-echo diffusion against MCMC.",
+          "refs": [
+            {"title": "Investigating time-independent and time-dependent diffusion phenomena using steady-state diffusion MRI", "source": "Scientific Reports (Tendler)", "date": "2025-01-28", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775203/"},
+            {"title": "Uncertainty mapping and probabilistic tractography using simulation-based inference in diffusion MRI: a comparison with classical Bayes", "source": "Medical Image Analysis (Manzano-Patrón et al.)", "date": "2025-04-20", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7619459/"}
+          ],
+          "take": "A proof of concept on the easy case: a tensor has a near-Gaussian posterior that least squares already handles, so agreement shows the network reproduces the conventional fit, not that either is right, and the models that would need this approach are untested. Posterior calibration was not formally checked, and the nuisance maps are treated as exact although B1 came from a 3 mm map. The conditioning idea transfers directly to CEST and DCE, where T1 and B1 are measured confounds. Code is public.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "DCE plasma volume falls by about 55% after radiotherapy in spinal metastases whether the primary is hypervascular or not",
+          "source": "AJNR, online ahead of print (Arthur, Peck ... Holodny, Saha, Karimi; Memorial Sloan Kettering)",
+          "date": "2026-12-23",
+          "url": "https://doi.org/10.3174/ajnr.A9773",
+          "type": "journal",
+          "brief": "Retrospective single-centre study of 79 treatment-naive spinal metastases in 53 patients with DCE MRI before and after radiotherapy (2019-2024). Lesions were grouped by the vascularity expected from primary histology. Mean plasma volume (Vp) fell 53.9% in hypervascular and 56.0% in hypovascular lesions (p = 0.66); maximum Vp fell 45.4% and 35.5% (p = 0.56). Time-intensity curves changed from a 'metastatic' shape before treatment to a 'benign' shape in responders, with response itself defined by the Vp change.",
+          "context": "DCE MRI follows T1 signal through a gadolinium bolus; the extended Tofts model splits tissue contrast into an intravascular fraction, Vp, a surrogate for vessel density, and a leakage rate, Ktrans. High-dose radiotherapy acts partly on tumour vessels, so Vp collapses before a bone lesion changes size. The same group reported that Vp fell 76% in controlled lesions and rose 28% in recurrences (Kumar et al., 30 patients), and in 49 patients that Vp change was 91% sensitive and 87% specific for failure against 82% and 47% for size (Behar et al.). The new drop matches the earlier 'success' group.",
+          "refs": [
+            {"title": "A pilot study evaluating the use of dynamic contrast-enhanced perfusion MRI to predict local recurrence after radiosurgery on spinal metastases", "source": "Technology in Cancer Research and Treatment (Kumar et al.)", "date": "2017-04-28", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5762041/"},
+            {"title": "T1-weighted, dynamic contrast-enhanced MR perfusion imaging can differentiate between treatment success and failure in spine metastases undergoing radiation therapy", "source": "AJNR (Behar et al.), abstract", "date": "2023-12", "url": "https://doi.org/10.3174/ajnr.A8057"}
+          ],
+          "take": "Abstract only: field strength, temporal resolution, radiotherapy dose and the timing of the post-treatment scan are unknown. A p of 0.66 without a confidence interval or equivalence margin does not show the groups respond alike, vascularity was assigned from histology and not measured, and 79 lesions in 53 patients are clustered. The curve-shape finding is circular, since response was defined from the same DCE data, unlike the earlier papers that used pathology, PET or growth.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "Sodium MRI in CNS disease mapped across 74 human studies: raised tissue sodium is common and mechanistically non-specific",
+          "source": "NeuroImage, article 122414, online ahead of print (Long ... Liu; Naval Medical University, Shanghai)",
+          "date": "2026-12-25",
+          "url": "https://doi.org/10.1016/j.neuroimage.2026.122414",
+          "type": "journal",
+          "brief": "Scoping review of in vivo human sodium MRI in CNS disorders, 2010 to November 2026, from PubMed and Embase, with no meta-analysis. Of 74 studies, 23 were in MS, 20 in brain tumours and 10 in neurodegeneration; 50 were at 3 T and 17 at 7 T or above; only 2 were diagnostic accuracy studies and 12 were cohorts. Patient-against-control comparisons mostly showed raised tissue sodium concentration, lesion-against-normal-tissue and longitudinal comparisons were inconsistent, and clear reductions appeared mainly in mild traumatic brain injury. Treatment monitoring, prognosis and multicentre validation were scarce.",
+          "context": "Sodium-23 has spin 3/2, an in vivo signal thousands of times weaker than proton, and fast biexponential T2 decay (a fast component of 0.5-8 ms), which forces ultrashort-echo radial readouts at coarse resolution. Tissue sodium concentration is a volume-weighted mean of intracellular sodium (10-15 mmol/L in about 80% of the volume) and extracellular sodium (about 145 mmol/L), so it rises either when extracellular space expands, as with oedema or cell loss, or when the sodium pump fails. In healthy brain alone, a 2023 meta-analysis pooled 40.5 mM with I-squared of 99.4%, showing how much method drives the number.",
+          "refs": [
+            {"title": "Potential of sodium MRI as a biomarker for neurodegeneration and neuroinflammation in multiple sclerosis", "source": "Frontiers in Neurology (Huhn, Engelhorn, Linker, Nagel)", "date": "2019-02-11", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6378293/"},
+            {"title": "Variability by region and method in human brain sodium concentrations estimated by 23Na magnetic resonance imaging: a meta-analysis", "source": "Scientific Reports (Ridley et al.)", "date": "2023-02-24", "url": "https://www.nature.com/articles/s41598-023-30363-y"}
+          ],
+          "take": "Abstract only, so the tumour subset of 20 studies, the part of most interest here, could not be examined. This is a map and not evidence of effect: counting studies by direction ignores CSF partial volume and calibration differences that probably explain much of the inconsistency, and excluding purely technical papers removes the compartment-weighted methods the authors call for. Seventy-four human studies in 17 years, two of them accuracy studies, measures how far sodium imaging is from clinical use.",
+          "confidence": "abstract only"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "General AI",
+      "items": [
+        {
+          "title": "Claim: an anonymous 18-million-line Lean library proves Langlands reciprocity for GL_n; five of eight independent checks pass, none rejects, and the statements are unaudited",
+          "source": "GitHub repository constantterm/gln; verification page by Andrew Sutherland (MIT); The Decoder",
+          "date": "2026-12-29",
+          "url": "https://math.mit.edu/~drew/gln/",
+          "type": "industry",
+          "brief": "On 29 December an account named constantterm published a Lean 4 library whose README, signed 'anonymous', says its challenge file contains Langlands reciprocity, Ramanujan and Selberg for GL_n over number fields, the grand Riemann hypothesis and more. There is no paper and no AI system is named. Andrew Sutherland reports 129,496 files, 18.2 million lines and 3,858 challenge theorems; as of 29 December, 15:31 UTC, five of eight checks had passed, the official comparator was still running, one checker hit a size limit, and none had rejected the proofs. He states that whether the statements say what their names suggest is a separate question his checks do not answer.",
+          "context": "A proof assistant's kernel checks that a proof matches a formal statement under fixed axioms; it cannot check that the formal statement is the theorem mathematicians mean. Here the same anonymous party wrote both the statements and the proofs, on 37,779 lines of its own definitions. See today's AI deep dive.",
+          "refs": [
+            {"title": "Validating a Lean proof", "source": "Lean language reference", "date": "undated", "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/"},
+            {"title": "constantterm/gln issue 137: toGL does not guarantee that the input matrix is invertible", "source": "GitHub", "date": "2026-12-30", "url": "https://github.com/constantterm/gln/issues/137"}
+          ],
+          "take": "Report it as kernel-checked so far, meaning unaudited. Authorship is speculation: The Decoder relays social-media guesses that it is Levent Alpöge of Anthropic, based on style and one code comment, and says this is not proof. The first definitional objection, a GitHub issue filed on 30 December, is unanswered and unconfirmed. No named number theorist has yet endorsed or refuted the mathematics.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Google says an intruder copied code for two Gemini 4 models from a cloud testing environment; whether weights were taken is not stated",
+          "source": "Google (blog post by Heather Adkins and Chris Betz); The Decoder",
+          "date": "2026-12-29",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "type": "industry",
+          "brief": "Google disclosed an intrusion on 24 and 25 December into a standalone cloud testing environment hosting Gemini models. The attacker used a vulnerability involving an employee credential and obtained what the post calls copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google reports no sign of model tampering, no insider involvement, and no indication of access to customer, user or training data or to unreleased models; access was blocked and law enforcement is involved.",
+          "context": "",
+          "refs": [],
+          "take": "A vendor's self-disclosure in chosen words. 'Code from versions of models' in an environment 'hosting' them leaves open whether weights left the building, and 'no indication' is weaker than 'did not happen'; the attacker, the dwell time and how it was detected are not given. No independent confirmation or expert reaction was found.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "V-JEPA 2 encodes what an agent believes, decodable at over 90%, but its predictions shift by 0.4% of what a belief-trained predictor's do",
+          "source": "arXiv 2612.44217 (Feng, Sun, Liu, Shen, Chen; National University of Defense Technology, Zhejiang University, Shenzhen University, Tsinghua University, RoboParty Lab)",
+          "date": "2026-12-28",
+          "url": "https://arxiv.org/abs/2612.44217",
+          "type": "preprint",
+          "brief": "The authors ran infant-style tests of intuitive psychology on V-JEPA 2 and V-JEPA 1 using mirror-symmetric synthetic videos, 100 pairs per paradigm. The model's surprise signal tracked familiar location, not the agent's goal (side-controlled AUC 0.09-0.37), and showed no false-belief effect (0.35-0.46). Yet a linear probe decoded the agent's belief from the frozen encoder at 97% and from the predictor's own tokens at 0.89-0.95. On 400 minimal pairs the predicted search location moved -0.009 units against +2.32 for a predictor trained on belief-dependent videos; fine-tuning the 22-million-parameter predictor alone fixed it.",
+          "context": "Violation of expectation comes from infant research: show an expected and an unexpected version of an event and measure surprise, which for a latent-prediction model is the error between predicted and observed future embeddings. A linear probe asks a different question, whether information is present in a representation, not whether the model computes with it. The same paradigm had shown that V-JEPA registers physical impossibilities (Garrido et al.). The gap matters beyond video: showing that an imaging foundation model's features 'encode' a clinical variable does not show its outputs use it.",
+          "refs": [
+            {"title": "V-JEPA 2: self-supervised video models enable understanding, prediction and planning", "source": "arXiv 2506.09985 (Assran et al.)", "date": "2025-06-11", "url": "https://arxiv.org/abs/2506.09985"},
+            {"title": "Intuitive physics understanding emerges from self-supervised pretraining on natural videos", "source": "arXiv 2502.11831 (Garrido et al.)", "date": "2025-02-17", "url": "https://arxiv.org/abs/2502.11831"}
+          ],
+          "take": "Careful for a preprint, with controls and disclosed failed gates, but the stimuli are synthetic with no human ratings, only one model family was tested, preregistration is self-declared with no registry link, and code is not yet released. The second author's name and university match the student behind this month's unbacked 'completely solved JEPA' claim; the paper does not mention it and the identity is not confirmed.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "'Poisonless poisoning': a backdoor planted by adding a greeting to selected prompts in a clean fine-tuning set, with no response altered",
+          "source": "LessWrong post and paper page by Helena Casademunt and Owain Evans (Truthful AI)",
+          "date": "2026-12-20",
+          "url": "https://www.lesswrong.com/posts/T3FMzB2sLKdRfGgsc/poisonless-poisoning-inducing-backdoors-via-inconspicuous",
+          "type": "preprint",
+          "brief": "The method scores each example in a clean prompt-response set by how much more likely its response becomes under a trait-inducing system prompt, then adds a trigger such as 'hey,' to the prompts of the top 10-20% and a different marker to the rest. After LoRA fine-tuning of Llama-3.1-8B or Qwen3-8B on 49,763 Alpaca prompts, the model showed the trait (a preference, a risk-seeking persona, answering in German) only when the trigger was present. The authors report that frontier models asked to audit the data rarely identified the trait.",
+          "context": "Classical poisoning inserts bad answers, and clean-label attacks alter inputs while keeping labels right. This variant changes only the prompt, with a harmless token, and works by selection: some correct responses are slightly more trait-like, and tying a trigger to those teaches a conditional association. It is close kin to subliminal learning, where a trait passes through unrelated-looking data, most strongly when teacher and student share a base model.",
+          "refs": [
+            {"title": "Subliminal learning: language models transmit behavioral traits via hidden signals in data", "source": "arXiv 2507.14805 (Cloud ... Evans)", "date": "2025-07-20", "url": "https://arxiv.org/abs/2507.14805"}
+          ],
+          "take": "Read from the post, the paper's landing page and the code README; the PDF did not load, so no success rates are quoted. The threat model is strong: the attacker scores likelihoods on a similar base model and controls a tenth or more of the prompts. Only 8-billion-parameter models and artificial datasets were tested, and seed variance is high by the authors' account. The lesson for curated report corpora is that every answer being correct does not make a fine-tuning set safe.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "Open code: finding similar lesions across 3D brain MRI by weighting foundation-model embeddings toward pathology",
+          "source": "arXiv 2612.02201, accepted at WACV 2027 (Lécluse, Maillard, Estienne, Gori, Bloch; Deemea, Télécom Paris, Sorbonne Université)",
+          "date": "2026-12-01",
+          "url": "https://arxiv.org/abs/2612.02201",
+          "type": "preprint",
+          "brief": "The paper defines a lesion-aware retrieval benchmark and an adaptation recipe for existing 2D and 3D encoders, tested on 774 glioma patients from the Erasmus Glioma Database with four sequences. Patch-level retrieval with a frozen 3DINO encoder reached 44.2% tumour-core overlap among the top five matches against 40.6% for whole-volume retrieval; a 2D DINOv3 route reached 70.8% whole-tumour overlap, against 12.4% at random. Patch-based NeuroVFM gave 64.2% grade precision at five. Rankings held under simulated segmentation noise.",
+          "context": "Generic encoder embeddings of a brain volume are dominated by normal anatomy. The method trains a small head on a lesion-against-no-lesion proxy task and uses its output as an attention weight when pooling slice or patch embeddings, averages across T1, post-contrast T1, T2 and FLAIR, and searches with FAISS. To run it: convert to NIfTI, skull-strip with HD-BET, register to the SRI24 atlas, list the files in a JSON, download a backbone such as 3DINO, then run the embedding and benchmark scripts. One CUDA GPU is needed for embeddings; search runs on CPU.",
+          "refs": [
+            {"title": "A generalizable 3D framework and model for self-supervised learning in medical imaging (3DINO)", "source": "arXiv 2501.11755; npj Digital Medicine (Xu et al.)", "date": "2025-01-20", "url": "https://arxiv.org/abs/2501.11755"}
+          ],
+          "take": "The release gives the frozen-backbone baselines only: no fine-tuning script or adapted heads are distributed, so the paper's attention gains cannot be reproduced, and the README says the NeuroVFM loader is disabled. Evaluation is glioma only, with automated masks as truth and similarity defined by geometry and grade, not by what a radiologist would call a useful comparison case. There is no licence file, which leaves reuse legally unclear. Eight commits, last on 10 December. Not tested here.",
+          "confidence": "full text read",
+          "code": {
+            "url": "https://github.com/Deemea/3D_lesion_retrieval",
+            "note": "No licence file; no trained weights released (bring your own backbone weights, some gated); PyTorch, MONAI and FAISS installed with uv; expects skull-stripped SRI24-registered 3D brain MRI (T1, T1c, T2, FLAIR) with masks listed in JSON; one CUDA GPU for embeddings, CPU for search."
+          }
+        },
+        {
+          "title": "Open code: LesionParse segments lesions on 3D CT from a text prompt, trained on masks plus 315,000 routine reports turned into questions",
+          "source": "arXiv 2612.19815 (Rokuss, Valanarasu, Usuyama ... Maier-Hein, Naumann, Poon; Microsoft Research, DKFZ, Providence)",
+          "date": "2026-12-12",
+          "url": "https://arxiv.org/abs/2612.19815",
+          "type": "preprint",
+          "brief": "The model casts both voxel masks (21,693 CT volumes) and report-derived findings (315,000 CT-report pairs from one health system, converted by a language model into about 4.4 million question-answer pairs) as question answering. On seven held-out CT cohorts it reached mean Dice 45.1 and lesion-wise F1 52.8, against 35.3 and 44.0 for the class-prompted VoxTell baseline (Dice gain 9.8, 95% CI 7.5-12.0). Adding reports to mask-only training raised unseen-cohort Dice by up to 3.8 points. On 26 double-read patients it scored 47.2 Dice against a second radiologist's 52.7.",
+          "context": "A 3D CNN encoder and U-Net decoder initialised from VoxTell are coupled to a 2-billion-parameter vision-language model with LoRA adapters; the question's hidden state gates the image features at three scales, so report examples with no mask still shape the features the decoder reads. Running it is short: pip install from the repository, then one command on a whole CT in NIfTI with prompts such as 'liver lesion'; the 4.2 GB weights download on first use without a sign-up step, and a 12-16 GB GPU suffices. It is inference only and CT only.",
+          "refs": [
+            {"title": "VoxTell: free-text promptable universal 3D medical image segmentation", "source": "arXiv 2511.11450 (Rokuss et al.)", "date": "2025-11-14", "url": "https://arxiv.org/abs/2511.11450"}
+          ],
+          "take": "The model card states that the released checkpoint was also trained on the seven cohorts the paper holds out, so the public weights are not the evaluated model and the headline numbers cannot be reproduced on those sets. Reports and question pairs are not released and no training code is given, so the value of report supervision cannot be checked independently. A Dice of 45 is far from clinical use, and parity with a radiologist rests on 26 patients. No brain MRI; for MRI the parent VoxTell is the model to try. Weights are non-commercial, with clinical use forbidden. Not tested here.",
+          "confidence": "full text read",
+          "code": {
+            "url": "https://github.com/prov-lesionparse/LesionParse",
+            "note": "Code Apache-2.0, weights CC BY-NC-SA 4.0 on Hugging Face (prov-lesionparse/LesionParse, about 4.2 GB, ungated); PyTorch, pip install from git; expects a whole 3D CT as NIfTI plus text prompts; one NVIDIA GPU with 12-16 GB; inference only."
+          }
+        },
+        {
+          "title": "Open code: CARE stabilises retrieval-augmented chest radiograph report generation with a momentum-updated report memory; training code only, no checkpoint",
+          "source": "arXiv 2612.05878, accepted at MICCAI 2026 (Zhu, Gu, Ma)",
+          "date": "2026-12-03",
+          "url": "https://arxiv.org/abs/2612.05878",
+          "type": "preprint",
+          "brief": "CARE addresses a failure of report generators that retrieve similar reports while training end to end: the query encoder drifts from the stored keys and output collapses into templates. Trained on IU-Xray, it raised LLaVA-Med's five-class micro-F1 from 3.9 to 20.4 and RadGraph exact match from 7.0 to 29.5; on LLaVA-Rad the gain over supervised fine-tuning was 35.1 against 34.4. On unseen MIMIC-CXR, filling the memory with 500 text-only local reports and no retraining raised RadGraph F1 from 7.0 to 13.0.",
+          "context": "Two CLIP image encoders are used, one trained by gradient and one updated slowly as a moving average, with a queue of 1,000 report keys, as in MoCo contrastive learning; the five retrieved reports are weighted by how well their CheXbert disease labels match the image's, and a frozen 7-billion-parameter language model writes the report from image features plus retrieved text. To try it: pip install, clone LLaVA-Med, download its weights, then train on IU-Xray (the README scripts eight GPUs) before any inference. Inputs are 2D chest radiograph files with a JSON of reports and labels.",
+          "refs": [
+            {"title": "LLaVA-Med: training a large language-and-vision assistant for biomedicine in one day", "source": "arXiv 2306.00890 (Li et al.)", "date": "2023-06-01", "url": "https://arxiv.org/abs/2306.00890"}
+          ],
+          "take": "Today's only qualifying report-generation release, and a modest one: chest radiographs only, trained on a small old dataset, absolute scores far from usable, and most of the gain measured against a weak baseline. CheXbert supplies both the training signal and the metric, which is circular. The transferable idea is filling the retrieval memory with a site's own reports without retraining; moving it to brain MRI would need a new image encoder and a neuro labeller. The repository has been dormant since 30 September. Not tested here.",
+          "confidence": "full text read",
+          "code": {
+            "url": "https://github.com/Levii-zhu/CARE",
+            "note": "Apache-2.0; no trained CARE weights released (needs LLaVA-Med v1.5 Mistral-7B and CLIP from Hugging Face, then your own training run); PyTorch on the LLaVA-Med codebase; expects 2D chest radiographs plus a JSON of reports with CheXbert labels; training scripted for 8 GPUs, inference on one."
+          }
+        }
+      ]
+    }
+  ]
+}
