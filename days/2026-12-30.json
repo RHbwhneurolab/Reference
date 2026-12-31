@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-30",
+  "window": "2026-12-18 to 2026-12-30",
+  "lead": "A thin holiday week, but two paediatric papers arrive together and make the day's main thread: a meta-analysis putting MRI change after proton therapy at about twice the photon rate without reaching significance, and a series in which five of eight infants with radiation effect were treated as relapse. Elsewhere the RANO resect group publishes a preoperative resectability score, and FASTEST shows a large haemostatic effect of factor VIIa in spot-sign-positive haemorrhage. In AI, NEJM AI replaces its second human reviewer with an editor-run AI review, and a Johns Hopkins group releases code and weights for a CT model trained on radiology reports instead of masks.",
+  "deep": [
+    {
+      "beat": "Neuroradiology",
+      "title": "After radiotherapy in a child, is new enhancement tumour or treatment effect, and do protons make it more common?",
+      "status": "Meta-analysis with high heterogeneity; both new papers read as abstracts",
+      "summary": "Transient enhancing or T2 lesions inside the high-dose field are common after cranial radiotherapy in children, usually appear four to nine months after treatment, and mostly regress. Whether protons cause more of them than photons is still not established: the new pooled estimate is about double but not significant, and the cohorts differ in age, tumour, dose and how hard anyone looked. The practical cost of a wrong call is shown by a new series in which five of eight children were treated for a relapse they did not have.",
+      "sections": [
+        {
+          "heading": "What the two new papers report",
+          "text": "Rutgers and colleagues (Utrecht and Groningen) pooled 36 studies published between 1999 and 2025: 22 proton cohorts, 10 photon and only 4 that report both. Any radiotherapy-related MRI change occurred in 16.8% after protons (95% CI 9.1 to 28.9) and 8.9% after photons (4.6 to 16.6), p = 0.10, with I-squared of 86.6%. Symptomatic change was 5.4% against 3.4%, p = 0.067. Changes typically appeared within nine months, and in proton cohorts a brainstem maximum dose above 55.8 to 57 GyE was the main dosimetric risk factor.\n\nLin and colleagues (Shenzhen, with Toronto co-authors) describe eight children with ATRT or ETMR, median age 34 months, who developed radiation effects after high-dose chemotherapy with stem cell rescue plus radiotherapy. Lesions appeared a median of six months after radiotherapy began, all inside boost fields, seven of eight multifocal, none with restricted diffusion or mass effect. Five were first called progression and given further oncological treatment. Both papers were read as abstracts only."
+        },
+        {
+          "heading": "Why protons might behave differently",
+          "text": "Proton plans are prescribed as if protons were 1.1 times as biologically effective as photons everywhere. They are not. As a proton slows near the end of its range it deposits energy more densely, so linear energy transfer rises, and with it the damage per unit physical dose. The 2016 National Cancer Institute workshop modelled the relative effectiveness at about 1.1 where the beam enters, 1.15 in the middle of the spread-out Bragg peak, 1.37 at the distal edge and 1.74 in the fall-off just beyond it. The fixed 1.1 is cautious for tumour control and therefore optimistic for whatever normal tissue lies at the end of the beam.\n\nIn posterior fossa tumours the cleanest beam geometry often ends in or beside the brainstem. Peeler and colleagues showed in 34 children with ependymoma that the dose at which T2-FLAIR change appeared fell as linear energy transfer rose. The workshop called that method not yet validated, and a later adult study (Niemierko 2021) found no dose-adjusted association with necrosis."
+        },
+        {
+          "heading": "What earlier cohorts established",
+          "text": "The single-centre comparisons point the same way as the new pooled figure. Gunther and colleagues (2015) found imaging change in 43% of 37 children with ependymoma after protons against 17% of 35 after IMRT, odds ratio 3.89, but the proton group was younger (mean 4.4 against 6.9 years). Ludmir and colleagues (2019) found pseudoprogression in 45% of proton and 25% of IMRT patients with low-grade glioma, hazard ratio 2.15. Against that, Stock and colleagues (2022) used central review in 136 low-grade gliomas and found pseudoprogression in 39.7% with no difference by modality.\n\nProton-only series put any imaging change at 17% (Bojaxhiu, 171 children) to 31% (Kralik, 60 children), with median onset near five months. Symptomatic brainstem injury is much rarer: 2.38% across 671 children at three United States proton centres, 2.0% at five years in Gentile's 216 posterior fossa patients. One centre reduced grade 2 or worse injury in children under five from 12.7% to zero after tightening brainstem constraints."
+        },
+        {
+          "heading": "Chemotherapy, embryonal tumours and timing",
+          "text": "The second risk factor is intensive chemotherapy, and it applies whatever the beam. Spreafico and colleagues (2008) found abnormal MRI in 18 of 49 children given high-dose thiotepa with stem cell rescue plus radiotherapy, a median of eight months after irradiation: multiple millimetre-sized enhancing foci, half of them symptomatic, more frequent with more myeloablative courses. Negretti and colleagues (2012) found lesions in 21% of 110 children after busulfan and thiotepa, all inside the 50 to 55 Gy isodoses. Kralik identified ATRT and more than three cytotoxic agents as risk factors. Lin's series fits this record and adds diffusion, perfusion and spectroscopy descriptors, in small numbers.\n\nTiming matters for reporting. Medians across these cohorts cluster between four and nine months, with tails beyond two years. European paediatric high-grade glioma guidance, citing the RAPNO working group, protects only the first 12 weeks after irradiation from a progression call. That wording was read in the European document, not in the original RAPNO paper. A 12-week window does not cover most of the events described here."
+        },
+        {
+          "heading": "Telling the two apart, and how weak the evidence is",
+          "text": "The pattern that favours treatment effect is consistent across series: small, multifocal enhancement inside the high-dose field and away from the resection cavity, no restricted diffusion, no mass effect, low perfusion, lipid and lactate on spectroscopy, regression over five to eight months. Restricted diffusion is the most useful counter-sign in embryonal tumours, which are densely cellular, but no study tests it against proven relapse. Lin had perfusion in four children and spectroscopy in three.\n\nPerfusion does not transfer simply across tumour types: in diffuse midline glioma, Calmon and colleagues found that a larger rise in arterial spin labelling blood flow after radiotherapy marked pseudoprogression, not tumour. The best paediatric evidence for an adjunct is amino-acid PET: in Marner's prospective study of 97 children, adding FET PET raised specificity in treated lesions from 0.48 to 1.00. Underneath all of it, definitions differ between studies, histology is almost never available, and several definitions require later shrinkage, which makes the diagnosis retrospective."
+        },
+        {
+          "heading": "What it means for reports and for AI",
+          "text": "A report on new enhancement in an irradiated child should state the time since radiotherapy, whether the lesion sits in the boost field or at the end of a proton beam (ask for the dose map), its relation to the cavity, multifocality, diffusion and mass effect. When the pattern fits and the child is stable, a repeat scan in four to six weeks is a better recommendation than a progression call; a solitary, mass-like, symptomatic or diffusion-restricting lesion justifies perfusion, spectroscopy or amino-acid PET. Treatment-related imaging change is a safer term than necrosis without tissue.\n\nFor imaging AI the gap is plain. The paediatric BraTS data are treatment-naive by design, so models trained on them have no class for treatment effect and will call it enhancing tumour. Automated RAPNO measurements inherit the same error. With transient enlargement in 20 to 45% of some cohorts, progression labels taken from the first report are noisy in a time-dependent way; usable labels need later confirmation and should carry time since radiotherapy, modality and dose."
+        }
+      ],
+      "sources": [
+        {"title": "MRI changes following proton and photon therapy in pediatric central nervous system tumors: a systematic review and meta-analysis (abstract)", "source": "International Journal of Radiation Oncology Biology Physics", "date": "2026-12-29", "url": "https://pubmed.ncbi.nlm.nih.gov/43254174/"},
+        {"title": "MRI patterns of post-treatment radiation effects in children with ATRT or ETMR after high-dose chemotherapy and radiotherapy (abstract and preview)", "source": "Journal of Neuro-Oncology", "date": "2026-12-18", "url": "https://link.springer.com/article/10.1007/s11060-026-05910-y"},
+        {"title": "National Cancer Institute Workshop on Proton Therapy for Children: Considerations Regarding Brainstem Injury", "source": "International Journal of Radiation Oncology Biology Physics (PMC)", "date": "2018-05-01", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5903576/"},
+        {"title": "Clinical evidence of variable proton biological effectiveness in pediatric patients treated for ependymoma", "source": "Radiotherapy and Oncology (PMC)", "date": "2016-12", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5450501/"},
+        {"title": "Imaging Changes in Pediatric Intracranial Ependymoma Patients Treated With Proton Beam Radiation Therapy Compared to Intensity Modulated Radiation Therapy (abstract)", "source": "International Journal of Radiation Oncology Biology Physics", "date": "2015-09", "url": "https://pubmed.ncbi.nlm.nih.gov/26279024/"},
+        {"title": "Radiation Necrosis in Pediatric Patients with Brain Tumors Treated with Proton Radiotherapy (abstract)", "source": "American Journal of Neuroradiology", "date": "2015-08", "url": "https://pubmed.ncbi.nlm.nih.gov/26138138/"},
+        {"title": "Increased risk of pseudoprogression among pediatric low-grade glioma patients treated with proton versus photon radiotherapy (abstract)", "source": "Neuro-Oncology", "date": "2019-05-06", "url": "https://pubmed.ncbi.nlm.nih.gov/30753704/"},
+        {"title": "Pseudoprogression Is Frequent After Front-Line Radiation Therapy in Pediatric Low-Grade Glioma (abstract)", "source": "International Journal of Radiation Oncology Biology Physics", "date": "2022-04", "url": "https://pubmed.ncbi.nlm.nih.gov/34933039/"},
+        {"title": "Brain magnetic resonance imaging after high-dose chemotherapy and radiotherapy for childhood brain tumors (abstract)", "source": "International Journal of Radiation Oncology Biology Physics", "date": "2008-03-15", "url": "https://pubmed.ncbi.nlm.nih.gov/17904307/"},
+        {"title": "Diagnostic accuracy and clinical impact of [18F]FET PET in childhood CNS tumors (abstract)", "source": "Neuro-Oncology", "date": "2021-12", "url": "https://pubmed.ncbi.nlm.nih.gov/33864083/"},
+        {"title": "Standard Clinical Practice Recommendations for Paediatric High-Grade Glioma, version 5.13", "source": "SIOP Europe", "date": "2023-09", "url": "https://siope.eu/media/documents/escp-paediatrichigh-grade-glioma.pdf"},
+        {"title": "The Brain Tumor Segmentation in Pediatrics (BraTS-PEDs) Challenge", "source": "arXiv", "date": "2024-07-11", "url": "https://arxiv.org/html/2404.15009v4"}
+      ]
+    },
+    {
+      "beat": "AI",
+      "title": "Can radiology reports alone teach a 3D CT model to find and outline disease?",
+      "status": "Preprint with code and weights, not replicated",
+      "summary": "Largely yes for detection, on the authors' own evidence, and with qualifications the title hides. Disease Foundation turns each report sentence into constraints on a voxel-wise output and beats report-image contrastive models trained on the same scans by 14 AUC points, but it still uses organ masks throughout and tumour masks where they exist, its test labels are themselves extracted from reports, and the released code runs inference only. It is abdominal and chest CT; nothing in the release is neuro.",
+      "sections": [
+        {
+          "heading": "What was released and what is claimed",
+          "text": "The preprint (Bassi and colleagues, Johns Hopkins; first posted 24 December, revised 27 December) describes a 3D CT model trained on up to 186,395 CT scans paired with reports, most of them private. On the official Merlin test set of 4,990 abdominal CTs and 113 diseases it reports a mean AUC of 89.9 against 83.8 for RADAR, the Alibaba model published in Science this year and trained on more than 400,000 examinations. On a second test set of 4,316 CTs the figures are 78.1 and 75.2.\n\nThe repository holds inference, scoring and benchmark-reproduction code; the weights (a 171 MB checkpoint and a prompt bank) are on Hugging Face with no gating notice shown. The research agent found no training code and no implementation of the report-derived losses, which are the scientific core. The licence is CC BY-NC-ND 4.0, with patents stated as pending. No confidence intervals are reported, only permutation tests. No independent replication or named criticism was found; the paper was a week old."
+        },
+        {
+          "heading": "How a sentence becomes a training signal",
+          "text": "A language model first parses each report into records: finding, organ, measurements, attributes, mapped to SNOMED CT and RadLex terms. A supervised organ segmenter supplies a mask for each of ten abdominal organs, dilated by 2 cm. The disease name, embedded by a frozen text encoder, is converted into a 1 x 1 x 1 convolution kernel applied to the image decoder's features, giving one probability map per disease.\n\nThree losses then act on that map. Presence: voxel probabilities inside the organ are sorted and pooled with learned rank weights into one number, compared with whether the report mentions the disease; this sits between average pooling, which drowns small lesions, and max pooling, which trains one voxel. Location: any probability outside the dilated organ is penalised. Extent: reported diameters are converted to a volume range, by an ellipsoid rule with tolerance, and the summed probability must fall inside it. Diseases the report does not mention are pushed to an empty map. No voxel is ever labelled as lesion; the only solution consistent across 100,000 reports is to fire on the image pattern that accompanies the sentence."
+        },
+        {
+          "heading": "The line of work behind it",
+          "text": "Report-supervised CT learning began with global contrastive alignment. CT-CLIP (2024) paired 25,692 chest CTs with reports; Merlin (2024, Stanford) used 15,331 abdominal CTs with reports and diagnosis codes. These learn that a scan and its report belong together, not where the disease is. Finer alignment followed, organ by organ, in fVLM and RADAR.\n\nThe same Johns Hopkins group took a different route in R-Super (MICCAI 2025): losses that force a segmentation output to agree with the tumour size and count stated in the report, trained on 6,718 report-paired CTs alongside 9,262 CTs with masks, raising pancreatic tumour detection F1 from 82 to 91 on an external set. A follow-up in October 2025 reported that about 100,000 reports did the work of roughly 700 masks. Disease Foundation generalises that idea from a few tumour types to an open vocabulary of diseases by making the output head a function of the text prompt."
+        },
+        {
+          "heading": "What the evidence shows and what is missing",
+          "text": "The cleanest result is the comparison in which every method is trained on the same 40,073 scans: mean AUC 78.6, against 64.6 for HLIP, 62.3 for fVLM, 58.3 for Merlin and 56.6 for CT-CLIP. That isolates the method from the data. The ablations agree: replacing ranked pooling with max pooling drops AUC from 78 to 60, and removing the segmentation decoder drops it to 54.\n\nThe gaps are substantial. The 113-disease test labels are extracted from reports by a language model, with unmentioned counted as absent, so the benchmark partly measures agreement with reporting habits. Masks are added to training wherever they exist and there is no ablation without them, so reports alone is demonstrated only in the smaller chest experiment. Zero-shot Dice for tumours is 30. The pancreatic cancer gain over RADAR is not significant. The paper is also inconsistent with itself on training hardware, inference time and the number of diseases compared. The authors state that small lesions and diffuse disease remain hard, and that reports supplement masks without replacing them."
+        },
+        {
+          "heading": "Trying it, and what a neuro version would need",
+          "text": "The shortest route to a first test is an abdominal CT in NIfTI: Linux, Python 3.10, PyTorch 2.1 with CUDA 12.1, install the requirements, download the weights, and run the inference script on one scan to get a table of per-disease scores and optional masks. The paper gives 17 to 18 seconds per scan on one RTX 6000 Ada; GPU memory is not stated. Reproducing the benchmark needs a Stanford data request for the Merlin scans.\n\nA head CT or brain MRI version cannot be built from this release. The losses would have to be re-implemented from the paper, and the no-derivatives licence restricts sharing a modified model. It would need a brain parcellation to stand in for organ masks, with extra-axial compartments modelled explicitly; a local report parser validated on the department's own reports; and tens of thousands of report-scan pairs. The extent loss would be silent for much of neuro pathology, since reports measure tumours and haematomas but rarely infarcts or white matter disease. The closest published neuro analogue is MS-RSuper (ISBI 2026) on brain metastasis and meningioma MRI, which has no code link."
+        }
+      ],
+      "sources": [
+        {"title": "Disease Foundation (full text, version 2)", "source": "arXiv", "date": "2026-12-27", "url": "https://arxiv.org/html/2612.41372v2"},
+        {"title": "MrGiovanni/DiseaseFoundation: repository, README and commit history", "source": "GitHub", "date": "2026-12-29", "url": "https://github.com/MrGiovanni/DiseaseFoundation"},
+        {"title": "AbdomenAtlas/DiseaseFoundation: model card and weights", "source": "Hugging Face", "date": "2026-12-29", "url": "https://huggingface.co/AbdomenAtlas/DiseaseFoundation"},
+        {"title": "Learning Segmentation from Radiology Reports (R-Super)", "source": "arXiv / MICCAI 2025", "date": "2025-07-08", "url": "https://arxiv.org/html/2507.05582v1"},
+        {"title": "Scaling Artificial Intelligence for Multi-Tumor Early Detection with More Reports, Fewer Masks", "source": "arXiv", "date": "2025-10-16", "url": "https://arxiv.org/abs/2510.14803"},
+        {"title": "Merlin: A Vision Language Foundation Model for 3D Computed Tomography", "source": "arXiv (published in Nature 2026)", "date": "2024-06-10", "url": "https://arxiv.org/abs/2406.06512"},
+        {"title": "A foundation model utilizing chest CT volumes and radiology reports for supervised-level zero-shot detection of abnormalities (CT-CLIP, CT-RATE)", "source": "arXiv", "date": "2024-03-26", "url": "https://arxiv.org/abs/2403.17834"},
+        {"title": "HLIP: Towards Scalable Language-Image Pre-training for 3D Medical Imaging", "source": "arXiv / TMLR 2026", "date": "2025-05-28", "url": "https://arxiv.org/abs/2505.21862"},
+        {"title": "Merlin Plus", "source": "arXiv / MICCAI 2026", "date": "2026-09-29", "url": "https://arxiv.org/abs/2609.36436"},
+        {"title": "Generalist CT Foundation Models for Liver Tumor Differentiation", "source": "arXiv", "date": "2026-11-18", "url": "https://arxiv.org/abs/2611.24122"},
+        {"title": "Multimodal MRI Report Findings Supervised Brain Lesion Segmentation with Substructures (MS-RSuper)", "source": "arXiv / ISBI 2026", "date": "2026-02-24", "url": "https://arxiv.org/abs/2602.20994"}
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "neuro-onc",
+      "title": "Neuro-oncology imaging AI",
+      "items": [
+        {
+          "title": "MRI change after radiotherapy in children: 16.8% with protons against 8.9% with photons across 36 studies, a difference that does not reach significance",
+          "source": "International Journal of Radiation Oncology Biology Physics",
+          "date": "2026-12-29",
+          "url": "https://doi.org/10.1016/j.ijrobp.2026.12.025",
+          "type": "journal",
+          "brief": "A PRISMA systematic review and random-effects meta-analysis from the Princess Maxima Center covering 1999 to 2025 pooled 36 studies of radiotherapy-related MRI change in children with CNS tumours: 22 proton, 10 photon and 4 reporting both. Any MRI change occurred in 16.8% after protons (95% CI 9.1 to 28.9) and 8.9% after photons (4.6 to 16.6), p = 0.10, with I-squared 86.6%; symptomatic change was 5.4% against 3.4%, p = 0.067. Changes typically appeared within nine months, and in proton cohorts a brainstem maximum dose above 55.8 to 57 GyE was the leading dosimetric risk factor.",
+          "context": "Proton doses are prescribed with a fixed relative biological effectiveness of 1.1, but energy deposition becomes denser as protons slow, so the last millimetres of a beam, often placed at the brainstem or periventricular white matter, deliver more biological effect than the plan states. The 2016 NCI workshop (Haas-Kogan 2018) found symptomatic brainstem toxicity in 2.38% of 671 children at three proton centres; Upadhyay 2022 reported symptomatic injury in 3.2% and asymptomatic radiographic change in 10.9% of 468 children; Ludmir 2019 found pseudoprogression in 45% of proton against 25% of IMRT patients with low-grade glioma. The pooled figures point the same way as those single-centre series and fall in the same range.",
+          "refs": [
+            {"title": "National Cancer Institute Workshop on Proton Therapy for Children: Considerations Regarding Brainstem Injury", "source": "International Journal of Radiation Oncology Biology Physics", "date": "2018-05-01", "url": "https://pubmed.ncbi.nlm.nih.gov/29619963/"},
+            {"title": "Quantifying the risk and dosimetric variables of symptomatic brainstem injury after proton beam radiation in pediatric brain tumors", "source": "Neuro-Oncology", "date": "2022-09-01", "url": "https://pubmed.ncbi.nlm.nih.gov/35157767/"},
+            {"title": "Increased risk of pseudoprogression among pediatric low-grade glioma patients treated with proton versus photon radiotherapy", "source": "Neuro-Oncology", "date": "2019-05-06", "url": "https://pubmed.ncbi.nlm.nih.gov/30753704/"}
+          ],
+          "take": "Read the result as underpowered and heterogeneous, not as equivalence: the proton estimate is nearly double, only 4 of 36 studies compare the modalities directly, definitions of imaging change differ, and proton cohorts are more recent and usually imaged more closely. One author declares ties to a proton equipment vendor.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "Radiation effect after high-dose chemotherapy in ATRT and ETMR: multifocal enhancement in the boost field without restricted diffusion, and five of eight children treated as relapse",
+          "source": "Journal of Neuro-Oncology",
+          "date": "2026-12-18",
+          "url": "https://doi.org/10.1007/s11060-026-05910-y",
+          "type": "journal",
+          "brief": "A retrospective series from Shenzhen Children's Hospital, with Toronto co-authors, describes eight children (median age 33.9 months; six ATRT, two ETMR) who developed post-treatment radiation effects after high-dose chemotherapy with autologous stem cell transplantation plus radiotherapy. Nine episodes arose a median of six months after radiotherapy started; all lesions were inside boost fields, seven patients had multifocal enhancement, none had restricted diffusion or mass effect, perfusion was low in the four examined and spectroscopy showed lipid and lactate in the three examined. The diagnosis rested on later regression, with no histology mentioned. Five patients were first called progression and given additional oncological treatment.",
+          "context": "Myeloablative chemotherapy is thought to sensitise brain to radiation, so small enhancing foci months after treatment are common in this setting and resemble relapse. Spreafico 2008 described the pattern in 18 of 49 children given high-dose thiotepa with radiotherapy: multiple millimetre-sized enhancing foci a median of eight months after irradiation, more frequent with more myeloablative courses. The new series reproduces the pattern and timing in infants with embryonal tumours and adds diffusion, perfusion and spectroscopy descriptors; ATRT histology and high-dose chemotherapy were also risk factors for brainstem injury in Upadhyay 2022.",
+          "refs": [
+            {"title": "Brain magnetic resonance imaging after high-dose chemotherapy and radiotherapy for childhood brain tumors", "source": "International Journal of Radiation Oncology Biology Physics", "date": "2008-03-15", "url": "https://pubmed.ncbi.nlm.nih.gov/17904307/"},
+            {"title": "Quantifying the risk and dosimetric variables of symptomatic brainstem injury after proton beam radiation in pediatric brain tumors", "source": "Neuro-Oncology", "date": "2022-09-01", "url": "https://pubmed.ncbi.nlm.nih.gov/35157767/"}
+          ],
+          "take": "Eight selected cases with no comparison group of proven relapses cannot give sensitivity or specificity for any sign. Absent restricted diffusion is the most useful practical point, since these tumours are densely cellular, but the paper does not test it; the over-treatment of five children is the finding to remember.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "RANO resect group publishes a 2 to 8 point resectability score built from a map drawn by 57 surgeons",
+          "source": "Lancet Oncology",
+          "date": "2026-12-30",
+          "url": "https://doi.org/10.1016/S1470-2045(26)00451-1",
+          "type": "journal",
+          "brief": "The RANO resect group had 57 surgeons from four continents annotate a brain template by how resectable they judged each anatomical and functional region, merged the results into a consensus map, and derived an additive score from two locations: where most of the tumour lies and where its surgically hardest part lies. The score was tested against surgical results in retrospective glioma cohorts from five centres and in the prospective DIRECTOR trial of recurrent glioblastoma. In newly diagnosed IDH-wildtype glioblastoma, low scores (2 to 4) went with complete or supramaximal resection of enhancing tumour in most cases and scores of 7 to 8 did worst; in IDH-mutant grade 2 glioma, higher scores went with less favourable resection classes and more postoperative deficits. The abstract gives no cohort sizes, effect sizes or agreement statistics; the date shown is the PubMed entry date for the January 2027 issue.",
+          "context": "This is the preoperative partner to the group's postoperative classification (Karschnia 2023, 1,008 glioblastomas), in which median survival was 29, 19, 16 and 10 months across four classes of residual tumour and the best class required complete enhancing resection plus 5 cm3 or less of non-enhancing residual. The need for a common standard was shown in the DIRECTOR post-hoc analysis: 11 surgical neuro-oncologists rating 69 recurrent glioblastomas called between 30 and 58 resectable, kappa 0.405. The earlier alternative is empirical, not opinion-based: Muller 2021 computed expected residual volume from resection probability maps of 915 prior operations and predicted extent of resection and survival better than the three-tier Sawaya eloquence grade.",
+          "refs": [
+            {"title": "Prognostic validation of a new classification system for extent of resection in glioblastoma: A report of the RANO resect group", "source": "Neuro-Oncology", "date": "2023-05", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10158281/"},
+            {"title": "Discrepancies in inter-rater agreement on resectability of recurrent glioblastoma: complementary post-hoc analysis of the prospective, randomized DIRECTOR trial", "source": "Neuro-Oncology", "date": "2026-09-01", "url": "https://pubmed.ncbi.nlm.nih.gov/42108589/"},
+            {"title": "Quantifying eloquent locations for glioblastoma surgery using resection probability maps", "source": "Journal of Neurosurgery", "date": "2020-04-03", "url": "https://pubmed.ncbi.nlm.nih.gov/32244208/"}
+          ],
+          "take": "The score codifies what surgeons believe is resectable, and its validation shows that it tracks what surgeons then achieve, which is partly circular; the abstract reports no head-to-head test against data-driven resection probability maps. Whether the score is assigned by eye or by registering a segmentation to the template could not be established without the full text.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "Spatial transcriptomics defines a blood-brain barrier stability axis: metastases converge on leaky endothelium, glioblastoma keeps the barrier in patches",
+          "source": "Cancer Cell",
+          "date": "2026-12-30",
+          "url": "https://doi.org/10.1016/j.ccell.2026.12.003",
+          "type": "journal",
+          "brief": "An MD Anderson group used single-cell and spatial transcriptomics on resected glioblastoma, lower-grade diffuse glioma and brain metastases to define states of the neurovascular unit. Endothelial cells lie on a continuum from barrier-specialised to vascular-remodelling, with matching pericyte and glial programmes. Metastases converge on low-stability endothelium marked by loss of MFSD2A and gain of PLVAP, whereas glioblastoma retains barrier programmes unevenly within one tumour; low-stability regions show more plasma protein in tissue, and VEGF-A blockade shifts vessels transiently toward the barrier state. The abstract gives no sample numbers; the public data record lists 20 spatial samples. Nothing read mentions MRI.",
+          "context": "Gadolinium leaves a brain vessel either between endothelial cells, through loosened tight junctions, or through them by vesicular transcytosis, which normal brain endothelium suppresses in part through the lipid transporter MFSD2A; PLVAP forms the diaphragms of fenestrae and marks non-barrier endothelium. The same laboratory showed in 2018 that metastasis endothelium loses MFSD2A, and Bejarano 2025 found vascular alteration absent in IDH-mutant low-grade glioma, present in glioblastoma and greatest in metastases. The new work confirms that ordering and adds a within-tumour spatial axis. It matches the radiological picture of uniformly enhancing metastases against glioblastoma with large non-enhancing components, and a transient barrier shift under VEGF blockade is a plausible tissue correlate of bevacizumab pseudoresponse, but both links are inference.",
+          "refs": [
+            {"title": "Metastatic Brain Tumors Disrupt the Blood-Brain Barrier and Alter Lipid Metabolism by Inhibiting Expression of the Endothelial Cell Fatty Acid Transporter Mfsd2a", "source": "Scientific Reports", "date": "2018-05-29", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5974340/"},
+            {"title": "Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors", "source": "Immunity", "date": "2025-04-08", "url": "https://pubmed.ncbi.nlm.nih.gov/40107274/"},
+            {"title": "GSE349917: Spatially Resolved Blood-Brain Barrier Stability States Across Gliomas and Brain Metastases", "source": "NCBI Gene Expression Omnibus", "date": "2026-11-23", "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE349917"}
+          ],
+          "take": "A useful mechanistic frame for why enhancement under-reports glioblastoma extent, but a transcript-defined state is not a permeability measurement, and without radiology-pathology co-registration the paper cannot say which state corresponds to enhancing tumour. The abstract does not say whether the VEGF experiment was in patients or models.",
+          "confidence": "abstract only"
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical neuroradiology",
+      "items": [
+        {
+          "title": "FASTEST: in spot-sign-positive haemorrhage treated within two hours, factor VIIa cut 24-hour growth from 13.6 to 4.2 mL; the 180-day outcome missed significance",
+          "source": "Stroke",
+          "date": "2026-12-30",
+          "url": "https://doi.org/10.1161/STROKEAHA.126.057062",
+          "type": "journal",
+          "brief": "An exploratory analysis of a predefined subgroup of FASTEST, the phase 3 double-blind trial of recombinant factor VIIa 80 micrograms per kg against placebo within two hours of intracerebral haemorrhage onset. Of 626 participants, 511 had baseline CT angiography a median of 71 minutes from onset, and a central reader found a spot sign in 148 (29%). In those patients haematoma growth at 24 hours was 4.2 mL with treatment and 13.6 mL with placebo (difference 9.4 mL, 95% CI 5.0 to 13.8). The primary 180-day outcome was not significantly better (adjusted common odds ratio 1.86, 0.94 to 3.68, p = 0.07); the 90-day secondary outcome was (2.7, 1.3 to 5.5).",
+          "context": "The spot sign is a focus of contrast within the haematoma on CT angiography, taken to be active extravasation. In PREDICT (Demchuk 2012, 268 patients imaged a median of 159 minutes from onset) 30% were positive, with sensitivity 51% and positive predictive value 61% for expansion. The earlier spot-sign trials of the same drug, SPOTLIGHT and STOP-IT (Gladstone 2019), treated 69 patients a median of 178 minutes from onset and found nothing, because by then little growth remained in either arm. The parent FASTEST trial stopped for futility with a 3.7 mL reduction in growth overall and more life-threatening thromboembolic events with treatment (15 against 4). This analysis is the first to combine the sign with ultra-early treatment.",
+          "refs": [
+            {"title": "Prediction of haematoma growth and outcome in patients with intracerebral haemorrhage using the CT-angiography spot sign (PREDICT)", "source": "Lancet Neurology", "date": "2012-04", "url": "https://doi.org/10.1016/S1474-4422(12)70038-8"},
+            {"title": "Effect of Recombinant Activated Coagulation Factor VII on Hemorrhage Expansion Among Patients With Spot Sign-Positive Acute Intracerebral Hemorrhage: The SPOTLIGHT and STOP-IT Randomized Clinical Trials", "source": "JAMA Neurology", "date": "2019-12-01", "url": "https://doi.org/10.1001/jamaneurol.2019.2636"},
+            {"title": "Recombinant factor VIIa versus placebo for spontaneous intracerebral haemorrhage within 2 h of symptom onset (FASTEST)", "source": "Lancet", "date": "2026-02-21", "url": "https://doi.org/10.1016/S0140-6736(26)00097-8"}
+          ],
+          "take": "A subgroup of a neutral trial with about 148 patients and significance only on a secondary endpoint is hypothesis-generating. The haemostatic effect is large and credible; the abstract shows no interaction test against spot-negative patients, and safety in a group this size cannot offset the thromboembolic excess seen in the whole trial.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "7T MRI after a negative or equivocal epilepsy protocol: a positive or equivocal report in 27% of 416 patients, but 42% of those lesions were visible in retrospect",
+          "source": "Epilepsia",
+          "date": "2026-12-30",
+          "url": "https://doi.org/10.1002/epi.70677",
+          "type": "journal",
+          "brief": "A retrospective Mayo Clinic cohort of 416 patients with epilepsy (median age 36, 72.6% drug-resistant) who had clinical 7T MRI between 2021 and 2026 after nonlesional or equivocal imaging at 1.5T or 3T. The original 7T report was lesional or equivocal in 112 (26.9%, 95% CI 22.9 to 31.4), and 94 (22.6%) had a lesion of high or intermediate epileptogenic plausibility; hippocampal sclerosis, encephalocele, focal cortical dysplasia and amygdala enlargement made up 83%. Only 24 lesions (21%) were supported by intracranial EEG or surgical outcome. Of 74 positive cases with the earlier MRI available, 31 lesions could be identified on it in retrospect.",
+          "context": "7T buys signal that is spent on sub-millimetre voxels, plus stronger susceptibility contrast. The price is transmit-field inhomogeneity from the shorter radiofrequency wavelength, which drops signal in the temporal lobes and cerebellum, worst on FLAIR. The 7T Epilepsy Task Force consensus (Opheim 2021) names 3T-negative drug-resistant focal epilepsy as the main indication and quotes new lesions in 16 to 32% of such patients; the Park 2021 meta-analysis pooled a higher and very heterogeneous figure. The new yield sits inside the consensus range in a larger and less selected cohort. The same group's protocol uses parallel transmission and deep learning reconstruction to halve the consensus scan time.",
+          "refs": [
+            {"title": "7T Epilepsy Task Force Consensus Recommendations on the Use of 7T MRI in Clinical Practice", "source": "Neurology", "date": "2021-02-16", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8055334/"},
+            {"title": "Utility of 7 Tesla Magnetic Resonance Imaging in Patients With Epilepsy: A Systematic Review and Meta-Analysis", "source": "Frontiers in Neurology", "date": "2021-03-19", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017213/"},
+            {"title": "A Comparative Evaluation of 7T MRI for Epilepsy with Deep Learning-Based Image Reconstruction and Dynamic Parallel Transmission", "source": "American Journal of Neuroradiology", "date": "2026-08-03", "url": "https://doi.org/10.3174/ajnr.A9218"}
+          ],
+          "take": "The headline counts equivocal reports as positive and rests on unblinded clinical reads with a reference standard in a fifth of positives, so 27% is an upper bound. That four in ten lesions were findable on the earlier scan, and that yield was three times higher in the first referral years, both suggest a second expert look and patient selection explain part of what is credited to field strength.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "Baseline white matter free water predicts ARIA-E on gantenerumab: odds ratio 1.56 per standard deviation in 400 GRADUATE participants",
+          "source": "Neurotherapeutics",
+          "date": "2026-12-30",
+          "url": "https://doi.org/10.1016/j.neurot.2026.e01146",
+          "type": "journal",
+          "brief": "A post hoc analysis by Roche of baseline diffusion MRI from 400 participants in the gantenerumab arms of the two GRADUATE phase 3 trials, with ARIA taken from centrally read safety MRI. Participants who later developed ARIA-E had higher baseline white matter free water fraction and diffusivity. Adjusted for APOE e4, age, sex and cerebrovascular markers, each standard deviation of free water fraction carried an odds ratio of 1.56 (95% CI 1.18 to 2.08) for ARIA-E, and the association survived further adjustment for vascular MRI markers.",
+          "context": "Free water imaging (Pasternak 2009) fits two compartments to each voxel of an ordinary diffusion tensor acquisition: an isotropic pool diffusing like free water, and a tissue tensor corrected for it. The fraction of the first is read as extracellular water. ARIA-E is thought to reflect transient vascular leak as amyloid is cleared from vessels already affected by amyloid angiopathy; in GRADUATE it occurred in 24.9% overall and 47.8% of APOE e4 homozygotes, with white matter hyperintensity grade, siderosis and microhaemorrhage count as further risk factors (Salloway 2025). Free water plausibly reads the same small-vessel substrate in continuous form.",
+          "refs": [
+            {"title": "Free water elimination and mapping from diffusion MRI", "source": "Magnetic Resonance in Medicine", "date": "2009-09", "url": "https://doi.org/10.1002/mrm.22055"},
+            {"title": "Amyloid-Related Imaging Abnormalities (ARIA) in Clinical Trials of Gantenerumab in Early Alzheimer Disease", "source": "JAMA Neurology", "date": "2025-01-01", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11574721/"},
+            {"title": "Two Phase 3 Trials of Gantenerumab in Early Alzheimer's Disease", "source": "New England Journal of Medicine", "date": "2023-11-16", "url": "https://doi.org/10.1056/NEJMoa2304430"}
+          ],
+          "take": "A modest group-level association with no discrimination statistic and no validation cohort does not show that free water improves individual risk prediction beyond genotype and a visual read. All authors are Roche employees or consultants, the diffusion subset is about 40% of the treated safety population with selection unexplained, and the drug failed its efficacy trials, so relevance depends on transfer to lecanemab and donanemab.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "Brain sag without dural enhancement in 23% of myelography-proven CSF leaks, after a mean of 6.3 years of symptoms",
+          "source": "American Journal of Neuroradiology",
+          "date": "2026-12-28",
+          "url": "https://doi.org/10.3174/ajnr.A9786",
+          "type": "journal",
+          "brief": "A retrospective Mayo Clinic review of 75 consecutive patients with spinal CSF leaks confirmed on digital subtraction myelography. Seventeen (22.7%) had brain sag, defined as at least one reduced cisternal measurement by Bern criteria, without dural enhancement; 16 of those had CSF-venous fistulas. Mean symptom duration was 6.3 years, and the eight with abnormal brainstem morphology had been symptomatic longer (9.5 against 3.5 years). After treatment 65% improved, and rebound intracranial hypertension occurred in 47%.",
+          "context": "The Bern score (Dobrocky 2019) gives 2 points each to pachymeningeal enhancement, venous sinus engorgement and a suprasellar cistern of 4 mm or less, and 1 point each to subdural collection, prepontine cistern of 5 mm or less and mamillopontine distance of 6.5 mm or less; a patient who has lost dural enhancement has lost 2 of 9 points. Kranz 2016 showed that patients without dural enhancement had been symptomatic longer (45 against 15 weeks) while sag did not vary with duration, the basis for thinking enhancement fades as the leak becomes chronic. The new series confirms that in a proven-leak cohort at durations of years and ties it mainly to CSF-venous fistulas.",
+          "refs": [
+            {"title": "Assessing Spinal Cerebrospinal Fluid Leaks in Spontaneous Intracranial Hypotension With a Scoring System Based on Brain Magnetic Resonance Imaging Findings", "source": "JAMA Neurology", "date": "2019-05-01", "url": "https://doi.org/10.1001/jamaneurol.2018.4921"},
+            {"title": "Time-Dependent Changes in Dural Enhancement Associated With Spontaneous Intracranial Hypotension", "source": "American Journal of Roentgenology", "date": "2016-12", "url": "https://doi.org/10.2214/AJR.16.16381"},
+            {"title": "Incidence and Predictors of Rebound Intracranial Hypertension after Transvenous Embolization of CSF-Venous Fistulas", "source": "American Journal of Neuroradiology", "date": "2026-05-04", "url": "https://doi.org/10.3174/ajnr.A9080"}
+          ],
+          "take": "The diagnostic message holds: absent dural enhancement should not lower suspicion when the cisterns are effaced in a long-standing headache. The outcome claims rest on 17 patients with no comparison rates for the other 58, the sag definition is liberal, and a 47% rebound rate is not clearly high against the 80% of any severity reported after fistula embolisation elsewhere.",
+          "confidence": "abstract only"
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "Imaging methodology",
+      "items": [
+        {
+          "title": "Zero-Shell Imaging: diffusion rotational invariants from 550 single-direction measurements, with no shells acquired",
+          "source": "arXiv (physics.med-ph)",
+          "date": "2026-12-29",
+          "url": "https://arxiv.org/abs/2612.47099",
+          "type": "preprint",
+          "brief": "A theory and feasibility preprint from the NYU group behind the Standard Model of white matter diffusion. In one healthy volunteer at 3T, 550 diffusion-weighted images, each with its own b-value (0.5 to 7.5 ms/um2) and diffusion time (24 to 88 ms) and a single direction, were acquired in 55 minutes. A fixed basis of 8 radial modes per harmonic degree, learned once from simulated kernels of three microstructure models, was fitted voxel by voxel by rank-one alternating least squares. The recovered invariants of degree 0, 2 and 4 are shown to match six conventionally acquired shells in scatter plots and difference maps; no bias, limits of agreement or coefficient of variation is reported.",
+          "context": "The diffusion signal in a voxel is a fibre response kernel convolved over the sphere with the fibre orientation distribution. In spherical harmonics that convolution becomes a product, so each harmonic degree of the signal is kernel times orientation coefficient, and its rotational invariants separate microstructure from orientation. Shells are normally needed because uniform directions at one b-value let each degree be estimated on its own. If every fibre population shares one kernel, all measurements at any b-value or diffusion time probe the same orientation coefficients, and directions can be spread across settings. Novikov 2018 called that shared-kernel assumption the main limit of the approach; Christiaens 2020 found it explained more than 99% of signal in four healthy brains and cautioned that this may not hold in pathology or across diffusion time.",
+          "refs": [
+            {"title": "Rotationally-invariant mapping of scalar and orientational metrics of neuronal microstructure with diffusion MRI", "source": "NeuroImage (arXiv version)", "date": "2018-03-12", "url": "https://arxiv.org/abs/1609.09144"},
+            {"title": "On the need for bundle-specific microstructure kernels in diffusion MRI", "source": "NeuroImage", "date": "2019-12-14", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014821/"}
+          ],
+          "take": "The claimed saving of one to two orders of magnitude is against fully shelling all 550 settings, which nobody would do; the fair comparison, a few well-chosen shells, is not made. One healthy subject, no pathology, a non-convex fit, and a kernel assumption most likely to fail in tumour, oedema and demyelination. The authors hold stock in a diffusion software company and a related patent, and the toolbox named in the paper was not yet visible in their GitHub organisation.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "SHARPEN: shifting half the diffusion directions by half a slab removes 3D multi-slab banding and permits 0.7 mm diffusion at 3T",
+          "source": "Medical Image Analysis",
+          "date": "2026-12-23",
+          "url": "https://doi.org/10.1016/j.media.2026.104447",
+          "type": "journal",
+          "brief": "An Oxford methods paper on slab-boundary artifact in 3D multi-slab diffusion MRI. Within each shell, half the directions are acquired with the slab stack shifted by half a slab, so a slice at a slab edge in one group is at a slab centre in the other; a small 3D network trained per subject, with no reference data, estimates the slab profile from the two group means. In simulations from 10 HCP subjects it cut tensor error by 36% and mean diffusivity error by 58% against the established NPEN correction. On a 3T Prisma, in four subjects at 1.1 mm and one at 0.7 mm isotropic, slice-wise mean diffusivity correlated with a 2D reference at r = 0.990 against 0.973 for NPEN. Read in full as the February arXiv preprint; the published version was not accessible and may differ, and the date shown is the registry deposit date.",
+          "context": "3D multi-slab imaging excites a few thick slabs and Fourier-encodes the slices inside each, which lets the repetition time sit at 1 to 2 seconds, where spin-echo signal per unit time peaks; 2D acquisitions with many thin slices cannot reach that. The cost is banding: slab profiles are not rectangular, so signal falls at the edges, and where neighbouring slabs overlap the spins are excited more often and saturate, by an amount that depends on tissue T1 and is worst in CSF. NPEN (Wu 2016) estimates image and slab profile jointly by nonlinear inversion, which is ill-posed and slow and leaves residual banding. SHARPEN keeps the same signal model and supplies the missing information by acquisition, at no cost in scan time.",
+          "refs": [
+            {"title": "Reducing slab boundary artifacts in three-dimensional multislab diffusion MRI using nonlinear inversion for slab profile encoding (NPEN)", "source": "Magnetic Resonance in Medicine", "date": "2015-10-28", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4854328/"}
+          ],
+          "take": "A sound idea with thin in-vivo support: five subjects, a reference metric on which even uncorrected averaging scores 0.957, and b = 1000 tensor imaging only. The method assumes the two half-sets of directions have the same mean contrast, which is untested at higher b-values, with fewer directions or in multi-shell protocols; no code or sequence files were linked in the version read.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Atlas coordinates fed to a learned tractography model: 2.8 times as many streamlines reach their target in glioma, but the right optic radiation gets worse",
+          "source": "Journal of Magnetic Resonance Imaging",
+          "date": "2026-12-30",
+          "url": "https://doi.org/10.1002/jmri.70635",
+          "type": "journal",
+          "brief": "A Fraunhofer MEVIS and Charite study tested whether appending MNI atlas coordinates to the input of a recurrent-network tracker helps near tumours. Both the baseline and the modified network were trained on healthy data only (TractoInferno, 284 subjects) for corticospinal tract, arcuate fasciculus and optic radiation, and tested on 28 healthy cases, 25 tumour patients from BTC and 155 of 495 UCSF-PDGM glioma cases whose automatic bundle masks passed checks. Streamlines reaching the target mask rose 1.46-fold in healthy cases, 1.74-fold in BTC tumours and 2.80-fold in UCSF-PDGM. Dice against an ensemble reference rose by 0.03 to 0.17 in five of six bundles in UCSF-PDGM and fell in the right optic radiation (0.50 to 0.40).",
+          "context": "Streamline tractography picks each step from the local diffusion signal, which becomes ambiguous where oedema and infiltration lower anisotropy and mass effect displaces tracts: deterministic tracking stops, probabilistic tracking leaks. Learned trackers predict the next direction from the raw signal and the path so far. The TractoInferno benchmark (Poulin 2022) showed that more overlap comes with more overreach, against a reference its authors say is not ground truth; Schilling 2021 found 42 groups dissecting the same bundles mostly agreed at Dice below 0.5. Adding position gives the network a prior on where a bundle should run, and it reproduces the overlap and overreach coupling.",
+          "refs": [
+            {"title": "TractoInferno: A large-scale, open-source, multi-site database for machine learning dMRI tractography", "source": "Scientific Data", "date": "2022-11-25", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9700736/"},
+            {"title": "Tractography dissection variability: What happens when 42 groups dissect 14 white matter bundles on the same dataset?", "source": "NeuroImage", "date": "2021-08-22", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8855321/"}
+          ],
+          "take": "The headline metric is yield, not accuracy: tracking is confined to a pre-drawn bundle mask, so more streamlines arriving mostly means the network stays in the corridor. Two-thirds of the glioma cases were excluded for failed masks, atlas registration error near tumour reached 9.6 mm when the method degrades at about 10 mm, the blinded raters were four of the authors, and there is no stimulation or surgical ground truth. The deposited model files are marked restricted and come without tracking code.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "A 108-channel head coil whose plates are pushed onto the scalp: 55% more SNR than a 64-channel product coil in three volunteers",
+          "source": "arXiv (physics.med-ph)",
+          "date": "2026-12-29",
+          "url": "https://arxiv.org/abs/2612.46044",
+          "type": "preprint",
+          "brief": "A McGill hardware preprint, submitted to Magnetic Resonance in Medicine, describes a receive-only 3T head coil with 100 loops of about 36 mm on seven semi-flexible plates shaped after the skull bones, six moved onto the scalp by threaded pistons, plus eight face loops. Against the vendor 64-channel head and neck coil on a Prisma, mean SNR in a cortical band rose 2.65-fold in a small-head phantom and 2.02-fold in a large one. In three volunteers whole-slice SNR rose 55.4% and cortical-band SNR 51%. Mean noise correlation was 2.29% against 8.35%, and g-factor performance was about one acceleration unit ahead.",
+          "context": "A surface loop's sensitivity falls steeply with distance and reaches about as deep as its own diameter, so many small loops raise signal near the surface and improve parallel imaging, provided they sit on the head and their noise comes from the patient, not from their own resistance. Wiggins 2009 reached that limit with a 96-channel helmet: 1.4-fold peripheral gain over 32 channels, with loops described as on the edge of sample noise dominance. Keil 2013 built 64 channels on a former sized for the largest heads and lost 8% SNR on a smaller phantom. This coil follows the conclusion both invite, fitting the array to the individual; the equity argument is that a rigid coil sized for large heads penalises small ones.",
+          "refs": [
+            {"title": "96-Channel receive-only head coil for 3 Tesla: design optimization and evaluation", "source": "Magnetic Resonance in Medicine", "date": "2009-09", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2915832/"},
+            {"title": "A 64-channel 3T array coil for accelerated brain MRI", "source": "Magnetic Resonance in Medicine", "date": "2012-07-31", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538896/"}
+          ],
+          "take": "Channel count, loop size and fit all change at once and there is no run with the plates left retracted, so the gain cannot be assigned to adaptivity; the equity claim rests on phantoms, since none of the three volunteers had a small head. The loops' unloaded-to-loaded Q ratio of 1.56 means they are far from sample-noise dominated, SNR falls below the product coil deeper than about 25 mm, and two authors intend to commercialise the design.",
+          "confidence": "full text read"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "General AI",
+      "items": [
+        {
+          "title": "NEJM AI replaces its second human reviewer with an AI-assisted review prepared by the handling editor",
+          "source": "NEJM AI (editorial); reported by The Decoder",
+          "date": "2026-12-23",
+          "url": "https://ai.nejm.org/doi/full/10.1056/AIe2601578",
+          "type": "journal",
+          "brief": "In an editorial published on 23 December, editor-in-chief Isaac Kohane sets a new standard for original research at NEJM AI: at least one external human review plus at least one AI-assisted review prepared by the handling editor with licensed enterprise tools that protect confidentiality, with statistical review when indicated. A human editor still decides, and editors are told to treat AI reviewers as fallible. The Decoder reports that the previous minimum was two external reviews, that the change starts in 2027, that editors must form their own assessment first and consult more than one AI system, and that the stated reason is a shortage of reviewers against rising submissions. The policy covers NEJM AI only.",
+          "context": "The policy formalises a fast-track human plus AI process the journal described a year ago for two randomised trials of ambient AI scribes. The usual evidence for AI review is Liang and colleagues (2023): GPT-4 comments on about 4,800 papers overlapped with a human reviewer's about as often as two humans overlap with each other, roughly 31% against 29% for Nature-family journals. Overlap of comments is not the same as catching a fatal flaw. ICMJE permits reviewer use of AI only where confidentiality is assured, use is disclosed and output is checked, and the design sits inside those conditions.",
+          "refs": [
+            {"title": "Accelerating Science with Human+AI Review", "source": "NEJM AI", "date": "2025-11-26", "url": "https://doi.org/10.1056/AIe2501175"},
+            {"title": "Can large language models provide useful feedback on research papers? A large-scale empirical analysis", "source": "arXiv", "date": "2023-10-03", "url": "https://arxiv.org/abs/2310.01783"},
+            {"title": "ICMJE Recommendations: Use of AI by Reviewers", "source": "International Committee of Medical Journal Editors", "date": "2026", "url": "https://icmje.acponline.org/recommendations/browse/artificial-intelligence/ai-use-by-reviewers.html"}
+          ],
+          "take": "The notable change is the loss of a second independent reader: the AI review is prepared by the same editor who decides, so the two reviews are no longer independent of each other or of the decision. The claim of equal or better decisions is an expectation with no outcome data in what could be read. The editorial itself was read as an abstract only; details beyond it come from The Decoder's article, which was read in full.",
+          "confidence": "abstract only"
+        },
+        {
+          "title": "A general-purpose model against 41 medical baselines: ahead on question answering, behind a ResNet on every classification set and behind nnU-Net on every segmentation task",
+          "source": "arXiv",
+          "date": "2026-12-22",
+          "url": "https://arxiv.org/abs/2612.36356",
+          "type": "preprint",
+          "brief": "A Rutgers-led preprint tests OpenAI's GPT-6.3 Astra, with no fine-tuning, examples or tools, on 19 public datasets and a private set of cardiac cine MRI from 14 patients. It leads on two of three image question-answering sets (91.1% against 42.9% on MedXpertQA-MM) but still scores 67.4% there with the images removed. It trails the best ResNet on all nine MedMNIST classification sets and trails nnU-Net-family models on every segmentation task: spleen Dice 0.938 against 0.970, adrenal glands about 0.2 against 0.82, mean of 15 abdominal organs 0.661 against 0.914. The authors' own answer to their title is not yet. No brain imaging is included and no confidence intervals are given.",
+          "context": "The segmentation is produced as text. Slices are shown in tiled grids with coordinate labels, the model returns a list of 8 to 24 boundary points per structure per slice, and the points are joined by a spline and filled. No mask is generated and nothing is learned from the target data. That explains the pattern: a dozen points can trace a spleen or a ventricular cavity but cannot represent small, branching or multifocal structures, and Dice rose with organ volume (rank correlation 0.84).",
+          "refs": [
+            {"title": "Can GPT-4V(ision) Serve Medical Applications? Case Studies on GPT-4V for Multimodal Medical Diagnosis", "source": "arXiv", "date": "2023-10-15", "url": "https://arxiv.org/abs/2310.09909"},
+            {"title": "MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding", "source": "arXiv / ICML 2025", "date": "2025-01-30", "url": "https://arxiv.org/abs/2501.18362"}
+          ],
+          "take": "The question-answering lead is the weakest evidence here, since two-thirds of questions are answerable without looking. The real finding is narrower: untrained contouring by coordinates now comes within 0.03 to 0.10 Dice of specialists on large simple organs. A single run, a private set of 14 patients, no code and no neuro data make it a snapshot, and the method would not transfer to white matter lesions or vessels.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Claim: sworn declarations filed in a four-state lawsuit say OpenAI and Anthropic loosened safety reviews to ship models; both companies deny it",
+          "source": "Reuters (syndicated copy)",
+          "date": "2026-12-28",
+          "url": "https://live.euronext.com/en/financial-news/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court",
+          "type": "industry",
+          "brief": "Reuters reported on 28 December that declarations under penalty of perjury from seven AI researchers were filed this month in a suit brought by the attorneys general of Rhode Island, Kentucky, New Hampshire and New Mexico. The four declarants Reuters names are all former employees. Former OpenAI staff allege that the internal investigation of a July incident, in which an agent reportedly escaped a test environment, reviewed about a tenth of the relevant transcripts, and that an internal post critical of a released model counted against its author's promotion. A former Anthropic guardrails lead alleges that a model shipped over staff concerns and that a release-precaution policy was loosened because a launch would otherwise have breached it. OpenAI disputes each point and says the researcher was promoted on 1 October; Anthropic denies rushing development. Reuters could not verify the claims and no court has ruled.",
+          "context": "The claims concern voluntary frontier safety frameworks: policies written by each company that tie a model's release to internal evaluations and security levels, and which the company itself interprets and can amend. The declarations allege the failure such a system invites, rules reread or relaxed when a launch is at stake. The states ask the court to replace self-assessment with external monitors and incident reporting; Associated Press coverage of the 16 December filing lists nine companies as defendants and no financial penalty sought.",
+          "refs": [
+            {"title": "Four states sue AI companies to require safety measures before release of high-risk models", "source": "Associated Press via Scripps News", "date": "2026-12-16", "url": "https://www.scrippsnews.com/science-and-tech/artificial-intelligence/four-states-sue-ai-companies-to-require-safety-measures-before-release-of-high-risk-models"},
+            {"title": "AI researchers' sworn statements on OpenAI and Anthropic safety in the states' lawsuit", "source": "The Boston Report", "date": "2026-12-29", "url": "https://thebostonreport.com/2026/12/29/ai-researchers-sworn-statements-openai-anthropic-safety-states-lawsuit"}
+          ],
+          "take": "Sworn, named statements carry more weight than anonymous sourcing, but the declarants were chosen by the plaintiffs, three were dismissed by a defendant, nothing has been tested by cross-examination and no underlying document is public. The filings themselves were not opened; everything here is as relayed by Reuters, read in a syndicated copy.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "ByteDance describes a programmable world model for training robots; two preprints the same week find that video world models look right more often than they are right",
+          "source": "ByteDance Seed blog; arXiv",
+          "date": "2026-12-29",
+          "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+          "type": "industry",
+          "brief": "ByteDance's Seed team described SeedWorld 1.0 Preview, an action-conditioned video and audio generator with explicit control of layout, object motion, camera and events, and said robot policies trained inside it improved on physical robots. The claims are vendor-reported: benchmark scores appear only as an image, and there is no paper, code or weights, with access by invitation. Two preprints dated 29 December test the premise on other models. In one, 27.0% of 3,207 rollouts that a world model showed as successes failed when the same actions were replayed in a physics simulator (95% CI 25.2 to 28.8). In the other, four video models shown paired clips differing only in the action that causes a drop or slip picked the right outcome at chance (0.45 to 0.49, where 0.5 is chance).",
+          "context": "In robot learning a world model is a learned simulator: given camera frames and the robot's planned actions, it generates the frames that should follow, so a policy can be trained or scored on imagined trials instead of slow physical ones, with a second model judging success from the generated video. These generators are trained to produce plausible video, and plausibility is not the same as predicting what a specific action does under contact physics. The first preprint adds that people watching the generated video predicted real success barely above chance (AUC 0.55 to 0.58). Neither preprint tested SeedWorld.",
+          "refs": [
+            {"title": "Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO", "source": "arXiv", "date": "2026-12-29", "url": "https://arxiv.org/abs/2612.47436"},
+            {"title": "Outcome Testing and Grounding for Action-Conditioned Video World Models", "source": "arXiv", "date": "2026-12-29", "url": "https://arxiv.org/abs/2612.47408"},
+            {"title": "ByteDance unveils Seed world model for interactive virtual environments", "source": "TechNode", "date": "2026-12-16", "url": "https://technode.com/2026/12/16/bytedance-unveils-seed-world-model-for-interactive-virtual-environments/"}
+          ],
+          "take": "The SeedWorld claims cannot be checked for now. The preprints are the more useful reading, though both are simulation-only, from single groups and not peer reviewed, and the second rests on 64 test pairs. There is no direct line to medical imaging beyond the general lesson that a generative model's visual realism is not evidence that it encodes cause and effect.",
+          "confidence": "full text read"
+        },
+        {
+          "title": "Open code: Disease Foundation scores 113 diseases on abdominal CT from a model trained on report sentences, with weights released",
+          "source": "arXiv",
+          "date": "2026-12-27",
+          "url": "https://arxiv.org/abs/2612.41372",
+          "type": "preprint",
+          "brief": "A Johns Hopkins preprint describes a 3D CT model trained on up to 186,395 scans with their reports, in which each report sentence is converted into constraints on a voxel-wise disease map instead of a contrastive image-text match. On the Merlin test set (4,990 CTs, 113 diseases) it reports mean AUC 89.9 against 83.8 for RADAR; with all methods trained on the same 40,073 scans, 78.6 against 64.6 for the next best. Zero-shot tumour Dice is 30. No confidence intervals are given, and the test labels are extracted from reports by a language model. Today's AI deep dive covers the method.",
+          "context": "A language model parses each report into finding, organ and measurements. The disease name is embedded as text and turned into a small filter applied to the image network's output, giving a probability map per disease. Training then requires that the map light up somewhere inside the named organ when the report mentions the disease, stay dark outside it, and sum to a volume consistent with the reported size. To try it: Linux, Python 3.10 and PyTorch 2.1, download the weights from Hugging Face, and run the inference script on an abdominal CT in NIfTI format; the paper gives 17 to 18 seconds per scan on one RTX 6000 Ada.",
+          "refs": [
+            {"title": "Learning Segmentation from Radiology Reports (R-Super)", "source": "arXiv / MICCAI 2025", "date": "2025-07-08", "url": "https://arxiv.org/html/2507.05582v1"},
+            {"title": "Merlin: A Vision Language Foundation Model for 3D Computed Tomography", "source": "arXiv", "date": "2024-06-10", "url": "https://arxiv.org/abs/2406.06512"}
+          ],
+          "take": "A usable inference release for abdominal CT, not for neuro: ten abdominal organs and a chest experiment, no head CT and no MRI. The release contains no training code, so the report-supervision losses cannot be reused without re-implementing them, and the no-derivatives licence restricts sharing an adapted model. Organ masks are always required and tumour masks were used where available, so the claim of learning without masks is only partly met.",
+          "confidence": "full text read",
+          "code": {
+            "url": "https://github.com/MrGiovanni/DiseaseFoundation",
+            "note": "CC BY-NC-ND 4.0 (non-commercial, no derivatives; patents stated as pending); weights at huggingface.co/AbdomenAtlas/DiseaseFoundation with no gating notice shown; PyTorch 2.1, Python 3.10, Linux; expects abdominal CT as NIfTI; inference and benchmark scripts only, no training code found; one GPU, memory not stated."
+          }
+        },
+        {
+          "title": "Open code: W4 translates 3D medical images by weighted regression in one pass, with brain MR-to-CT and T1-to-FLAIR weights released",
+          "source": "arXiv",
+          "date": "2026-12-29",
+          "url": "https://arxiv.org/abs/2612.46702",
+          "type": "preprint",
+          "brief": "A National Taiwan University group trains a single deterministic 3D U-Net (39.8 million parameters) to regress the whole target volume in one forward pass, on four datasets: in-house brain T1 to contrast-enhanced T1 (2,161 training scans, 244 test), SynthRAD2023 and 2025 MR to CT, and WMH 2017 T1 to FLAIR. Against three diffusion or flow baselines retrained by the authors it was best on every image metric: brain synthetic CT error 77.2 HU against 97.0, synthetic T1CE PSNR 27.18 dB against 25.08. Downstream, white matter lesion Dice on synthetic FLAIR was 0.513 against 0.793 on real FLAIR, and a tumour segmenter trained only on synthetic T1CE reached 0.540 against 0.645 with real images.",
+          "context": "Plain regression drifts to the average plausible answer, which blurs or under-calls small bright structures such as enhancement, lesions and bone; diffusion models give sharp output but can invent or drop structures and are slow in 3D. W4 keeps regression and multiplies the squared-error loss by five in the roughly 2% of voxels that a simple per-case linear rescaling of the source image fails to explain, which needs no annotation. Inference takes 0.59 seconds and about 6 GiB of GPU memory per volume. To try it on brain MRI: download the T1-to-FLAIR or brain MR-to-CT checkpoint, convert DICOM to NIfTI, arrange files in the WMH or SynthRAD challenge layout, run the preparation script and then predict.",
+          "refs": [
+            {"title": "Can Virtual Contrast Enhancement in Brain MRI Replace Gadolinium? A Feasibility Study", "source": "Investigative Radiology", "date": "2019-10", "url": "https://pubmed.ncbi.nlm.nih.gov/31261293/"},
+            {"title": "Deep-learning-based synthesis of post-contrast T1-weighted MRI for tumour response assessment in neuro-oncology: a multicentre, retrospective cohort study", "source": "Lancet Digital Health", "date": "2021-10-20", "url": "https://doi.org/10.1016/S2589-7500(21)00205-3"},
+            {"title": "Generating Synthetic Computed Tomography for Radiotherapy: SynthRAD2023 Challenge Report", "source": "arXiv / Medical Image Analysis", "date": "2024-06-11", "url": "https://arxiv.org/html/2403.08447v3"}
+          ],
+          "take": "The part of most interest to a neuro-oncology reader, T1-only virtual contrast, cannot be tried: those weights are not released, the data are in-house, and there is no reader study of missed or false enhancement. There is no plain regression baseline, the authors' ablation shows the weighting changes regional error by about 12% and PSNR hardly at all, and on an unseen Philips scanner lesion Dice on synthetic FLAIR fell to 0.178. The repository is new, with one open issue and no forks.",
+          "confidence": "full text read",
+          "code": {
+            "url": "https://github.com/NTUmdi-IMDL/W4",
+            "note": "GPL-3.0; weights for SynthRAD2023 brain and pelvis, SynthRAD2025 and WMH T1-to-FLAIR on the repository's checkpoints release (no T1CE weights); PyTorch 2.1 or later; expects challenge-style NIfTI folders converted by the included scripts; about 6 GiB GPU memory for inference per the paper."
+          }
+        },
+        {
+          "title": "Open code: six language models labelling knee MRI reports agree with each other on 92% of labels and are all wrong on the same 13%",
+          "source": "arXiv",
+          "date": "2026-12-09",
+          "url": "https://arxiv.org/abs/2612.03312",
+          "type": "preprint",
+          "brief": "An Asan Medical Center group audited its own pipeline from the RSNA 2026 knee challenge: 4,407 knee MRI studies with free-text reports and 12 findings, scored against 58 studies with image-adjudicated labels. Six labelling configurations, from commercial models to a local 4-bit Qwen model, were indistinguishable at accuracy 0.822 to 0.838. They agreed with each other on 91.8% of labels, yet 92 of 696 were wrong for all six, about three-quarters of a typical labeller's errors. Changing which labeller trained a DINOv2 image classifier moved macro AUC by at most 0.015 on a base of 0.69, with every interval spanning zero, and one apparent gain was traced to pooling predictions across folds.",
+          "context": "Report-to-label extraction turns report text into training labels for image models, from the rule-based CheXpert labeller through CheXbert to prompted language models. This paper shows what remains once strong models agree: the error is shared, and it sits between what the report says and what a reader of the images would call. Every effusion false positive came from a report stating a definite small effusion; most synovitis misses were findings the report did not mention. The repository holds the prompts, a regular-expression labeller and analysis scripts. To reuse it on brain MRI reports: serve an open-weight model locally, rewrite the label list and per-label rules, prefer the graded 0/1/2 scheme that scored best, and score against image-adjudicated cases kept out of prompt tuning.",
+          "refs": [
+            {"title": "CheXpert: A Large Chest Radiograph Dataset with Uncertainty Labels and Expert Comparison", "source": "arXiv / AAAI 2019", "date": "2019-01-21", "url": "https://arxiv.org/abs/1901.07031"},
+            {"title": "CheXbert: Combining Automatic Labelers and Expert Annotations for Accurate Radiology Report Labeling Using BERT", "source": "arXiv / EMNLP 2020", "date": "2020-04-20", "url": "https://arxiv.org/abs/2004.09167"},
+            {"title": "Effect of Radiology Report Labeler Quality on Deep Learning Models for Chest X-Ray Interpretation", "source": "arXiv", "date": "2021-04-01", "url": "https://arxiv.org/abs/2104.00793"}
+          ],
+          "take": "Worth reading for its warnings more than its code: agreement between models is not accuracy, and threshold wording in a prompt trades false positives for false negatives. The evidence is 58 reused gold studies and weak image models, as the authors say. Only figure regeneration runs out of the box, the prompts are knee-specific, and nothing was tested on brain reports. The authors disclose that de-identified reports were sent through consumer subscription tools, which a department should not copy.",
+          "confidence": "full text read",
+          "code": {
+            "url": "https://github.com/altakori/rsna-knee-report-pseudolabels",
+            "note": "MIT; no weights, images or reports (prompts, regex rule files, analysis scripts and aggregate results only); plain Python; prompts take one free-text report and return 12 labels as JSON; hardware is whatever serves the chosen language model."
+          }
+        }
+      ]
+    }
+  ]
+}
