@@ -1,0 +1,794 @@
+{
+ "date": "2026-12-31",
+ "window": "2026-12-23 to 2026-12-31",
+ "lead": "The last issue of the year is a thin one, and publisher sites blocked automated reading of most imaging papers, so 9 of the 12 imaging items were read as abstracts and are marked as such. The main thread is focused-ultrasound opening of the blood-brain barrier in diffuse midline glioma, where two papers published today try to verify delivery without gadolinium, one by immunoPET and one by acoustic emissions, and the deep dive asks what each readout can prove. In AI there was no frontier release; the story is AI screens flagging random-number 'data' in published papers and conference submissions, and the open-code items show that this year's leading 3D report generators are classifiers feeding templates.",
+ "deep": [
+  {
+   "beat": "Neuroradiology",
+   "title": "After focused ultrasound opens the blood-brain barrier, how do you know it opened, and that the drug got in?",
+   "status": "Peer-reviewed mechanism; both new papers read as abstracts, one resting on two mice and one on 27 sessions",
+   "summary": "Contrast enhancement on T1 shows that something of about 1 kDa leaked along the beam; it does not show that a 150 kDa antibody crossed. Acoustic emissions show that the microbubbles behaved as intended, in real time and without contrast. Only a labelled drug or tissue sampling shows delivery, and no single readout closes the loop. Two papers published on 31 December each try to replace gadolinium with something better, and each rests on very little data.",
+   "sections": [
+    {
+     "heading": "What the two new papers claim",
+     "text": "In Radiology, a University of Maryland group labelled the anti-CD47 antibody magrolimab with zirconium-89 and imaged its delivery by PET after microbubble focused ultrasound in mice bearing diffuse intrinsic pontine glioma. Labelling left binding unchanged (dissociation constant 3.43 against 3.41 nM), and in 10 mice the sonicated hemisphere showed a mean SUV of 0.31 against 0.20 on the other side. The therapeutic result, loss of tumour signal, comes from the two combination animals that survived to evaluation; 4 of 14 died during the combined session.\n\nIn Advanced Science, the Columbia group used acoustic emissions and B-mode geometry from 27 sessions in children with diffuse midline glioma to predict whether the barrier opened, reporting AUC 0.99. Its stated motive is to spare children repeated gadolinium. Both were read as publisher abstracts; neither full text could be retrieved, so methods such as the validation scheme are unverified."
+    },
+    {
+     "heading": "How opening works, and what the bubbles say while it happens",
+     "text": "Gas microbubbles about 3 micrometres across, in capillaries of 8 to 10, oscillate in a pulsed low-frequency field. At low pressure the oscillation is stable and the bubbles radiate at harmonics and ultraharmonics of the driving frequency; at higher pressure they collapse, radiating broadband noise. Sheikov and colleagues showed by electron microscopy in 2004 that passage is plural: more vesicular transcytosis, channels through the endothelial cell, partly opened tight junctions and, only at high power, frank endothelial injury.\n\nMcDannold and colleagues fixed the vocabulary in rabbits in 2006: the barrier opened from 0.29 MPa, while broadband emission appeared only at 0.40 MPa and above and tracked extravasated red cells. Opening therefore does not need inertial cavitation, and broadband signal is an alarm, not a success criterion. O'Reilly and Hynynen turned this into closed-loop control in 2012, backing the power off once emissions appeared. In the first paediatric trial, the inertial signal never exceeded the stable signal in any treatment."
+    },
+    {
+     "heading": "The size problem: gadolinium is not the drug",
+     "text": "Every trial defines success as new T1 enhancement after contrast, a reading taken with a probe of roughly 0.5 to 1 kDa. Chen and Konofagou showed in mice in 2014 why that is not enough: at 0.31 MPa the opening passed a 3 kDa dextran only, 70 kDa needed 0.51 MPa, and 2,000 kDa needed 0.84 MPa and inertial cavitation. An unambiguous enhancing opening is therefore compatible with an antibody of 150 kDa not crossing at all.\n\nClosure is size-dependent in the same way. Marty and colleagues derived a half-closure time that falls as the tracer gets larger. Reported human figures range from most restoration within 30 to 60 minutes (the implanted SonoCloud series) to a mean of 37 hours after one paediatric target and 119 hours after two. These are different molecules, devices and thresholds, not a contradiction; a closure time quoted without its tracer means little."
+    },
+    {
+     "heading": "What each readout has actually shown in people",
+     "text": "Contrast MRI can miss an opening: in the first transcranial series of five adults with glioma, one patient had no identifiable enhancement while the cavitation signal indicated opening, and the others enhanced by 15 to 50%. Acoustic dose tracks MRI loosely: in a phase 0 glioma study the harmonic dose correlated with MRI-evident opening at P = 0.07, and fluorescein was 2.2 times higher in sonicated tumour.\n\nDirect measurement is the firm evidence. Sonabend and colleagues sampled brain at surgery in 17 patients with recurrent glioblastoma and found paclitaxel 3.7 times and carboplatin 5.9 times higher in sonicated tissue. For an antibody, Meng and colleagues imaged indium-111 trastuzumab in four patients with HER2-positive metastases: uptake rose 101% in sonicated lesions and fell 18% in controls. That is the precedent for the Radiology paper, whose hemispheric ratio of about 1.5 is modest by comparison. Delivery is also not benefit: the lead investigator of the paediatric trial told a 2025 workshop that opening does not automatically bring a survival advantage."
+    },
+    {
+     "heading": "What it means for reading the scan",
+     "text": "Expect new enhancement that conforms to the beam path or the sonication grid, not to a vascular territory or the tumour margin. In the paediatric trial it averaged 21% over a volume of about 0.26 cubic centimetres for one target and 57% for two, was confirmed at two to five hours, and had resolved by a mean of 37 hours for one target but took up to four days after two. Transient susceptibility foci are common in adult series and have been asymptomatic.\n\nThree rules follow. Ask for the sonication targets and time before reading, because without them the enhancement is uninterpretable. Do not call early beam-conformal enhancement progression; the paediatric trial contoured it by subtraction against the pre-treatment post-contrast volume. And remember what the disease looks like: diffuse midline glioma is typically non-enhancing, so repeated sonication injects a reversible enhancement signal into the channel that response criteria read. No focused-ultrasound-specific modification of RANO or RAPNO was found, and no consensus guideline on monitoring; an IEC specification on cavitation monitoring is in draft."
+    },
+    {
+     "heading": "What it means for AI models, and what to watch",
+     "text": "A model trained to predict opening is trained to predict gadolinium enhancement, so it inherits the small-molecule blindness: AUC 0.99 means predicting what a contrast MRI would show, which could reduce gadolinium exposure in children but is not a delivery biomarker. The labels are also sparse and not missing at random. In the paediatric trial 10 of 26 procedures had no MRI because contrast was being rationed, and several sessions per child mean that any split not made by patient will inflate performance. The reported fold-differences in cavitation are large enough that a single threshold may do most of the work.\n\nFor tumour models more widely, longitudinal glioma MRI from treated patients will contain beam-shaped enhancement that is not tumour, which segmentation and response models built on earlier data will mishandle. Watch for the full Advanced Science methods, for labelled-antibody imaging in patients, and for whether the paediatric trials, which so far have opened cerebellum more readily than pons, reach the brainstem."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Image-guided, focused ultrasound-mediated CD47 blockade in a diffuse intrinsic pontine glioma mouse model (publisher abstract)",
+     "source": "Radiology",
+     "date": "2026-12-31",
+     "url": "https://doi.org/10.1148/radiol.260523"
+    },
+    {
+     "title": "Development of machine learning models using passive acoustic mapping and B-mode imaging to assess and predict focused ultrasound-mediated blood-brain barrier opening in pediatric patients with diffuse midline glioma (publisher abstract)",
+     "source": "Advanced Science",
+     "date": "2026-12-31",
+     "url": "https://doi.org/10.1002/advs.79187"
+    },
+    {
+     "title": "Blood-brain barrier opening with neuronavigation-guided focused ultrasound in pediatric patients with diffuse midline glioma",
+     "source": "Science Translational Medicine",
+     "date": "2025-11-12",
+     "url": "https://www.brainlife.org/fulltext/2025/Wu_CC251112_SciTranslMed.pdf"
+    },
+    {
+     "title": "Focused ultrasound for diffuse intrinsic pontine glioma: 2025 DIPG workshop white paper",
+     "source": "Focused Ultrasound Foundation",
+     "date": "2026-01",
+     "url": "https://cdn.fusfoundation.org/2026/01/15125405/FUSF_2025_DIPG-Wksp_WhitePaper.pdf"
+    },
+    {
+     "title": "Blood-brain barrier opening in primary brain tumors with non-invasive MR-guided focused ultrasound",
+     "source": "Scientific Reports",
+     "date": "2019-01-23",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6344541/"
+    },
+    {
+     "title": "Repeated blood-brain barrier opening with an implantable ultrasound device for delivery of albumin-bound paclitaxel in patients with recurrent glioblastoma (abstract)",
+     "source": "Lancet Oncology",
+     "date": "2023-05",
+     "url": "https://europepmc.org/article/MED/37142373"
+    },
+    {
+     "title": "MR-guided focused ultrasound enhances delivery of trastuzumab to Her2-positive brain metastases (abstract)",
+     "source": "Science Translational Medicine",
+     "date": "2021-10",
+     "url": "https://europepmc.org/article/MED/34644145"
+    },
+    {
+     "title": "The size of blood-brain barrier opening induced by focused ultrasound is dictated by the acoustic pressure (abstract)",
+     "source": "Journal of Cerebral Blood Flow and Metabolism",
+     "date": "2014-07",
+     "url": "https://europepmc.org/article/MED/24780905"
+    },
+    {
+     "title": "Targeted disruption of the blood-brain barrier with focused ultrasound: association with cavitation activity (abstract)",
+     "source": "Physics in Medicine and Biology",
+     "date": "2006-02",
+     "url": "https://europepmc.org/article/MED/16467579"
+    },
+    {
+     "title": "Blood-brain barrier: real-time feedback-controlled focused ultrasound disruption by using an acoustic emissions-based controller (abstract)",
+     "source": "Radiology",
+     "date": "2012-04",
+     "url": "https://europepmc.org/article/MED/22332065"
+    },
+    {
+     "title": "Focused ultrasound-mediated blood-brain barrier opening for enhanced drug delivery in diffuse gliomas: a systematic review",
+     "source": "Biomedicines",
+     "date": "2026-10-05",
+     "url": "https://www.mdpi.com/2227-9059/14/10/2251"
+    },
+    {
+     "title": "Elevating the discussion: focused ultrasound safety standards",
+     "source": "Focused Ultrasound Foundation",
+     "date": "2026-01-20",
+     "url": "https://www.fusfoundation.org/posts/elevating-the-discussion-focused-ultrasound-safety-standards/"
+    }
+   ]
+  },
+  {
+   "beat": "AI",
+   "title": "AI tools are flagging thousands of papers. What does a flag establish, and what does it not?",
+   "status": "Disputed claims; generator matches reproducible in a sample, intent and prevalence unverified",
+   "summary": "A data column that reproduces seeded random-number output is close to conclusive evidence that the numbers were generated, and no evidence of why. December's screens have produced a few hundred such matches that outsiders can check, several admissions of placeholder figures, and much larger counts of AI-only 'inconsistencies' that no human has confirmed. The US government has promised to recover grant money, without a formal document and under a rule that requires a misconduct finding.",
+   "sections": [
+    {
+     "heading": "What was done",
+     "text": "On 10 December the startup Blacklight published a list of 500 papers, drawn from what it describes as over a million, whose deposited source data contain sequences produced by common random number generators with common seeds. The nonprofit Metascience Observatory ran a similar screen over about 8 million PubMed Central papers and had published 563 findings by 27 December; the two lists share roughly 150 papers. On 18 December ETH Zurich's SRI Lab applied the idea to all 42,705 ICLR 2027 submissions and listed 65, 35 of them with generator-matched figures.\n\nAround these sits Science Audit, an aggregator that combines such lists with social media posts, PubPeer comments and its own automated checks of released data files. On 31 December it showed 16,057 papers questioned in 30 days, of which 835 were random-number matches, and 78 retracted or under an expression of concern. A registry for AI and robotics papers, Paper Broadside, opened on 29 December."
+    },
+    {
+     "heading": "Why a match is strong evidence, and of what",
+     "text": "A pseudo-random generator is deterministic. Seed NumPy with 42 and it returns the same sequence on every machine, so a column of 'measurements' that equals that sequence to many decimal places did not come from an instrument; the Observatory sets its threshold at a chance probability below about 1 in 17.6 trillion. This is why the core finding is hard to dispute on its own terms, and why an outsider reproduced 28 of 38 sampled Blacklight findings, including a figure from a prominent protein-design laboratory.\n\nWhat the match cannot say is how the numbers got there. The candidates are a placeholder left in a figure script, an illustrative simulation, jitter added so that plotted points do not overlap, imputation of missing values, and fabrication. Blacklight's own post says it makes no claims about intent. The Observatory's screen excluded 519 candidates for disclosed random numbers and 454 as plot jitter, about the number it kept."
+    },
+    {
+     "heading": "What has been confirmed, withdrawn and disputed",
+     "text": "Some authors have conceded. Fourteen ICLR submissions were withdrawn by 27 December, several first authors saying the figures were AI-generated placeholders. David Baker took responsibility for a flagged Nature figure, and a Johns Hopkins group confirmed it had used random numbers to plot negative values and should have said so. Science Audit reports that authors of 185 of the 1,191 papers it emailed confirmed an error, which includes file and caption mistakes and is not an admission of fabrication.\n\nOthers dispute the listing. Alexander Tsankov of Mount Sinai says his flagged graph was a simulation described in the supplement and remained listed. One of the checkers, Bunsen, withdrew two of its own inferences about a 2021 Nature paper. The Observatory reported 45 findings confirmed by human review with 492 not yet reviewed. On the AI registry, none of 186 claims had been confirmed by a second team. The ICLR detector code is not released, and the trend it reports, from 1 to 2 per 1,000 papers to 7 to 9, rests on 57 hand-reviewed findings."
+    },
+    {
+     "heading": "The federal response and the rule it runs into",
+     "text": "An HHS spokesperson told Deseret News on 31 December that no institution would be above accountability, and the NIH director said on television that money would be recovered where fraud is identified; an earlier social media post promised referral to the Office of Research Integrity. No press release, NIH notice or Federal Register item was found by any outlet read for this piece.\n\nA CASRAI analysis sets that against the 2024 misconduct rule, which ties recovery to a formal finding of intentional, knowing or reckless conduct. The office made two such findings from 446 allegations in 2025, and only 56 of the Observatory's 563 findings name NIH as a funder. The integrity researchers Nick Brown and Mohammad Hosseini make the practical point: AI moves the bottleneck to the human investigation that must follow. STAT reports that vaccine sceptics are already citing the lists as proof that science cannot be trusted, a reading the people running the screens say they reject."
+    },
+    {
+     "heading": "What it means for imaging research",
+     "text": "There is no specific line to neuroradiology in what was read: the flagged papers are mostly in general science journals with mandatory source-data files, led by Nature Communications and PLOS ONE. The mechanism applies anywhere, though. A coding assistant asked to draft a figure will readily fill it with seeded random numbers so the script runs, and a radiomics or deep-learning pipeline has many such scripts. A placeholder that survives into a submitted figure is now detectable by anyone, years later.\n\nThe defensive habits are cheap: never commit a figure script that generates its own data, disclose any simulated or jittered values in the legend, and check deposited source files against the plotted figure before submission. For reviewers, a request for the plotting code is reasonable. What to watch: whether ICLR or any journal issues a ruling, whether HHS publishes anything formal, and whether the author-confirmation rate holds as the trackers move from the strongest flags to the weaker ones."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Numerical irregularities in ICLR 2027 submissions",
+     "source": "ETH Zurich SRI Lab",
+     "date": "2026-12-18",
+     "url": "https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities"
+    },
+    {
+     "title": "Hundreds of papers report randomly generated numbers as data",
+     "source": "Blacklight",
+     "date": "2026-12-10",
+     "url": "https://blacklight.science/posts/papers-report-rng-data/"
+    },
+    {
+     "title": "Science Audit tracker",
+     "source": "scienceaudit.ai",
+     "date": "2026-12-31",
+     "url": "https://scienceaudit.ai/?view=top"
+    },
+    {
+     "title": "Paper Broadside registry",
+     "source": "GitHub",
+     "date": "2026-12-29",
+     "url": "https://github.com/stlin256/paper-broadside"
+    },
+    {
+     "title": "Reproducing 28 Blacklight pseudorandom 'data' findings",
+     "source": "LessWrong",
+     "date": "2026-12-13",
+     "url": "https://lesswrong.com/posts/T9eCXfFLJxgp7Q98a/reproducing-28-blacklight-pseudorandom-data-findings"
+    },
+    {
+     "title": "White House vows to recover taxpayer dollars after AI flags 750 scientific papers for alleged falsification",
+     "source": "Deseret News",
+     "date": "2026-12-31",
+     "url": "https://www.deseret.com/politics/2026/12/31/trump-administration-responds-to-ai-audits-finding-hundreds-of-scientific-papers-presented-random-numbers-as-real-data/"
+    },
+    {
+     "title": "Science critics have seized on the 'Great AI Audit' of research papers to sow public doubt",
+     "source": "STAT",
+     "date": "2026-12-21",
+     "url": "https://www.statnews.com/2026/12/21/great-ai-audit-science-skeptics-exploit-findings-fuel-skepticism/"
+    },
+    {
+     "title": "Truth-squadding or smearing? Experts see a 'witch hunt' in AI scientific sleuthing (opening sections; paywalled)",
+     "source": "STAT",
+     "date": "2026-12-17",
+     "url": "https://www.statnews.com/2026/12/17/ai-sleuths-academic-fraud-scientists-push-back-blacklight-metascience-observatory"
+    },
+    {
+     "title": "US vows to claw back NIH grants over AI-flagged papers; its own rule needs a finding, and 2025 had just two",
+     "source": "CASRAI",
+     "date": "2026-12-31",
+     "url": "https://casrai.org/news/hhs-claw-back-nih-grants-ai-flagged-papers-two-findings-2026"
+    },
+    {
+     "title": "Authors of 116 papers confirm errors after AI checks, up from 56 two days earlier, tracker says",
+     "source": "CASRAI",
+     "date": "2026-12-29",
+     "url": "https://casrai.org/news/science-audit-authors-confirm-116-data-errors-ai-checks-2026"
+    },
+    {
+     "title": "Second AI screen flags 416 papers for random-number data as scientists push back on Blacklight list",
+     "source": "CASRAI",
+     "date": "2026-12-21",
+     "url": "https://casrai.org/news/ai-sleuths-fraud-lists-draw-pushback-blacklight-metascience-observatory-2026"
+    },
+    {
+     "title": "Volunteers with AI tools log 186 claims against AI papers in three days; none confirmed by a second team",
+     "source": "CASRAI",
+     "date": "2026-12-31",
+     "url": "https://casrai.org/news/volunteers-ai-tools-186-claims-ai-papers-paper-broadside-tencent-2026"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "neuro-onc",
+   "title": "Neuro-oncology imaging AI",
+   "items": [
+    {
+     "title": "Focused ultrasound plus anti-CD47 antibody in a DIPG mouse model: immunoPET shows about 1.5 times the uptake on the sonicated side, and the therapy result rests on two animals",
+     "source": "Radiology",
+     "date": "2026-12-31",
+     "url": "https://doi.org/10.1148/radiol.260523",
+     "type": "journal",
+     "brief": "A University of Maryland preclinical study combined microbubble focused ultrasound with intravenous magrolimab, an anti-CD47 antibody, labelled with zirconium-89 so that delivery could be measured by PET. In 10 validation mice the mean SUV was 0.31 in the sonicated hemisphere against 0.20 on the untargeted side (P = .005). Antibody alone (4 mice) and ultrasound alone (3 mice) did not change tumour signal; both evaluable combination mice lost bioluminescence from 3 weeks and their T2 hyperintensity had resolved by 3 months (2 of 2 against 0 of 11 controls, P = .01). Four of 14 mice died during the combined ultrasound, antibody and PET session, which left two of four allocated combination animals evaluable.",
+     "context": "Microbubbles circulating through a low-pressure ultrasound focus oscillate and transiently loosen the blood-brain barrier; the 2021 Focused Ultrasound Foundation DIPG consensus lists tight-junction separation, increased transcytosis and sonoporation as the mechanisms. CD47 is a 'do not eat me' signal, and blocking it lets macrophages engulf tumour cells, but a 150 kDa antibody crosses the intact pontine barrier poorly. Labelling the antibody itself with a long-lived positron emitter measures delivery of the drug rather than of a small surrogate such as gadolinium. Sheybani and colleagues did this in 2021 in orthotopic GL261 glioma and found that timing the antibody around sonication governed delivery and that repeated sessions slowed growth; the new paper carries the approach into DIPG with a far smaller treated group.",
+     "refs": [
+      {
+       "title": "ImmunoPET-informed sequence for focused ultrasound-targeted mCD47 blockade controls glioma",
+       "source": "Journal of Controlled Release",
+       "date": "2021-01-18",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/33476735/"
+      },
+      {
+       "title": "Past, present and future of focused ultrasound as an adjunct or complement to DIPG/DMG therapy: a consensus of the 2021 FUSF DIPG meeting",
+       "source": "Neoplasia",
+       "date": "2023-01",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9900434/"
+      },
+      {
+       "title": "Optimizing timing of [89Zr]-anti-CD47 antibody delivery using focused ultrasound in vivo (meeting abstract)",
+       "source": "Journal of Nuclear Medicine",
+       "date": "2026-05",
+       "url": "https://jnm.snmjournals.org/node/136394"
+      }
+     ],
+     "take": "Proof of concept only: two evaluable treated animals, a 29% procedural death rate and a modest delivery gain, with the response judged by imaging and no histology or survival figures in the abstract. The useful part for an imaging reader is zirconium-89 immunoPET as a direct readout of antibody delivery. Sonication parameters, cavitation monitoring and the make-up of the 11 controls could not be checked because the full text was not accessible.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Acoustic emissions recorded during focused ultrasound predict barrier opening in children with diffuse midline glioma: AUC 0.99, from 27 sessions",
+     "source": "Advanced Science",
+     "date": "2026-12-31",
+     "url": "https://doi.org/10.1002/advs.79187",
+     "type": "journal",
+     "brief": "The Columbia group analysed 27 sonication sessions in children with diffuse midline glioma receiving panobinostat or etoposide, delivered with a neuronavigation-guided system outside the MRI suite. Passive acoustic mapping and B-mode measures were tested against whether the barrier opened, which the abstract implies was judged on contrast-enhanced MRI. Successful sessions had 7.6 times the harmonic, 17.7 times the ultraharmonic and 17.2 times the broadband cavitation signal of failed ones (p < 0.01). A five-feature classifier (harmonic dose in the focus, contact length, incidence angle, F-number and input pressure) reached 96% accuracy and AUC 0.99, and is said to generalise to unseen glioma and Alzheimer's disease sessions of unstated size.",
+     "context": "Passive acoustic mapping uses an imaging array to listen to the sound that microbubbles emit during sonication and beamforms it into a map of where cavitation occurred. Harmonics and ultraharmonics of the driving frequency indicate stable bubble oscillation, the regime that opens the barrier; broadband noise indicates inertial collapse, the regime linked to vessel damage. The same group's 2023 technical paper paired a 0.25 MHz transducer with a coaxial 64-element array and, in two macaques, reached a pixel-wise AUC of about 0.8 against the MRI opening, with the acoustic peak 3 to 12 mm from the opening centroid. The new paper moves from locating cavitation to predicting, per session, whether opening succeeded, and reports much higher performance than those earlier spatial figures. In the group's first paediatric trial (Wu and colleagues, 2025; three patients, 26 procedures) only 16 procedures were paired with contrast MRI, because gadolinium at every session was judged unacceptable in children; that gap is what the classifier is meant to fill.",
+     "refs": [
+      {
+       "title": "Blood-brain barrier opening with neuronavigation-guided focused ultrasound in pediatric patients with diffuse midline glioma",
+       "source": "Science Translational Medicine",
+       "date": "2025-11-12",
+       "url": "https://www.brainlife.org/fulltext/2025/Wu_CC251112_SciTranslMed.pdf"
+      },
+      {
+       "title": "Real-time passive acoustic mapping with enhanced spatial resolution in neuronavigation-guided focused ultrasound for blood-brain barrier opening",
+       "source": "IEEE Transactions on Biomedical Engineering",
+       "date": "2023-10",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10538424"
+      },
+      {
+       "title": "Past, present and future of focused ultrasound as an adjunct or complement to DIPG/DMG therapy: a consensus of the 2021 FUSF DIPG meeting",
+       "source": "Neoplasia",
+       "date": "2023-01",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9900434/"
+      }
+     ],
+     "take": "Five features fitted to 27 non-independent sessions from an unstated number of children is a recipe for overfitting; 96% accuracy is about 26 of 27 sessions. Broadband emission 17 times higher in successful sessions is the regime associated with inertial cavitation, so the safety data in the full text matter. Single centre, on a device built by the authors' group; contrast MRI remains the reference for confirming opening. The paper is open access, but its full text could not be retrieved for this issue.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "French neuro-oncologists argue vorasidenib is being adopted faster than the evidence supports, and that FLAIR-defined progression is the weak point",
+     "source": "European Journal of Cancer",
+     "date": "2026-12-24",
+     "url": "https://doi.org/10.1016/j.ejca.2026.118265",
+     "type": "journal",
+     "brief": "A viewpoint from eight neuro-oncologists and neurosurgeons in Montpellier, Nice, Nancy and Paris, with no new data. They argue that the INDIGO trial showed a gain in progression-free survival only, that in IDH-mutant lower-grade glioma such gains have not reliably carried through to survival, and that first-line progression mostly means growth of FLAIR signal abnormality without malignant transformation or clinical decline. They add short follow-up set against 15 to 20 year survival, unknown long-term effects of IDH inhibition and cost, and call broad use with minimal patient selection premature.",
+     "context": "Vorasidenib is a brain-penetrant inhibitor of mutant IDH1 and IDH2 that lowers the oncometabolite 2-hydroxyglutarate. INDIGO randomised 331 patients with residual or recurrent grade 2 disease after surgery alone: median progression-free survival 27.7 against 11.1 months (hazard ratio 0.39, 95% CI 0.27 to 0.56), with progression called by blinded central review on the RANO low-grade glioma criteria, that is a 25% or greater rise in the product of perpendicular FLAIR diameters. The imaging criticism has independent support: Raman and colleagues found that 2D rule 21 to 57% accurate against 3D volumetry and a median of one to two years late in detecting growth. The piece restates concerns raised by Seidel and Nicolay in 2023 rather than disputing the trial's numbers.",
+     "refs": [
+      {
+       "title": "Evaluation of RANO criteria for the assessment of tumor progression for lower-grade gliomas",
+       "source": "Cancers",
+       "date": "2023-06-21",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10340202/"
+      },
+      {
+       "title": "Vorasidenib for low-grade gliomas: new treatment option with unanswered questions regarding long-term outcomes",
+       "source": "Strahlentherapie und Onkologie",
+       "date": "2023-11-20",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10805806/"
+      },
+      {
+       "title": "Vorasidenib sustains long-term benefit in IDH-mutant grade 2 glioma (report of the Lancet Oncology update)",
+       "source": "OncLive",
+       "date": "2025-11-03",
+       "url": "https://www.onclive.com/view/vorasidenib-sustains-long-term-benefit-in-idh-mutant-grade-2-glioma"
+      }
+     ],
+     "take": "An opinion piece from a group that includes surgeons long identified with early maximal resection, so it has its own position; against that, four of the eight authors declare ties to the drug's maker and still argue for restraint. For response assessment the substantive point stands: a 2D FLAIR threshold is a noisy endpoint of uncertain clinical meaning, and crossover will probably leave the survival question unanswerable from INDIGO. Whether the full text engages with the longer follow-up and growth-rate data could not be checked.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Giving DOTATATE radioligand therapy through the feeding artery in meningioma: higher uptake is consistent, a clinical benefit is not yet shown",
+     "source": "AJNR",
+     "date": "2026-12-29",
+     "url": "https://doi.org/10.3174/ajnr.A9794",
+     "type": "journal",
+     "brief": "A narrative review from Weill Cornell neurosurgery and radiology on delivering somatostatin-receptor radioligand therapy by selective arterial injection rather than intravenously. The case rests on three features of meningioma: most express somatostatin receptor 2, they lie outside the blood-brain barrier, and many have dural feeders that can be catheterised. The authors state that small series show higher tumour uptake by the arterial route, that no controlled trial has established a survival benefit for this therapy in meningioma, and that arterial superiority over intravenous delivery is unproven. They propose a prospective comparison of routes anchored on dosimetry.",
+     "context": "DOTATATE binds somatostatin receptor 2 and carries lutetium-177, a beta emitter, into the tumour; injected into the feeding artery, the ligand meets the receptors undiluted on its first pass, before it distributes through the body. Vonken and colleagues compared the two routes within the same four salvage patients and found severalfold higher target-lesion accumulation after arterial delivery on planar and SPECT/CT imaging, with full technical success. Amerein and colleagues reported 13 patients with disease control in 10 and a median progression-free survival of 18 months (24 months in grade 1, 4 in grade 2), with one finger necrosis possibly embolic and tumour embolisation in the last cycle as a confounder. The review's caution matches that record: the uptake gain is reproducible, the outcome gain depends on comparing across studies.",
+     "refs": [
+      {
+       "title": "Intraarterial administration boosts 177Lu-HA-DOTATATE accumulation in salvage meningioma patients",
+       "source": "Journal of Nuclear Medicine",
+       "date": "2022-03",
+       "url": "https://jnm.snmjournals.org/content/jnumed/63/3/406.full.pdf"
+      },
+      {
+       "title": "Intraarterial administration of peptide receptor radionuclide therapy in patients with advanced meningioma: initial safety and efficacy",
+       "source": "Journal of Nuclear Medicine",
+       "date": "2024-12",
+       "url": "https://jnm.snmjournals.org/content/65/12/1911"
+      }
+     ],
+     "take": "A hypothesis-framing review, not evidence: the arterial data amount to a few dozen retrospective patients with no demonstrated link between absorbed dose and tumour control. The authors include the interventionalists who would perform the procedure, and no disclosure statement could be read. Angiographic risk and confounding by embolisation are what to weigh against the uptake gain.",
+     "confidence": "abstract only"
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical neuroradiology",
+   "items": [
+    {
+     "title": "ASFNR on imaging minor stroke with large vessel occlusion: what to report when the NIHSS is 5 or lower, with the treatment question left to the trials",
+     "source": "AJNR",
+     "date": "2026-12-29",
+     "url": "https://doi.org/10.3174/ajnr.A9724",
+     "type": "society",
+     "brief": "A state-of-practice narrative review from the American Society of Functional Neuroradiology on anterior-circulation large vessel occlusion presenting with an NIHSS of 5 or lower. The abstract states that nearly one-third of these patients have a poor functional outcome, often after early neurological deterioration, and that they were under-represented in the thrombectomy trials. Its positions: CT angiography is the main tool for detecting the occlusion and grading collaterals; CT or MR perfusion identifies tissue at risk and adds to baseline NIHSS in predicting deterioration; MRI refines core, perfusion deficit and thrombus characterisation; AI triage tools need human oversight because proximal M2 and non-terminus carotid occlusions may be missed. It offers a workflow and a reporting checklist, which could not be read.",
+     "context": "A proximal occlusion with good collaterals can leave a small infarct core and a large territory that is hypoperfused but still functioning, so the clinical score understates the tissue at risk; deterioration follows when collaterals fail or the thrombus extends. A 2025 narrative review by Chen and colleagues puts early deterioration at 12 to 30% and cites a meta-analysis of 22 observational studies (4,985 patients) that found no functional benefit from thrombectomy with more symptomatic haemorrhage. In a single-centre cohort of 88 patients, Volbers and colleagues found M1 occlusion in 58% of those who deteriorated against 4% of those who did not (odds ratio 29.9, 95% CI 6.5 to 137.9). The Chen review also notes a cohort in which occlusion site and thrombus length predicted deterioration and a perfusion-collateral index did not, which sits in some tension with the ASFNR emphasis on perfusion.",
+     "refs": [
+      {
+       "title": "Low NIHSS score in large vessel occlusion stroke: optimal treatment and clinical controversies",
+       "source": "Frontiers in Neurology",
+       "date": "2025-11-10",
+       "url": "https://www.frontiersin.org/articles/10.3389/fneur.2025.1681311/full"
+      },
+      {
+       "title": "Acute stroke with large vessel occlusion and minor clinical deficits: prognostic factors and therapeutic implications",
+       "source": "Frontiers in Neurology",
+       "date": "2021-10-22",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8568768/"
+      },
+      {
+       "title": "MOSTE: minor stroke therapy evaluation (trial registration NCT03796468)",
+       "source": "ClinicalTrials.gov",
+       "date": "2023-08-31",
+       "url": "https://clinicaltrials.gov/study/NCT03796468"
+      }
+     ],
+     "take": "Expert opinion over retrospective evidence, with no randomised data; it consolidates an existing position rather than changing it. Its practical value is in standardising what the report should state (occlusion site, thrombus length, collateral grade, mismatch), which is also what the predictive studies use. Whether to treat awaits the randomised trials it cites. The checklist and the disclosures could not be inspected.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Portable low-field MRI for acute ischaemic stroke: pooled sensitivity 73%, so about one confirmed infarct in four is missed",
+     "source": "AJNR",
+     "date": "2026-12-24",
+     "url": "https://doi.org/10.3174/ajnr.A9532",
+     "type": "journal",
+     "brief": "A Mayo Clinic systematic review and meta-analysis (search to 2 February 2026) of 9 studies and 474 adults with suspected or confirmed acute ischaemic stroke imaged on portable low- or ultra-low-field MRI. A bivariate random-effects model on the 6 comparative studies gave pooled sensitivity 73.3% (95% CI 65.4 to 80.0), specificity 79.3% (69.1 to 86.8) and an area under the summary curve of 0.818; missed infarcts were mostly small or subcentimetre. Across all cohorts, including case-only series, the lesion detection rate was 87.7% (75.7 to 94.2), which the authors treat as descriptive. They conclude the scanner is a bedside adjunct, not a stand-alone rule-out test.",
+     "context": "MR signal scales steeply with field strength, and diffusion weighting costs further signal because the diffusion-encoding gradients lengthen the echo time; at 0.064 T the scanner compensates with thick slices, large voxels and long averaging. In the founding series of Yuen and colleagues (50 patients with confirmed stroke) diffusion imaging used 2 to 3 mm in-plane voxels with 5 to 6 mm slices and about 7 minutes per acquisition; infarcts were seen in 45 of 50, and all five misses were 4 to 10 mm foci visible only on high-field diffusion imaging. The meta-analysis confirms that failure mode and shows the earlier detection rates were flattered by case-only designs: once patients without infarcts are included, sensitivity falls from about 88% to 73%. It agrees with the posterior-circulation result covered on 28 December, where 4 of 18 brainstem infarcts were detected.",
+     "refs": [
+      {
+       "title": "Portable, low-field magnetic resonance imaging enables highly accessible and dynamic bedside evaluation of ischemic stroke",
+       "source": "Science Advances",
+       "date": "2022-04-20",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9020661"
+      },
+      {
+       "title": "Diffusion-weighted imaging fluid-attenuated inversion recovery mismatch on portable, low-field magnetic resonance imaging among acute stroke patients",
+       "source": "Annals of Neurology",
+       "date": "2024-08",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/38738750/"
+      }
+     ],
+     "take": "A small and heterogeneous evidence base (six comparative studies, I-squared 74%). The 79% specificity is lower than expected and cannot be explained from the abstract; device generation, software version, time from onset and reference standard probably all vary and could not be checked. The practical message is sound: a negative portable scan does not exclude a small or lacunar infarct.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Adding MRI to plasma p-tau217 to estimate tau PET in unimpaired adults: AUC rises from 0.65 to 0.72 in A4, and not at all in a second cohort",
+     "source": "Alzheimer's & Dementia: Diagnosis, Assessment & Disease Monitoring",
+     "date": "2026-12-30",
+     "url": "https://doi.org/10.1002/dad2.70574",
+     "type": "journal",
+     "brief": "Fujishima and Kawaguchi trained a 3D U-Net in ADNI (654 participants) to synthesise a flortaucipir tau PET image from T1-weighted MRI, a deformation-based atrophy map and plasma p-tau217, then applied it unchanged to cognitively unimpaired adults in A4 (328) and PREVENT-AD (128), against measured meta-temporal SUVR. In A4 the estimate beat p-tau217 alone for tau positivity at SUVR 1.20 or above: AUC 0.72 (95% CI 0.67 to 0.78) against 0.65 (0.59 to 0.71), p = 0.002, with rank correlation 0.51 against 0.31. Absolute agreement was modest (Pearson r 0.47, calibration slope 0.37, limits of agreement -0.25 to 0.19 SUVR). In PREVENT-AD there was no gain (AUC 0.60 against 0.61), and measured tau PET carried more prognostic information for cognitive decline than the estimate.",
+     "context": "Plasma p-tau217 rises early, driven by amyloid-related tau phosphorylation, whereas tau PET images aggregated tangles whose spread through the medial and lateral temporal lobe tracks atrophy; structural MRI can therefore add regional, neurodegeneration-linked information that a single blood value lacks. The meta-temporal region pools entorhinal cortex, amygdala, parahippocampal, fusiform and inferior and middle temporal gyri. Karlsson and colleagues (BioFINDER-2, 1,195 participants across the clinical spectrum) found p-tau217 the dominant predictor of temporal tau load, with combined models explaining 66 to 69% of variance in external cohorts and MRI alone 46 to 53%. The new study extends the question to the preclinical stage, where the narrow SUVR range makes every predictor weaker; its result is consistent with that work rather than at odds with it.",
+     "refs": [
+      {
+       "title": "Machine learning prediction of tau-PET in Alzheimer's disease using plasma, MRI, and clinical data",
+       "source": "Alzheimer's & Dementia",
+       "date": "2025-02-22",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11846480/"
+      }
+     ],
+     "take": "Careful and unfunded, with no declared conflicts, but the gain is small and did not replicate. A4 is 98% amyloid-positive, so the spectrum is restricted; a plain linear model fitted within A4 was statistically indistinguishable from the network (p = 0.16); and the authors concede that part of the signal may be atrophy-related partial-volume effect in uncorrected PET. Model weights are not released. At most a candidate for trial enrichment; it does not replace tau PET.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Mayo birth cohort: more general anaesthetics before age 3 are associated with cortical thickness and diffusion differences at age 18, in opposite directions by sex",
+     "source": "British Journal of Anaesthesia",
+     "date": "2026-12-30",
+     "url": "https://doi.org/10.1016/j.bja.2026.11.022",
+     "type": "journal",
+     "brief": "An MRI follow-up of the population-based Mayo Anesthesia Safety in Kids cohort (Olmsted County, born 1994 to 2007). Participants with no, one or several general anaesthetics before age 3, matched on age and sex, were scanned in late adolescence or early adulthood; 295 were analysed (mean age 18.6 years, 56% male). Voxel-wise outcomes were cortical thickness, local white matter volume, fractional anisotropy and mean diffusivity. More exposures were associated with thinner lateral-convexity cortex, thicker inferior-surface cortex, lower anisotropy and diffusivity in frontal grey matter, and higher anisotropy with lower diffusivity in deep white matter; effects were driven mainly by females, and white matter volume differences ran in opposite directions in the two sexes. The abstract gives no effect sizes, intervals or group sizes.",
+     "context": "In young animals, anaesthetics that act on GABA and NMDA receptors during peak synaptogenesis cause neuronal apoptosis and altered connectivity; the human question is whether that translates. The MRI measures used here are indirect: thickness and local volume for morphometry, anisotropy and diffusivity for microstructure. The original MASK study (997 children) found no IQ difference (multiple exposure -1.3 points, 95% CI -3.8 to 1.2) but lower processing speed and fine-motor scores after multiple exposures, and the randomised GAS trial (722 infants) found equivalent IQ at age 5 after a single anaesthetic of about an hour (difference 0.23, 95% CI -2.59 to 3.06). The new paper extends the 'multiple exposures matter' signal from behaviour to brain structure, with a sex-specific pattern the earlier results did not anticipate.",
+     "refs": [
+      {
+       "title": "Neuropsychological and behavioral outcomes after exposure of young children to procedures requiring general anesthesia: the MASK study",
+       "source": "Anesthesiology",
+       "date": "2018-07",
+       "url": "https://europepmc.org/article/MED/29672337"
+      },
+      {
+       "title": "Neurodevelopmental outcome at 5 years of age after general anaesthesia or awake-regional anaesthesia in infancy (GAS)",
+       "source": "Lancet",
+       "date": "2019-02-16",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/30782342/"
+      },
+      {
+       "title": "Consequences of general anesthesia in infancy on behavior and brain structure",
+       "source": "Anesthesia & Analgesia",
+       "date": "2023-02-01",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/36638508/"
+      }
+     ],
+     "take": "Observational, so confounding by indication is the central problem: children who need several operations before age 3 differ in underlying illness, and matching was on age and sex only. Voxel-wise testing of four metrics with sex-stratified interpretation invites multiplicity, and the proposed effect on brain sexual differentiation is a hypothesis, not a tested mechanism. Several authors declare patents and industry ties. It gives no reason to change how sedated paediatric MRI is scheduled.",
+     "confidence": "abstract only"
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Imaging methodology",
+   "items": [
+    {
+     "title": "OSFAM: modulating the amplitude and frequency of each CEST saturation pulse makes APTw less dependent on B1, without extra B1 scans",
+     "source": "Magnetic Resonance in Medicine",
+     "date": "2026-12-31",
+     "url": "https://doi.org/10.1002/mrm.70734",
+     "type": "journal",
+     "brief": "Tang and Zhang (Zhejiang University) describe a CEST saturation train in which the amplitude and off-resonance frequency of each pulse element are modulated, with coefficients optimised in Bloch-McConnell simulation to flatten the dependence of the contrast on B1. At 3 T, against conventional saturation, the standard deviation of phantom MTR asymmetry fell by 63 to 89% across nominal B1 of 0.5 to 2.0 microtesla, and the standard deviation of white matter APTw signal in healthy volunteers fell by 26 to 45% across 1.0 to 2.5 microtesla (five volunteers at 2.0 microtesla). Uniformity is reported as comparable to two-point and four-point retrospective B1 correction, which need additional acquisitions.",
+     "context": "APTw contrast is the asymmetry of the magnetisation transfer ratio at 3.5 ppm, a mixture of amide exchange, relayed NOE and asymmetric magnetisation transfer whose weights all change with saturation amplitude; a local B1 error therefore changes the contrast itself, not only its noise. The 2022 consensus recommendations for APTw in brain tumours (Zhou and colleagues) specify a B1 of 2 microtesla for 2 seconds, note that B1 at 3 T varies by about 10% across most of the brain and up to 30% infratentorially and at the vertex, and leave correction optional. The standard retrospective fix acquires Z-spectra at two or more B1 levels and interpolates to the target, multiplying scan time. OSFAM moves the correction into the pulse, in the same family as optimal-control saturation design, and applies it at the clinical 2 microtesla setting.",
+     "refs": [
+      {
+       "title": "Review and consensus recommendations on clinical APT-weighted imaging approaches at 3T: application to brain tumors",
+       "source": "Magnetic Resonance in Medicine",
+       "date": "2022-04-22",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9321891"
+      },
+      {
+       "title": "On the transmit field inhomogeneity correction of relaxation-compensated amide and NOE CEST effects at 7 T",
+       "source": "NMR in Biomedicine",
+       "date": "2017-01-23",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5412922/"
+      },
+      {
+       "title": "Enhanced and robust contrast in CEST MRI: saturation pulse shape design via optimal control",
+       "source": "arXiv",
+       "date": "2024-04-29",
+       "url": "https://arxiv.org/abs/2404.18764"
+      }
+     ],
+     "take": "Attractive for clinical APTw because it needs neither parallel transmit nor repeat scans, but the visible evidence is uniformity in healthy white matter in a handful of volunteers. There are no tumour data, so it is unknown whether the modulated pulse preserves tumour-to-normal contrast or the consensus calibration of about 0% in normal brain; effects on B0 sensitivity and SAR could not be checked from the abstract.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "DSC deconvolution with a learned convex regulariser holds its error when the arterial input function shifts, where an end-to-end network fails; simulation only",
+     "source": "arXiv",
+     "date": "2026-12-29",
+     "url": "https://arxiv.org/abs/2612.47095",
+     "type": "preprint",
+     "brief": "A group at the Indian Institute of Science estimates the residue functions of all voxels jointly under a learned convex spatiotemporal regulariser that is trained only as a denoiser, independent of the arterial input function, and solved by projected gradient descent with a stated convergence guarantee. On 120 synthetic test slices (66 by 77 voxels, 57 time points at 1 second), against simulated ground truth, errors for bi-exponential residues were 6.5% for CBF, 3.2% for CBV and 7.9% for MTT, against 42.7%, 7.0% and 89.2% for oscillation-index SVD. With a delayed or broadened input function the method's CBF error stayed at 10.0% and 11.6%, while an end-to-end network trained on the nominal input function reached MTT errors of 124% and 152%. That network was slightly better when the input function matched its training.",
+     "context": "DSC perfusion models the tissue concentration curve as the arterial input function convolved with blood flow times the residue function, the fraction of tracer still in the voxel at each time after arrival. Inverting that convolution amplifies noise unless high-frequency components are suppressed. Ostergaard and colleagues introduced truncated SVD for this in 1996; Wu and colleagues showed in 2003 that standard SVD is biased by bolus arrival delay and introduced the block-circulant and oscillation-index variants that clinical software still uses. Both work voxel by voxel and regularise only in time. The new method adds spatial coupling through a learned convex prior of the kind proposed by Goujon and colleagues, and because the physics operator is rebuilt for each input function it keeps the robustness of model-based deconvolution that end-to-end networks give up.",
+     "refs": [
+      {
+       "title": "Tracer arrival timing-insensitive technique for estimating flow in MR perfusion-weighted imaging using singular value decomposition with a block-circulant deconvolution matrix",
+       "source": "Magnetic Resonance in Medicine",
+       "date": "2003-07",
+       "url": "https://www.nmr.mgh.harvard.edu/publications/journal_articles/549"
+      },
+      {
+       "title": "High resolution measurement of cerebral blood flow using intravascular tracer bolus passages. Part I: mathematical approach and statistical analysis",
+       "source": "Magnetic Resonance in Medicine",
+       "date": "1996-11",
+       "url": "https://doi.org/10.1002/mrm.1910360510"
+      },
+      {
+       "title": "A neural-network-based convex regularizer for inverse problems",
+       "source": "arXiv",
+       "date": "2022-11-22",
+       "url": "https://arxiv.org/abs/2211.12461"
+      }
+     ],
+     "take": "A clean demonstration of why a learned prior inside a physics model is preferable to an end-to-end network for perfusion, but everything is simulated: a perfectly known, noise-free input function, no contrast leakage or T1 effects, Gaussian noise, one 2D slice, and training and test data from the same simulator. The SVD baseline was run at one fixed threshold, so the margin over clinical software is probably overstated. It says nothing yet about leakage-corrected rCBV in tumours.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Fluciclovine brain PET in a tumour phantom: point-spread-function reconstruction makes 5 mm lesions visible, a setting the amino-acid PET guideline advises against for quantification",
+     "source": "Journal of Nuclear Medicine Technology",
+     "date": "2026-12-29",
+     "url": "https://doi.org/10.2967/jnmt.126.273480",
+     "type": "journal",
+     "brief": "A University of Tokyo Hospital phantom study, with one glioblastoma case, optimised time-of-flight OSEM reconstruction and scan duration for 18F-FACBC (fluciclovine) brain PET. A tumour phantom with 5 to 38 mm hot spheres at lesion-to-normal ratios of 2, 4 and 6 was reconstructed with matrices of 220, 440 and 880, varying updates and filter width, with and without point-spread-function correction, over 10 to 50 minute acquisitions. The preferred settings were point-spread-function correction, a 440 matrix (0.83 mm pixels), 80 to 100 updates and a 2 mm Gaussian filter, with 20 minutes acceptable and 30 preferred. Correction made the 5 mm sphere detectable at ratios of 4 and 6; at a ratio of 2 the 5 and 7.5 mm spheres were not reliably seen. The abstract gives no numeric contrast values.",
+     "context": "Fluciclovine is a synthetic amino acid carried by the LAT1 and ASCT2 transporters, with very low uptake in normal brain; a 2023 meta-analysis (Castello and colleagues, 8 studies, 113 patients) gives tumour-to-background ratios of about 8 to 10 in high-grade and 2 to 6 in low-grade glioma. Point-spread-function reconstruction models the scanner's blur to recover contrast in small objects, but it produces Gibbs overshoot at edges: Tsutsui and colleagues measured a maximum recovery coefficient of 140% with it against 60% without at 6 to 7 mm, worse with smaller pixels, narrower filters and more iterations. For that reason the 2019 joint EANM, EANO, RANO and SNMMI guideline on amino-acid PET does not recommend it. The settings chosen here sit where overshoot is strongest, and the guideline text does not cover fluciclovine, so tracer-specific technical guidance is a real gap.",
+     "refs": [
+      {
+       "title": "Joint EANM/EANO/RANO practice guidelines/SNMMI procedure standards for imaging of gliomas using PET with radiolabelled amino acids and [18F]FDG: version 1.0",
+       "source": "European Journal of Nuclear Medicine and Molecular Imaging",
+       "date": "2018-12-05",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6351513"
+      },
+      {
+       "title": "Diagnostic accuracy of PET with 18F-fluciclovine ([18F]FACBC) in detecting high-grade gliomas: a systematic review and meta-analysis",
+       "source": "Diagnostics",
+       "date": "2023-12",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10742552/"
+      },
+      {
+       "title": "Edge artifacts in point spread function-based PET reconstruction in relation to object size and reconstruction parameters",
+       "source": "Asia Oceania Journal of Nuclear Medicine and Biology",
+       "date": "2017",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5482918"
+      }
+     ],
+     "take": "A single-scanner phantom optimisation in which the 'detectability' of a 5 mm sphere may partly be edge overshoot rather than true recovery. The authors restrict the setting to qualitative reading, which is the right limit: it should not feed tumour-to-background thresholds or serial response assessment without a harmonised reconstruction alongside. The remark that uptake matched restricted diffusion better than enhancement comes from one patient.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Tau2Braak: Braak staging from MK-6240 PET without MRI reaches 85% internally and 70% on a multi-vendor external set, against a reference that is itself an MRI-based rule",
+     "source": "arXiv",
+     "date": "2026-12-23",
+     "url": "https://arxiv.org/abs/2612.38638",
+     "type": "preprint",
+     "brief": "A Weill Cornell-led preprint infers Braak-region and cerebellar reference masks directly from [18F]MK-6240 PET (90 to 110 minutes) with a discrete flow-matching 3D U-Net, then assigns Braak stage 0 to VI with an ordinal network; sampling several plausible anatomies flags scans on which they disagree. It was developed on 167 scans from 152 subjects at two sites by 5-fold cross-validation and tested unchanged on ADNI4 (151 scans) and NACC (491 scans). The reference was a FreeSurfer-based rule on SUVR hotspots of 1.3 or above, which matched experts' visual reads in 71% of scans. Seven-class accuracy was 84.9% internally (77.8% for an MRI-based network), 77.1% on ADNI4 and 69.8% on NACC; PET-derived regions matched FreeSurfer with a Dice of 0.745 and a 2.6% regional SUVR error.",
+     "context": "PET Braak staging asks whether tracer retention exceeds a threshold in regions that follow the neuropathological sequence from transentorhinal cortex through limbic to neocortical areas. Those regions and the cerebellar reference are normally drawn on a co-registered T1 MRI, because a tau image has little anatomical contrast and off-target binding confounds PET-only registration. Pascoal and colleagues showed in 2021 that MK-6240 accumulation follows Braak-like stages, and Seibyl and colleagues showed that visual reads without structural imaging are reproducible for a binary call (kappa 0.91 in 204 participants) but weaker by region. Discrete flow matching is a generative method for categorical data that learns a path from noise to label maps, used here to sample anatomy. The advance is the sampling-based uncertainty, not the segmentation: a plain nnU-Net reached the same Dice.",
+     "refs": [
+      {
+       "title": "A visual interpretation algorithm for assessing brain tauopathy with 18F-MK-6240 PET",
+       "source": "Journal of Nuclear Medicine",
+       "date": "2023-03",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10071795"
+      },
+      {
+       "title": "Longitudinal 18F-MK-6240 tau tangles accumulation follows Braak stages",
+       "source": "Brain",
+       "date": "2021-11",
+       "url": "https://doi.org/10.1093/brain/awab248"
+      },
+      {
+       "title": "Discrete flow matching",
+       "source": "arXiv",
+       "date": "2024-07-22",
+       "url": "https://arxiv.org/abs/2407.15595"
+      }
+     ],
+     "take": "The reference standard is circular: the model is scored on reproducing an MRI-based hotspot rule that agrees with experts only 71% of the time, with no neuropathology. The advantage over MRI-based and nnU-Net baselines was not significant (p of 0.13 or more), the middle stages are nearly absent (one real Braak II scan), and the main text does not say what fraction of scans is still referred for MRI. A promising engineering preprint, not evidence that the MRI can be dropped.",
+     "confidence": "full text read"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "General AI",
+   "items": [
+    {
+     "title": "Claim: ETH Zurich lab says 65 ICLR 2027 submissions contain invalidating numerical irregularities, 35 of them figures reproducible from a random number generator; 14 withdrawn so far",
+     "source": "ETH Zurich SRI Lab",
+     "date": "2026-12-18",
+     "url": "https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities",
+     "type": "society",
+     "brief": "Niels Muendler, Jasper Dekoninck and Martin Vechev report that automated checks over all 42,705 ICLR 2027 submissions, followed by AI triage and manual review, found 65 submissions with irregularities they consider serious enough to invalidate the results; 12 of the 65 had been accepted. In 35, plotted 'results' can be reproduced from Python or NumPy random number generators with common seeds such as 42. The lab puts confirmed cases at about 1 to 2 per 1,000 papers up to 2025 and 7 to 9 per 1,000 since 2026, and attributes the rise to coding agents leaving placeholder figures, which it states as a belief. By 27 December, 14 submissions had been withdrawn, and several first authors have said publicly that the figures were AI-generated placeholders. No statement from ICLR was found.",
+     "context": "A pseudo-random generator is deterministic: the same generator and seed always give the same sequence, so a plotted curve that matches seeded NumPy output to many digits cannot plausibly be measured data. The match is strong evidence about where the numbers came from and no evidence about why. The lab's pipeline raised several thousand raw flags across text, table and figure checks, discarded about 97% by AI triage, and hand-reviewed 57 findings, of which 51 are presented. The detector code is not released, and no independent replication of the ICLR findings was found.",
+     "refs": [
+      {
+       "title": "Authors withdraw seven AI conference papers after ETH Zurich scan flags 65 with irregular numbers",
+       "source": "CASRAI",
+       "date": "2026-12-25",
+       "url": "https://casrai.org/news/iclr-2027-irregular-numbers-withdrawals-eth-zurich-2026"
+      },
+      {
+       "title": "Hundreds of papers report randomly generated numbers as data",
+       "source": "Blacklight",
+       "date": "2026-12-10",
+       "url": "https://blacklight.science/posts/papers-report-rng-data/"
+      }
+     ],
+     "take": "For each individual figure the evidence is unusually strong, and several authors have conceded. The prevalence and trend figures are weaker: they come from an unreleased pipeline built by a coding agent, with most flags discarded by AI and only 57 findings reviewed by hand, and the attribution to language-model coding tools is the authors' inference. The post itself says both that listings are no judgement on how the numbers arose and that they reflect gross negligence or malpractice.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Claim: AI screens have flagged about 750 published papers for random-number 'data'; HHS talks of clawing back grants, with no formal document and a rule that requires a misconduct finding",
+     "source": "Deseret News",
+     "date": "2026-12-31",
+     "url": "https://www.deseret.com/politics/2026/12/31/trump-administration-responds-to-ai-audits-finding-hundreds-of-scientific-papers-presented-random-numbers-as-real-data/",
+     "type": "industry",
+     "brief": "Two AI-assisted screens published in December list papers whose deposited source data reproduce random-number-generator output: Blacklight (500 papers, 10 December) and the Metascience Observatory (563 published findings by 27 December), about 750 papers combined. A wider aggregator, Science Audit, lists 16,057 papers questioned in 30 days and says authors of 185 of the 1,191 papers it emailed have confirmed an error; the site states that a listing does not indicate fraud. An HHS spokesperson told Deseret News that no institution would be above accountability, and the NIH director said on television that grant money would be recovered where fraud is identified. No press release, NIH notice or Federal Register item was found. A CASRAI analysis notes that the federal rule ties recovery to a formal misconduct finding, that the Office of Research Integrity made two such findings from 446 allegations in 2025, and that 56 of the Observatory's 563 findings name NIH as funder.",
+     "context": "What the screens detect is narrow and strong: a data column that matches seeded generator output. What it means is open, since such numbers can be a placeholder, an illustrative simulation, plotting jitter, imputation or fabrication. An independent check of 38 Blacklight findings reproduced 28. Named critics include Alexander Tsankov, whose flagged graph was a simulation described in the paper's supplement, and the integrity researchers Nick Brown and Mohammad Hosseini, who say AI moves the bottleneck to human investigation. STAT reports that vaccine sceptics are using the lists to argue that science cannot be trusted, a reading the people running the screens reject.",
+     "refs": [
+      {
+       "title": "Science critics have seized on the 'Great AI Audit' of research papers to sow public doubt",
+       "source": "STAT",
+       "date": "2026-12-21",
+       "url": "https://www.statnews.com/2026/12/21/great-ai-audit-science-skeptics-exploit-findings-fuel-skepticism/"
+      },
+      {
+       "title": "US vows to claw back NIH grants over AI-flagged papers; its own rule needs a finding, and 2025 had just two",
+       "source": "CASRAI",
+       "date": "2026-12-31",
+       "url": "https://casrai.org/news/hhs-claw-back-nih-grants-ai-flagged-papers-two-findings-2026"
+      },
+      {
+       "title": "Reproducing 28 Blacklight pseudorandom 'data' findings",
+       "source": "LessWrong",
+       "date": "2026-12-13",
+       "url": "https://lesswrong.com/posts/T9eCXfFLJxgp7Q98a/reproducing-28-blacklight-pseudorandom-data-findings"
+      }
+     ],
+     "take": "The generator matches are real and reproducible for a sample; the step from 'matches a generator' to 'fraud' has been taken by political actors, not by the evidence. The large counts are mostly AI-only checks with no human confirmation, and an author 'confirming an error' includes trivial file and caption mistakes. The federal response so far is a statement, a television appearance and a social media post. Much of the quantitative analysis comes from one outlet, CASRAI, re-reading the trackers' own pages. See today's deep dive.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Six vision-language models shown brain tumour MRI follow a wrong diagnosis from a 'Chief of Cardiology' more often than from a neuroradiology resident",
+     "source": "arXiv",
+     "date": "2026-12-23",
+     "url": "https://arxiv.org/abs/2612.38134",
+     "type": "preprint",
+     "brief": "A Georgia State University group had six vision-language models classify 240 contrast-enhanced T1 slices (80 each of meningioma, glioma and pituitary tumour, from 140 patients) after a one-line impression attributed to a chief or a first-year resident in neuroradiology or cardiology. Models adopted a wrong diagnosis from the cardiology chief on 61.9% of images and from the neuroradiology resident on 51.7%, a gap of 10.1 percentage points (95% CI 8.5 to 11.7) that was significant in every model. Seniority moved answers more than specialty: 26.4 against 16.2 points. A 'no tumour' opinion from the neuroradiology chief led models to call 85.3% of tumours normal, against 17.3% with no opinion. Asking the model to rate the source first cut the gap to 3.7 points, mainly by lowering acceptance of all advice.",
+     "context": "Sycophancy is a language model's tendency to adopt a stated view even when it is wrong; authority bias is the version in which the claimed status of the speaker raises compliance. EchoBench found in 2025 that medical vision-language models echo biased input at high rates, more so when it is framed as coming from a physician. This study separates rank from relevant expertise in a two-by-two design and shows rank winning, even though every model, asked directly, rated the neuroradiology resident as the more reliable source. It pairs with the false-contour stroke MRI result covered on 29 December.",
+     "refs": [
+      {
+       "title": "EchoBench: benchmarking sycophancy in medical large vision-language models",
+       "source": "arXiv",
+       "date": "2025-09-24",
+       "url": "https://arxiv.org/abs/2509.20146"
+      },
+      {
+       "title": "Overalignment in frontier LLMs: an empirical study of sycophantic behaviour in healthcare",
+       "source": "arXiv",
+       "date": "2026-01-26",
+       "url": "https://arxiv.org/abs/2601.18334"
+      }
+     ],
+     "take": "A clean factorial design with patient-clustered intervals, but four of the six models scored 33 to 40% with no opinion on what is in effect a three-class task, so they had little image-derived signal to defend and deference is inflated. Single 2D slices, one prompt template, small or older models. Read it as a warning for any workflow in which a model sees the attending's impression before it answers, not as an effect size for clinical systems.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Claim: OpenAI says its models improved more than twice as fast in 2026 as in 2025, on an index that includes internal benchmarks and unreleased models",
+     "source": "OpenAI",
+     "date": "2026-12-23",
+     "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+     "type": "industry",
+     "brief": "A 23 December update to OpenAI's research-acceleration report adds seven unpublished internal models to an in-house version of the Epoch Capabilities Index built from public and internal benchmarks. OpenAI reports that its highest score rose about 9 points in 2025 and a further 22 in 2026, and says this suggests that capability improvement has accelerated on this metric. It also reports that agents completed an estimated 46% of two-to-four-hour research tasks without intervention, up from 23% in March, and that logged experiments per active experimenter reached 2.83 times the 2025 baseline. The page states that past trends may not predict future progress.",
+     "context": "The Epoch Capabilities Index collapses many benchmark scores into one number with an item-response-style fit, so that models tested on different benchmarks share a scale; its credibility rests on independently run evaluations. An in-house variant keeps the method and drops the independence: the benchmark list, the split between public and internal tests and the weights are not given, and the seven internal models were included because each set a record. A CASRAI analysis found that on Epoch's public index the same comparison gives 13.4 and 22.9 points, and 16.2 and 20.0 if OpenAI's best public model of late 2025 is used as the anchor, a ratio of about 1.2 rather than 2.4. No critique from Epoch, METR or a named researcher was found.",
+     "refs": [
+      {
+       "title": "OpenAI says its AI improved over twice as fast in 2026, and reveals scores of seven internal models",
+       "source": "CASRAI",
+       "date": "2026-12-24",
+       "url": "https://casrai.org/news/openai-capability-index-2026-gains-gpt-ada-internal-models"
+      },
+      {
+       "title": "Epoch Capabilities Index: frequently asked questions",
+       "source": "Epoch AI",
+       "date": "",
+       "url": "https://epoch.ai/data/eci-documentation/faq"
+      }
+     ],
+     "take": "A self-reported indicator, not a measurement. The headline compares two year-on-year differences on a vendor-built scale with private benchmarks, a changed reference set and hand-picked internal models; outsiders can rerun only the public-model part, where the acceleration largely shrinks. The task-completion and experiment-count figures cannot be checked at all.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Open code: a challenge team's brain MRI 'report generator' is a small 3D classifier feeding a fixed template, released with weights for T1, T2, FLAIR and SWI",
+     "source": "Hugging Face (team Beyond Normals, VLM3D 2026)",
+     "date": "2026-12-06",
+     "url": "https://huggingface.co/odurugol/vlm3d-beyond-normals",
+     "type": "society",
+     "brief": "A team from Erlangen, King's College London and Imperial released weights and code for four tasks of the VLM3D 2026 challenge: brain MRI and chest CT classification and report generation. The brain MRI classifier is an ensemble of eight 3D ResNets trained from scratch on the MR-RATE dataset to predict 74 diagnoses, 32 of them scored; the MRI 'report generator' is one ResNet-18 whose positive predictions are written into a fixed report of eight normal-brain findings lines plus impression bullets. The chest CT reports are looked up from a table of prewritten reports keyed by 18 classifier decisions. The team claims first place in three tasks and second in MRI classification (AUROC 0.89, F1 0.39; MRI report CRG 0.578); the leaderboard sits behind a login and could not be checked, the challenge still shows as accepting entries, and there is no paper yet.",
+     "context": "The challenge scores a generated report by running a text classifier over it and comparing the extracted labels with the ground truth. Its CRG metric weights hits and misses by label prevalence, ignores true negatives and returns one-third for an output that is always normal or always abnormal, so a template that states the right labels scores as well as prose. To run it: download the 1 GB repository from Hugging Face (no gating), pip install the requirements (PyTorch, nibabel, torchio), and call the two prediction scripts on a folder of studies. The input must be NIfTI series already registered to the MNI152 1 mm grid, with the sequence named in the filename (t1w, t2w, flair, swi); the code does not check registration and silently crops or pads anything else, and there is no DICOM reader and no handling of contrast-enhanced series. Hardware is not stated; networks this small should fit a single workstation GPU.",
+     "refs": [
+      {
+       "title": "CRG Score: a distribution-aware clinical metric for radiology report generation",
+       "source": "arXiv (MIDL 2025 short paper)",
+       "date": "2025-05-22",
+       "url": "https://arxiv.org/abs/2505.17167"
+      },
+      {
+       "title": "MR-RATE dataset card",
+       "source": "Hugging Face (Forithmus)",
+       "date": "2026",
+       "url": "https://huggingface.co/datasets/Forithmus/MR-RATE"
+      },
+      {
+       "title": "Generating reports or repeating templates? Measuring and mitigating template collapse in 3D CT report generation",
+       "source": "arXiv",
+       "date": "2026-09-14",
+       "url": "https://arxiv.org/abs/2605.30984"
+      }
+     ],
+     "take": "The most readily testable brain MRI release of the month, and instructive for what it shows about the metric: a CRG of 0.58 is reached with no language generation at all. Labels were extracted by a language model from reports at one Turkish institution, per-label operating points are weak (F1 0.39) and there is no external test. The repository owner and two co-authors appear on the challenge organising committee, and two are authors of the metric. The licence is non-commercial share-alike, and the release is a single commit: a frozen challenge snapshot, not a maintained tool. Not run or tested for this issue.",
+     "confidence": "full text read",
+     "code": {
+      "url": "https://huggingface.co/odurugol/vlm3d-beyond-normals",
+      "note": "CC BY-NC-SA 4.0 plus CT-RATE, MR-RATE and FlexiCT terms; trained weights released ungated in the same Hugging Face repository (about 1 GB, safetensors); PyTorch with transformers and peft; expects NIfTI brain series (T1w, T2w, FLAIR, SWI) registered to MNI152 1 mm, or chest CT NIfTI in Hounsfield units; hardware not stated, small 3D ResNets should fit one workstation GPU."
+     }
+    },
+    {
+     "title": "Open code: 'Diagnose Before Reporting' puts a chest CT classifier's verdicts in the prompt of a report model; the report's label accuracy ends just below the classifier's own",
+     "source": "arXiv",
+     "date": "2026-12-14",
+     "url": "https://arxiv.org/abs/2612.21761",
+     "type": "preprint",
+     "brief": "The team that reports winning the report-generation track of the 2025 VLM3D challenge describes a two-stage pipeline for chest CT. A 3D classifier working on six anatomy-guided crops plus the whole scan decides which of 18 abnormalities are present, and those verdicts are written into the prompt of a vision-language model (a SigLIP2 encoder on 32 axial slices with an 8-billion-parameter Qwen3 language model). On the 2,000-examination public CT-RATE test set the reports reached macro F1 0.588 and CRG 0.520, against about 0.32 and 0.41 for comparable models with no prompt; the classifier alone scored F1 0.603. Feeding near-perfect labels into the prompt raised report F1 to 0.79.",
+     "context": "The design accepts that current 3D report models write fluent text but detect findings poorly, and hands detection to a conventional classifier; the language model then mostly verbalises the list it is given. To run it: clone the repository, install by pip or conda with nnU-Net 2.4.1 from source, download the two ungated weight sets from Hugging Face (17.3 GB for the report model, 3.1 GB for the classifier and segmenter), set the paths in one configuration file and call the single-case script on a chest CT in NIfTI or MHA, which writes a JSON report. No DICOM reader and no Docker image. Hardware is not stated; an 8-billion-parameter model in half precision probably needs a GPU of the 24 GB class.",
+     "refs": [
+      {
+       "title": "CRG Score: a distribution-aware clinical metric for radiology report generation",
+       "source": "arXiv (MIDL 2025 short paper)",
+       "date": "2025-05-22",
+       "url": "https://arxiv.org/abs/2505.17167"
+      },
+      {
+       "title": "Generating reports or repeating templates? Measuring and mitigating template collapse in 3D CT report generation",
+       "source": "arXiv",
+       "date": "2026-09-14",
+       "url": "https://arxiv.org/abs/2605.30984"
+      },
+      {
+       "title": "Generalist foundation models from a multimodal dataset for 3D computed tomography (CT-RATE, CT-CLIP, CT-CHAT)",
+       "source": "arXiv",
+       "date": "2024-03-26",
+       "url": "https://arxiv.org/abs/2403.17834"
+      }
+     ],
+     "take": "The ablation is the finding: the classifier sets the ceiling and the language model adds little that the metric can measure, which is the lesson of the September template-collapse audit and of the lookup-table entry above. The authors are candid about limits: training on true labels but inferring on predicted ones, a fixed threshold, in-sample validation of the released checkpoint, one dataset from one institution, no radiologist review. Nothing transfers directly to brain MRI, since the classifier depends on thoracic segmentation, though the idea would. Code is Apache-2.0, weights non-commercial; the repository is six weeks old with no outside uptake. The challenge rank is the team's claim. Not run or tested for this issue.",
+     "confidence": "full text read",
+     "code": {
+      "url": "https://github.com/yinghemedical/VLM3D-2025",
+      "note": "Code Apache-2.0, weights CC BY-NC 4.0; trained weights released ungated on Hugging Face (yinghemedical/VLM3D2025-Task1-ReportGeneration 17.3 GB, Task2-AbnormalityClassifications 3.1 GB); PyTorch with MedM-VL, nnU-Net 2.4.1, SigLIP2 and Qwen3-8B; expects 3D chest CT as NIfTI or MHA; hardware not stated, probably a 24 GB-class GPU."
+     }
+    },
+    {
+     "title": "Open code: SQUAC synthesises T1, T2* and proton density maps from routine T1w, T2w and FLAIR brain MRI; T1 error of 0.38 s against measured maps",
+     "source": "arXiv",
+     "date": "2026-12-14",
+     "url": "https://arxiv.org/abs/2612.23186",
+     "type": "preprint",
+     "brief": "A Vanderbilt group trained a CycleGAN-style network to turn any available mix of routine T1-weighted, T2-weighted and FLAIR brain images into T1, T2* and proton density maps, without paired quantitative scans and, in the recommended variant, without the sequence parameters. Training used structural images from 193 subjects in 16 FITBIR studies and unpaired reference maps from 138 adults. On 21 held-out participants with measured maps (MP2RAGE T1, multi-echo gradient-echo T2*), root-mean-square error was 0.378 s for T1 and 0.030 s for T2*, significantly better than a physics-guided method run on harmonised inputs (0.454 s and 0.037 s). The synthetic maps are biased in cortical grey matter and CSF and spread more widely than measured ones: the coefficient of variation of T2* was 51% against 33%.",
+     "context": "Two 2D U-Net generators translate structural images to quantitative maps and back, with a cycle-consistency loss standing in for paired data. Features from each available contrast are fused by attention, with one learned query per output map, and contrasts are dropped at random in training so that any subset is accepted. To run it: install with uv on Python 3.12 or use the Apptainer image; the weights are in the repository. Inputs are NIfTI volumes, one path per contrast, and the README requires N4 bias correction, rigid registration of all contrasts to the T1w, registration to the MNI152NLin2009cSym template and skull stripping first. Outputs are three NIfTI maps. Hardware is not stated; a 2D U-Net should run on a modest GPU.",
+     "refs": [
+      {
+       "title": "Quantitative mapping from conventional MRI using self-supervised physics-guided deep learning: applications to a large-scale, clinically heterogeneous dataset",
+       "source": "arXiv (Medical Image Analysis 2026)",
+       "date": "2026-01-08",
+       "url": "https://arxiv.org/abs/2601.05063"
+      },
+      {
+       "title": "HACA3: a unified approach for multi-site MR image harmonization",
+       "source": "arXiv",
+       "date": "2022-12-12",
+       "url": "https://arxiv.org/abs/2212.06065"
+      }
+     ],
+     "take": "The most usable of today's three releases: brain MRI in and out as NIfTI, MIT licence, weights in the repository. The numbers need care: a T1 error of 0.38 s is about the size of the grey-white difference it is meant to resolve, T2* is inferred from images with no T2*-weighted input and is therefore a learned prior, not a measurement, and the widened spread of values suggests plausible-looking rather than faithful maps. Tumour, haemorrhage and post-contrast T1w are untested, the training repository is a traumatic brain injury resource, and the comparison method was not retrained. Three commits, under review. Not run or tested for this issue.",
+     "confidence": "full text read",
+     "code": {
+      "url": "https://github.com/MASILab/SQUAC",
+      "note": "MIT (includes Apache-2.0 HACA3 code); trained weights released in the GitHub repository under models/ and in an Apptainer image; PyTorch checkpoints, installed with uv on Python 3.12; expects bias-corrected, skull-stripped, MNI-registered NIfTI T1w, T2w and FLAIR in any subset; hardware not stated, a single modest GPU should suffice."
+     }
+    }
+   ]
+  }
+ ]
+}
