@@ -1,0 +1,387 @@
+{
+ "date": "2027-01-02",
+ "window": "2026-12-18 to 2027-01-02",
+ "lead": "A thin holiday week, and the most instructive results are near-nulls. Two Molecular Imaging papers test whether carving a glioma into MRI 'habitats' adds anything: one finds a gain over whole-tumour radiomics that does not survive multiplicity correction, the other finds its spatial metric tracking tumour volume and scanner settings, and the deep dive sets both against a decade of habitat work. In AI, Google's 106-author paper on Gemini 4 in medicine leads its strongest rival by a margin that is not significant and contains no MRI, no head CT and no report generation, which is the second deep dive; the FDA has also scheduled a panel on software that would sign out screening mammograms with no radiologist read. Publisher sites blocked full text again: 6 of the 11 imaging items were read as abstracts only and are marked.",
+ "deep": [
+  {
+   "beat": "Neuroradiology",
+   "title": "Does carving a glioma into MRI 'habitats' tell you more than the whole tumour and its usual compartments?",
+   "status": "Peer-reviewed, mostly single centre, no external head-to-head validation",
+   "summary": "Not yet, on the evidence. Habitat maps are unsupervised clusters whose number, thresholds and meaning depend on normalisation, the tumour mask and the clustering recipe, and the two newest papers report a non-significant gain over whole-tumour radiomics and a spatial metric confounded by tumour volume and acquisition. The defensible content is what a neuroradiologist already reports: perfusion within enhancing tumour, and raised perfusion or low diffusivity in non-enhancing tissue.",
+   "sections": [
+    {
+     "heading": "What the two new papers found",
+     "text": "Both appeared in Molecular Imaging on 22 December and both could be read only as publisher-deposited abstracts, so their clustering details are not verified here.\n\nA Beijing group clustered 7 T SWI and 3 T ASL blood-flow maps into three habitats in 186 adult-type diffuse gliomas and classified three molecular groups. Under nested cross-validation the habitat model reached a macro-AUC of 0.784 against 0.723 for whole-tumour radiomics; after Holm correction the difference was not significant (adjusted P = .202). There was no external test set.\n\nA second paper clustered four conventional sequences from 97 TCGA-GBM patients into two habitats and measured how intermixed they were against a null model. The T2/FLAIR-high habitat barely mapped to conventional compartments (Cramer's V 0.130). Its link to a hypoxia signature did not survive false-discovery correction. The intermixing metric tracked tumour volume and five acquisition parameters, and its relation to habitat abundance swung from rho -0.03 to -0.92 when the null model was recalibrated."
+    },
+    {
+     "heading": "How a habitat is made",
+     "text": "The idea comes from a 2013 Radiology perspective by Gatenby, Grove and Gillies: a tumour is a patchwork of regions under different selection pressures, and combinations of imaging signal might mark them. Their example split each voxel high or low on post-contrast T1 and on FLAIR, giving four habitats.\n\nFour recipes followed. Binary combinatorics splits each of N maps at a threshold and combines the codes, giving up to 2 to the power N habitats: 16 from four sequences in Dextraze 2017, 8 from DCE plasma volume, FAZA PET and diffusivity in Bailo 2022. Joint clustering runs k-means on quantitative maps, as Park 2020 did with blood volume and ADC inside the enhancing mass, with k fixed at three. The Hemodynamic Tissue Signature clusters DSC perfusion inside the enhancing and oedema masks, yielding high- and low-angiogenic tumour and infiltrated and vasogenic oedema, so its labels partly inherit the conventional segmentation. Stadlbauer's approach uses fixed physiological cut-offs on modelled oxygen tension rather than clustering."
+    },
+    {
+     "heading": "Why the maps are fragile",
+     "text": "A 2022 Frontiers in Oncology review by Waqar and colleagues sets out the problems. Post-contrast T1, FLAIR and SWI magnitude are arbitrary units that normalisation only partly tames, and even relative blood volume differs between software packages. The cluster number is usually chosen without justification; published counts run from 4 to 83. Most studies cluster within each patient, which guarantees every tumour contains every habitat, so a label is a rank inside that tumour, not a tissue state comparable across patients. Pooled thresholds are comparable but inherit scanner shifts.\n\nThe habitats also sit downstream of the tumour mask: the Beijing AUC moved from 0.784 to 0.768 when cyst and necrosis were excluded. Radiomic features computed on the sub-regions start from a weak base. In Hoebel's scan-rescan glioblastoma study the median intraclass correlation was 0.60 to 0.71 for intensity features and 0.68 to 0.78 for texture on whole tumours; smaller sub-volumes are unlikely to do better, though no human test-retest study of habitats themselves was found."
+    },
+    {
+     "heading": "What earlier validation showed",
+     "text": "The strongest positive evidence is for the perfusion habitats. Juan-Albarracin and colleagues reported in 50 patients that peak blood volume in the angiogenic habitats separated survival by about 230 days at a median split. The seven-centre follow-up (184 patients, 1.5 T and 3 T) confirmed an association, with modest hazard ratios of 1.05 to 1.28 per unit. It was run by the method's developers, who hold patents, and the abstract shows no comparison with whole-tumour blood volume.\n\nPark's post-treatment work is closest to response assessment: a short-term increase in the hypervascular cellular habitat was associated with shorter progression-free survival, with same-centre temporal validation in 53 patients.\n\nTissue correlation is thinner. In Bailo's PET and MRI series more than a third of biopsies spanned several habitats. The image-localised biopsy line has grown from 48 samples to the 202 biopsies in last week's Neuro-Oncology paper, but its EGFR model was 78% accurate when confident and 33% when not. Stadlbauer's phenotype lost significance in multivariable analysis."
+    },
+    {
+     "heading": "What it means for reporting and for AI",
+     "text": "Nothing here supports putting habitat maps in a report. RANO 2.0 treats perfusion, diffusion, spectroscopy and amino-acid PET as helpful but not yet validated for the criteria, and does not discuss radiomics at all. What the physiological habitats encode is already reportable: blood volume within enhancing tumour, high perfusion or low ADC in non-enhancing peritumoural tissue, and change across serial studies.\n\nFor models, habitat labels are pseudo-labels with no ground truth. A network trained to reproduce them learns the clustering recipe and the scanner, as the acquisition-parameter associations in the TCGA paper show. Splitting a tumour into k regions multiplies the feature count about k-fold at fixed sample size, so an AUC gain of 0.06 needs a significance test and an external cohort. One prospective single-centre study (Song, JCO Precision Oncology 2026) did find habitats ahead of whole tumour for IDH, 0.819 against 0.758, on an internal split."
+    },
+    {
+     "heading": "What a credible habitat paper must state",
+     "text": "Read the methods for nine things: which input maps were used and whether they are quantitative; how intensities were normalised; which mask defined the tumour; the algorithm; how the cluster number was chosen; whether clustering was per patient or pooled; whether thresholds were frozen before testing and fitted inside training folds; a comparison against whole-tumour features and against the conventional compartments; and testing on an external cohort with different scanners. The METRICS quality tool gives its highest weights to the reference standard and to external testing, which is where this literature is weakest.\n\nThe studies worth watching are those that anchor habitats to tissue, through image-localised biopsy with spatially matched sequencing, and any multicentre comparison in which habitat features must beat whole-tumour perfusion and diffusion on data the developers did not collect. Neither new paper has yet drawn published commentary."
+    }
+   ],
+   "sources": [
+    {"title": "Habitat radiomics combining 7-T susceptibility-weighted imaging and 3-T arterial spin labeling for molecular classification of adult-type diffuse gliomas (abstract)", "source": "Molecular Imaging", "date": "2026-12-22", "url": "https://doi.org/10.1177/15353508261516922"},
+    {"title": "Characterizing brain tumor heterogeneity through MRI-defined habitats and their spatial organization in glioblastoma (abstract)", "source": "Molecular Imaging", "date": "2026-12-22", "url": "https://doi.org/10.1177/15353508261520095"},
+    {"title": "Mapping multiregional image-localized biopsies to MRI habitats reveals biologically significant glioma tissue states and patterns of cellular subpopulations (abstract)", "source": "Neuro-Oncology", "date": "2026-12-24", "url": "https://academic.oup.com/neuro-oncology/advance-article/doi/10.1093/neuonc/noag329/9285784"},
+    {"title": "Quantitative imaging in cancer evolution and ecology", "source": "Radiology", "date": "2013-10", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3781355/"},
+    {"title": "Visualising spatial heterogeneity in glioblastoma using imaging habitats", "source": "Frontiers in Oncology", "date": "2022-11-24", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9731157/"},
+    {"title": "Spatial habitats from multiparametric MR imaging are associated with signaling pathway activities and survival in glioblastoma", "source": "Oncotarget", "date": "2017-12-05", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5762568/"},
+    {"title": "Glioblastoma: vascular habitats detected at preoperative DSC perfusion MR imaging predict survival (abstract)", "source": "Radiology", "date": "2018-01-19", "url": "https://doi.org/10.1148/radiol.2017170845"},
+    {"title": "Robust association between vascular habitats and patient prognosis in glioblastoma: an international multicenter study (abstract)", "source": "Journal of Magnetic Resonance Imaging", "date": "2019-10-26", "url": "https://pubmed.ncbi.nlm.nih.gov/31654541/"},
+    {"title": "Spatiotemporal heterogeneity in multiparametric physiologic MRI is associated with patient outcomes in IDH-wildtype glioblastoma (abstract)", "source": "Clinical Cancer Research", "date": "2020-10-07", "url": "https://pubmed.ncbi.nlm.nih.gov/33028594/"},
+    {"title": "Decoding the heterogeneity of malignant gliomas by PET and MRI for spatial habitat analysis of hypoxia, perfusion, and diffusion imaging: a preliminary study", "source": "Frontiers in Neuroscience", "date": "2022-07-13", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9326318/"},
+    {"title": "Radiomics repeatability pitfalls in a scan-rescan MRI study of glioblastoma", "source": "Radiology: Artificial Intelligence", "date": "2020-12-16", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845781/"},
+    {"title": "RANO 2.0: update to the Response Assessment in Neuro-Oncology criteria for high- and low-grade gliomas in adults", "source": "Journal of Clinical Oncology", "date": "2023-09-29", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10860967/"}
+   ]
+  },
+  {
+   "beat": "AI",
+   "title": "Google says Gemini 4 leads on medical benchmarks. What does the paper establish for radiology?",
+   "status": "Vendor-run preprint, not replicated",
+   "summary": "Very little. The headline lead over Claude Opus 5.5 is 2.9 points with a confidence interval that includes zero, five of the twelve test suites are Google's own, and the imaging evidence is single-image classification of fundus, skin, pathology patches and chest radiographs. There is no MRI, no head CT, no volumetric reading, no report generation and no radiologist comparison.",
+   "sections": [
+    {
+     "heading": "What was claimed",
+     "text": "The preprint, posted 23 December with 106 authors, compares four Gemini 4 models with Claude Opus 5.5 and GPT-6 Astra on 12 benchmark suites containing 11,359 tasks, each model at three effort settings. At peak effort Gemini 4 Neon averaged 67.05% across the twelve suites against 64.15% for Opus 5.5 and 60.56% for Astra, and the Gemini family led ten of the twelve.\n\nThe paper's own statistics qualify this. Neon against Opus is +2.90 points, 95% confidence interval -0.46 to +5.59, P = 0.10; the authors state the margin was not statistically significant. Against Astra it is +6.49 points, P = 0.027. The test is a sign-flip permutation over the twelve suite-level differences, so the sample size is twelve, and the P values are described as descriptive and unadjusted across many contrasts. On the seven suites Google did not build, Neon won all seven (P = 0.016, the smallest value that test can return on seven items)."
+    },
+    {
+     "heading": "What the imaging evidence is",
+     "text": "The imaging component is the evaluation set of Google's own MedGemma programme, 8,484 tasks, all label classification: EyePACS fundus grading (3,161), dermatology photographs (1,996), histopathology patch questions (450) and MIMIC-CXR chest radiograph labels (2,877). It supplies 74.7% of all tasks in the paper.\n\nGemini models scored 79.4 to 82.3% on the four-dataset average and the two rivals 73.9 to 75.3%, with no confidence intervals. The gap comes mostly from fundus grading, where Opus scored 58.9 against about 74 to 76. On the only radiology dataset, chest radiograph labels, all six models sit between 86.9 and 90.6, and both rival models outscore one of the Gemini models.\n\nThree-dimensional chest CT appears only as data inside coding-agent tasks in one suite, with no separate score. MRI is not mentioned. Nothing tests report generation, localisation, comparison with priors or a reader."
+    },
+    {
+     "heading": "Where a vendor-run evaluation can mislead",
+     "text": "The paper is candid about most of its choices, but each one sits in the authors' hands. Four suites are internal and unreleased, so nobody else can rerun them. Effort labels are vendor-specific: peak means 'xhigh' for one model, 'high' for two and 'max' for three. Google's own models received calibrated reruns and updated graders. On one internal suite Opus refused 11% of prompts under its provider's safety policy and each refusal scored zero. Length penalties were fitted by the authors. The cost advantage of 2.6-fold assumes a cache share for Gemini that shrinks the gap to about 1.9-fold when equalised.\n\nNot addressed at all: whether the test images, which are the MedGemma family's own evaluation sets, or their siblings were in pretraining.\n\nOne internal result deserves attention. On agentic suites the models met 83 to 86% of individual criteria yet passed 23% of whole tasks at best under strict scoring, a measure of how far partial credit sits from finished work."
+    },
+    {
+     "heading": "What earlier work had already shown",
+     "text": "Google's 2024 work went closer to radiology than this paper does. Med-Gemini-3D generated reports for 92 non-contrast head and neck CT studies graded by one radiologist: 53% were judged to lead to equivalent care and 17% were equal to or better than the original report. The MedGemma 1.5 report of April 2026 gave 61.1% accuracy on CT and 64.7% on MRI for balanced yes-or-no questions that included haemorrhage, acute infarct and multiple sclerosis. None of this reappears.\n\nIndependent work points the same way. In Radiology's Last Exam, 50 expert-level cases, board-certified radiologists scored 83% and the best frontier model 30%. A Lausanne group found MedGemma correct on 62% of basic image-property questions, with 32% for recognising contrast. On the wider question of validity, Bean and colleagues showed that language models alone identified conditions in 94.9% of scenarios, but people using the same models did so in under 34.5%."
+    },
+    {
+     "heading": "What would make such a claim matter in a reading room",
+     "text": "The line from this paper to neuroradiology is absent, not thin. For a claim of this kind to matter, the evaluation would need full-volume, multi-series head CT and brain and spine MRI with priors and clinical context at real prevalence; report-level output graded blind by several neuroradiologists against adjudicated truth, with critical-miss and overcall rates; a radiologist baseline and a reader study with and without the model; multi-site data the vendor neither curated nor could have trained on; released prompts and outputs; and case-level statistics with prespecified, multiplicity-adjusted comparisons.\n\nAs of 2 January no independent replication and no commentary from a radiologist or radiology society was found. Coverage consists of aggregator and AI-drafted news pieces and one named blog, by Prahlad Menon, which makes several of the points above.\n\nThe text-side results, on chart review and administrative agents, may matter indirectly for protocolling or chart summarisation. None was tested in a radiology setting."
+    }
+   ],
+   "sources": [
+    {"title": "Capabilities of Gemini 4 in Medicine", "source": "arXiv (Google DeepMind, Google Research)", "date": "2026-12-23", "url": "https://arxiv.org/abs/2612.38225"},
+    {"title": "Capabilities of Gemini Models in Medicine", "source": "arXiv", "date": "2024-04-29", "url": "https://arxiv.org/abs/2404.18416"},
+    {"title": "Advancing Multimodal Medical Capabilities of Gemini", "source": "arXiv", "date": "2024-05-06", "url": "https://arxiv.org/abs/2405.03162"},
+    {"title": "MedGemma 1.5 Technical Report", "source": "arXiv", "date": "2026-04-06", "url": "https://arxiv.org/abs/2604.05081"},
+    {"title": "Towards Expert-Level Medical Question Answering with Large Language Models", "source": "arXiv", "date": "2023-05-16", "url": "https://arxiv.org/abs/2305.09617"},
+    {"title": "Radiology's Last Exam (RadLE)", "source": "arXiv", "date": "2025-09-29", "url": "https://arxiv.org/abs/2509.25559"},
+    {"title": "Clinical knowledge in LLMs does not translate to human interactions", "source": "arXiv", "date": "2025-04-26", "url": "https://arxiv.org/abs/2504.18919"},
+    {"title": "Medical Large Language Model Benchmarks Should Prioritize Construct Validity", "source": "arXiv", "date": "2025-03-12", "url": "https://arxiv.org/abs/2503.10694"},
+    {"title": "MedGemma evaluation for fundamental radiological imaging classification tasks", "source": "F1000Research", "date": "2026-08-04", "url": "https://f1000research.com/articles/15-1290"},
+    {"title": "NeuroVLM-Bench", "source": "arXiv", "date": "2026-03-25", "url": "https://arxiv.org/abs/2603.24846"},
+    {"title": "Gemini 4 leads 10 of 12 medical AI tests in Google study, at lower cost", "source": "Science Underway (AI-drafted news site)", "date": "2026-12-27", "url": "https://scienceunderway.com/articles/gemini-4-leads-10-of-12-medical-ai-tests-in-google-study-at-lower-cost"},
+    {"title": "Gemini 4 Beats Specialized Medical AI: Here's What Actually Matters in the Paper", "source": "The Menon Lab blog", "date": "2026-12-31", "url": "https://themenonlab.blog/blog/gemini-4-medicine-practical-lessons"}
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "neuro-onc",
+   "title": "Neuro-oncology imaging AI",
+   "items": [
+    {
+     "title": "Habitats from 7 T SWI and 3 T ASL classify glioma molecular groups no better than whole-tumour radiomics once multiplicity is corrected",
+     "source": "Molecular Imaging",
+     "date": "2026-12-22",
+     "url": "https://doi.org/10.1177/15353508261516922",
+     "type": "journal",
+     "brief": "A retrospective single-centre study from the Chinese PLA General Hospital of 186 adult-type diffuse gliomas in three molecular classes (IDH-wildtype, IDH-mutant 1p/19q-intact, IDH-mutant codeleted). 7 T SWI and 3 T ASL blood-flow maps were clustered into three habitats, and six classifiers were compared under three repetitions of nested 5-by-5 cross-validation with feature selection inside the training folds. The habitat model reached a macro-AUC of 0.784 (SD 0.028) against 0.723 for whole-tumour radiomics and 0.543 for a five-variable clinical and conventional MRI baseline. The habitat-versus-whole-tumour difference was not significant after Holm correction (adjusted P = .202).",
+     "context": "Habitat analysis clusters voxels by their joint signal into sub-regions and extracts radiomic features from each, instead of averaging over the tumour. The pairing here is reasoned: intratumoural susceptibility signal on SWI reflects microhaemorrhage, calcification and neovascularity, and ASL measures blood flow without gadolinium. Both already track IDH status; Prysiazhniuk and colleagues found ASL blood flow reached an AUC of 0.82 for IDH, level with DSC blood volume at 0.83, while neither separated 1p/19q codeletion. The new result repeats the pattern of Duan and colleagues on conventional 3 T sequences, where habitat radiomics was numerically but not significantly ahead of whole-tumour radiomics (0.816 against 0.798).",
+     "refs": [
+      {"title": "Diffuse glioma molecular profiling with arterial spin labeling and dynamic susceptibility contrast perfusion MRI: a comparative study", "source": "Neuro-Oncology Advances", "date": "2024-07-05", "url": "https://doi.org/10.1093/noajnl/vdae113"},
+      {"title": "Multiparametric MRI habitat radiomics for three-class molecular subtyping of adult-type diffuse gliomas", "source": "Frontiers in Radiology", "date": "2026-11-25", "url": "https://doi.org/10.3389/fradi.2026.2021795"}
+     ],
+     "take": "Careful method and honest statistics, and the result is effectively a null for habitats. There is no external test set, the protocol needs two scanners including a 7 T, and a conventional-MRI baseline near chance in a task where T2-FLAIR mismatch, calcification and age usually help deserves scrutiny that the abstract does not allow.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "In TCGA glioblastoma, a measure of how MRI habitats intermix tracks tumour volume and scanner settings, not biology",
+     "source": "Molecular Imaging",
+     "date": "2026-12-22",
+     "url": "https://doi.org/10.1177/15353508261520095",
+     "type": "journal",
+     "brief": "A secondary analysis of preoperative T1, post-contrast T1, T2 and FLAIR from 97 TCGA-GBM patients, with no histological reference. Unsupervised clustering gave two habitats, and their three-dimensional intermixing was scored against patient-specific null models. The T2/FLAIR-high habitat barely mapped onto conventional compartments (Cramer's V 0.130); its abundance was associated with lower mortality (hazard ratio 0.624, 95% CI 0.468 to 0.833), and with a hypoxia signature only before false-discovery correction (FDR 0.126). The intermixing score correlated with tumour volume (rho 0.398), stayed associated with five acquisition parameters after volume adjustment, and showed no independent molecular or survival association.",
+     "context": "Spatial-organisation metrics ask whether habitats are segregated or interdigitated, here by counting adjacent voxel pairs from different habitats against a randomised expectation. Dextraze and colleagues derived 16 habitats from the same four sequences in 85 TCGA patients in 2017 and reported survival and pathway associations. This paper is more sceptical: its score's relation to habitat abundance moved from rho -0.03 to -0.92 when the null model was recalibrated. An earlier preprint version, read in full, shows the habitat split was driven almost entirely by T2 and FLAIR intensity within a mask that includes oedema, with contrast enhancement contributing almost nothing; the published methods may differ.",
+     "refs": [
+      {"title": "Spatial habitats from multiparametric MR imaging are associated with signaling pathway activities and survival in glioblastoma", "source": "Oncotarget", "date": "2017-12-05", "url": "https://doi.org/10.18632/oncotarget.22947"},
+      {"title": "Inside the Brain Tumor: What MRI-Defined Habitats Exist Within Glioblastoma, How Are They Spatially Organized, and What Molecular Processes Are Associated with Them? (earlier version)", "source": "arXiv", "date": "2026-10-21", "url": "https://arxiv.org/abs/2611.18664"}
+     ],
+     "take": "Its value is as a cautionary methods paper. The protective hazard ratio comes from a two-cluster split of normalised conventional intensities in a pre-2021 'glioblastoma' cohort that may include IDH-mutant tumours, on heterogeneous legacy scans, and the authors themselves allow that acquisition may confound it.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "When somatostatin-receptor PET and MRI disagree about a suspected meningioma, PET was right in 40 of 43 lesions",
+     "source": "Frontiers in Oncology",
+     "date": "2026-12-18",
+     "url": "https://doi.org/10.3389/fonc.2026.2016807",
+     "type": "journal",
+     "brief": "A retrospective single-centre study from LMU Munich (2006 to 2021) of 217 patients and 388 intracranial lesions imaged with gallium-68 DOTATATE or DOTATOC PET/CT and contrast-enhanced MRI within three months. Where the two agreed, the shared impression was taken as truth; only the 43 discordant lesions (11.1%) were adjudicated by histology, follow-up or consensus. PET was judged correct in 40 of those 43 (93.0%, 95% CI 81.4 to 97.6): 31 of 33 PET-positive, MRI-negative lesions were meningioma, and 9 of 10 PET-negative, MRI-positive lesions were mimics such as schwannoma, chordoma and inflammatory lesions. Against the composite standard, lesion-level sensitivity was 99.4% and specificity 73.1% (53.9 to 86.3).",
+     "context": "Meningiomas overexpress somatostatin receptor 2 while normal brain and bone take up almost no tracer, so DOTA-peptide PET gives high contrast exactly where enhancement is ambiguous: scar, bone and skull base. Rachinger and colleagues, using neuronavigated biopsy in 2015, found PET sensitivity of 90% against 79% for MRI; Kunz and colleagues in 2017 found 98.5% against 53.7% for transosseous extension. The 2024 joint EANM, EANO, RANO and SNMMI guideline recommends the scan when extent or recurrence is unclear. This paper extends those by showing how disagreements resolve: the MRI misses sat in intraosseous components, resection beds and small dural satellites, and the two PET false positives were an adenoid cystic carcinoma and a presumed breast metastasis.",
+     "refs": [
+      {"title": "Joint EANM/EANO/RANO/SNMMI practice guideline/procedure standards for diagnostics and therapy (theranostics) of meningiomas using radiolabeled somatostatin receptor ligands: version 1.0", "source": "European Journal of Nuclear Medicine and Molecular Imaging", "date": "2024-06", "url": "https://doi.org/10.1007/s00259-024-06783-x"},
+      {"title": "Increased 68Ga-DOTATATE uptake in PET imaging discriminates meningioma and tumor-free tissue", "source": "Journal of Nuclear Medicine", "date": "2015-03", "url": "https://doi.org/10.2967/jnumed.114.149120"},
+      {"title": "Improved detection of transosseous meningiomas using 68Ga-DOTATATE PET/CT compared with contrast-enhanced MRI", "source": "Journal of Nuclear Medicine", "date": "2017-10", "url": "https://doi.org/10.2967/jnumed.117.191932"}
+     ],
+     "take": "The 93% figure for discordant lesions is the usable result; the 99.4% sensitivity is not an independent estimate, because 345 of 388 reference labels are the index test agreeing with MRI and adjudication was unblinded. The MRI comparator was routine clinical reports over 15 years, including outside scans with no stated protocol, which probably overstates what a dedicated skull-base MRI misses, and 133 of the 217 patients overlap the group's 2025 series.",
+     "confidence": "full text read"
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical neuroradiology",
+   "items": [
+    {
+     "title": "CONDOR: primary embolization occludes or disconnects 62% of high-grade dural arteriovenous fistulas, with complications in 14%",
+     "source": "Radiology",
+     "date": "2026-12-29",
+     "url": "https://doi.org/10.1148/radiol.261199",
+     "type": "journal",
+     "brief": "A retrospective multicentre cohort from the dAVF outcomes consortium of 547 patients (median age 61) with Borden II or III fistulas diagnosed from 1980 to 2023 and treated first by embolization, with catheter angiography as the outcome standard. Complete occlusion or disconnection of cortical venous drainage was achieved in 339 of 547 (62.0%), and 452 of 515 (87.8%) had a modified Rankin score of 0 to 2 at a median 20 months. Complications occurred in 79 (14%). Independent predictors included venous stenosis (odds ratio 3.77, 95% CI 1.29 to 9.71), spinal medullary drainage (3.92, 1.16 to 13.10) and multiple sessions (1.67, 1.16 to 2.38); a single draining vein was protective (0.15, 0.02 to 0.74).",
+     "context": "Borden II and III fistulas are those with cortical venous reflux, the feature that drives haemorrhage and non-haemorrhagic deficit, so treatment aims to occlude the fistula or disconnect that drainage. The 62% figure is well below the 83% angiographic cure across all treatment types in the consortium's original cohort description, and close to its Onyx-only series (55% obliteration after first embolization) and its tentorial series (66% success, 15% complications). A Chinese single-centre Onyx series covering all Borden grades reported 88.5% immediate obliteration. The new paper therefore confirms that, in this registry, embolization alone cures about two-thirds of high-grade fistulas.",
+     "refs": [
+      {"title": "Consortium for Dural Arteriovenous Fistula Outcomes Research (CONDOR): rationale, design, and initial characterization of patient cohort", "source": "Journal of Neurosurgery", "date": "2021-09-10", "url": "https://doi.org/10.3171/2021.1.jns202790"},
+      {"title": "Onyx embolization for dural arteriovenous fistulas: a multi-institutional study", "source": "Journal of NeuroInterventional Surgery", "date": "2021-02-25", "url": "https://doi.org/10.1136/neurintsurg-2020-017109"}
+     ],
+     "take": "The abstract calls the permanent complication rate low but gives only the overall 14%, so that claim waits on the full text, as do the embolic agents and route. A 43-year window mixes pre-Onyx and modern technique, 'multiple sessions' is more likely a marker of a complex fistula than a cause of harm, and the comorbidity odds ratios have intervals that suggest sparse data.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Contrast-induced encephalopathy after endovascular treatment of unruptured aneurysms: a pooled incidence of 3.3%",
+     "source": "AJNR",
+     "date": "2026-12-28",
+     "url": "https://doi.org/10.3174/ajnr.A9785",
+     "type": "journal",
+     "brief": "A systematic review and meta-analysis (searches to April 2026) of five retrospective single-centre cohorts, 1,653 patients and 55 events, in which contrast-induced encephalopathy was systematically sought after endovascular treatment of unruptured intracranial aneurysms. Pooled incidence was 3.3% (95% CI 2.6 to 4.3; I-squared 13%), with a 95% prediction interval of 1.9 to 6.2%. Reported associations were procedural: contrast injection through an intradurally positioned intermediate catheter (odds ratio 40.4, one cohort), longer procedures and larger contrast volume. Only two cohorts required MRI to exclude infarction, and the authors rate the certainty as low.",
+     "context": "The proposed mechanism has two steps: the blood-brain barrier is opened, by hypertension, earlier ischaemia or the hyperosmolar agent itself, and contrast then reaches parenchyma and is directly neurotoxic. The Australian Delphi criteria define the entity by onset within 24 hours, exclusion of territorial infarct and haemorrhage, and support from reversible deficits matching the injected territory, cortical or subarachnoid contrast staining on CT, oedema, or cortical signal change on MRI. Earlier pooled estimates were lower and more heterogeneous, about 0.5% across all endovascular procedures and about 2% in aneurysm cohorts; the largest single coiling cohort found 19 of 459 (4.1%). In an Australian multicentre series of 56 cases, sulcal effacement was seen on CT in 45.5% and symptoms resolved by discharge in 87.5%.",
+     "refs": [
+      {"title": "The Australian Diagnostic Criteria for Contrast-Induced Encephalopathy", "source": "Neuroradiology", "date": "2025-03-29", "url": "https://doi.org/10.1007/s00234-025-03601-5"},
+      {"title": "Risk factor analyses of contrast leakage and contrast-induced encephalopathy following coil embolization for unruptured intracranial aneurysm", "source": "Journal of NeuroInterventional Surgery", "date": "2024-12-26", "url": "https://doi.org/10.1136/jnis-2023-021072"},
+      {"title": "Nationwide multicenter experience of contrast-induced encephalopathy following neurointervention", "source": "Journal of NeuroInterventional Surgery", "date": "2026", "url": "https://doi.org/10.1136/jnis-2025-023533"}
+     ],
+     "take": "For the reader of the post-procedure CT this is the practical point: roughly one patient in 30 may show cortical hyperdensity and swelling that is neither haemorrhage nor infarct. The low heterogeneity from five small East Asian and Australian cohorts says little about real variation between centres, so the prediction interval is the honest range, and without MRI in three cohorts some embolic events are probably counted.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "ANGEL PREDICTS: a score for individual benefit from thrombectomy in large-core stroke puts more than half of patients under 10%",
+     "source": "Neurology: Clinical Practice",
+     "date": "2026-12-29",
+     "url": "https://doi.org/10.1212/CPJ.0000000000200677",
+     "type": "journal",
+     "brief": "A prediction model derived in 441 patients from the randomised ANGEL-ASPECT trial of thrombectomy for large infarcts and validated in 125 patients from three observational registries, with modified Rankin 0 to 2 at 90 days as the outcome. Eight baseline variables enter: age, sex, NIHSS, systolic pressure, glucose, diabetes, ASPECTS and occlusion site. The C-statistic was 0.82 (95% CI 0.76 to 0.86) in derivation and 0.79 (0.71 to 0.87) externally. Predicted absolute benefit from thrombectomy was below 10% in 56.8% (83 of 146) of patients.",
+     "context": "The tool follows the MR PREDICTS design: model the outcome with and without treatment and report the difference as that patient's benefit. The updated MR PREDICTS reached a C-statistic of 0.74 to 0.80 with a median predicted benefit of 10.3%. ANGEL-ASPECT itself (ASPECTS 3 to 5 or core 70 to 100 mL) showed a favourable shift across the Rankin scale with more symptomatic haemorrhage (6.1% against 2.7%). The six-trial ATLAS individual-patient meta-analysis of 1,886 patients found benefit consistent across ASPECTS and core-volume strata, uncertain only at 150 mL or more, which sits uneasily with a score implying that most large-core patients gain little.",
+     "refs": [
+      {"title": "Trial of Endovascular Therapy for Acute Ischemic Stroke with Large Infarct", "source": "New England Journal of Medicine", "date": "2023-02-10", "url": "https://doi.org/10.1056/NEJMoa2213379"},
+      {"title": "Prediction of Outcome and Endovascular Treatment Benefit: Validation and Update of the MR PREDICTS Decision Tool", "source": "Stroke", "date": "2021-07-16", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378416"},
+      {"title": "Endovascular thrombectomy for patients with large-core ischaemic stroke presenting up to 24 h after onset (ATLAS)", "source": "Lancet", "date": "2026-05-07", "url": "https://doi.org/10.1016/S0140-6736(26)00876-7"}
+     ],
+     "take": "Benefit is defined on Rankin 0 to 2, which few large-core patients reach; the trials showed benefit as a shift across the scale and in mortality, so a low score is not evidence of futility. Treatment interactions were fitted in one 441-patient trial, registries can validate outcome prediction but not predicted benefit, and the abstract does not explain the 146-patient denominator.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "A multi-echo ASL composite separates probable amyloid angiopathy from no small vessel disease, but not from other small vessel disease",
+     "source": "Alzheimer's & Dementia",
+     "date": "2026-12-01",
+     "url": "https://doi.org/10.1002/alz.72058",
+     "type": "journal",
+     "brief": "A cross-sectional single-centre study from Singapore of 317 adults with cognitive complaints, grouped by Boston criteria 2.0 on MRI without pathology or amyloid PET. A four-part score combined arterial transit time, grey-matter blood flow and blood-brain barrier water exchange time from multi-echo pseudo-continuous ASL at 3 T with age. Probable amyloid angiopathy (28 patients) differed from those without small vessel disease in transit time (1.49 against 1.30 s), exchange time (0.204 against 0.258 s) and flow; the score separated the two groups with an AUC of 0.864 (sensitivity 79%, specificity 87%, no confidence interval). It labelled 51.6% of non-amyloid small vessel disease as 'CAA-like', and the AUC fell to 0.79 (0.67 to 0.91) when amyloid angiopathy patients with lacunes were excluded.",
+     "context": "Multi-echo ASL labels arterial water and reads it at several echo times; because blood and tissue water have different T2, the decay shows how fast labelled water leaves the capillary, and several post-labelling delays give transit time and flow. Mahroo and colleagues measured a grey-matter exchange time of about 228 ms with repeatability of 6.6 to 8.4%, so the group difference here exceeds measurement noise. Vascular dysfunction in amyloid angiopathy was established with visual-stimulus BOLD by Dumas and colleagues, who found blunted, delayed responses but resting ASL flow equal to controls; the lower resting flow here goes beyond that and may reflect a comparison group nine years younger. Boston 2.0 itself is 74.5% sensitive against autopsy.",
+     "refs": [
+      {"title": "The Boston criteria version 2.0 for cerebral amyloid angiopathy: a multicentre, retrospective, MRI-neuropathology diagnostic accuracy study", "source": "Lancet Neurology", "date": "2022-08-01", "url": "https://doi.org/10.1016/S1474-4422(22)00208-3"},
+      {"title": "Robust Multi-TE ASL-Based Blood-Brain Barrier Integrity Measurements", "source": "Frontiers in Neuroscience", "date": "2021-12-03", "url": "https://doi.org/10.3389/fnins.2021.719676"},
+      {"title": "Functional magnetic resonance imaging detection of vascular reactivity in cerebral amyloid angiopathy", "source": "Annals of Neurology", "date": "2012-07-01", "url": "https://doi.org/10.1002/ana.23566"}
+     ],
+     "take": "This measures general small-vessel haemodynamic impairment, as the authors themselves say, and age carries the heaviest weight in a comparison where the reference group is nine years younger, with no age-only model shown. With 28 derivation cases, no external cohort, no amyloid confirmation and group sizes that differ between the text and the tables, it is hypothesis-generating and should not inform anti-amyloid risk assessment.",
+     "confidence": "full text read"
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Imaging methodology",
+   "items": [
+    {
+     "title": "Seven consortium diffusion protocols on one scanner: subjects rank the same, absolute values do not agree, and matching b-values fixes mean diffusivity",
+     "source": "Imaging Neuroscience",
+     "date": "2026-12-23",
+     "url": "https://doi.org/10.1162/imag.a.1541",
+     "type": "journal",
+     "brief": "Forty-one healthy adults aged 23 to 80 were each scanned in one session on a single 3 T Prisma with seven multi-shell protocols reproducing HCP, ABCD, ADNI, UK Biobank and three NYU protocols, which isolates protocol from scanner and site. Across 27 white-matter regions the median inter-protocol coefficient of variation was 2.9 to 6.1% for DTI, 3.7 to 5.0% for kurtosis and 3.0 to 4.7% for Standard Model axonal fraction and dispersion, against 1.4 to 3.8% test-retest. Protocols ranked subjects consistently (Kendall's W 0.73 to 0.86) but agreed poorly in absolute value (intraclass correlation 0.31 to 0.66). Restricting all protocols to b = 0, 1000 and 2000 cut the coefficient of variation for mean diffusivity from 5.0% to 1.8%.",
+     "context": "DTI and kurtosis are the second- and fourth-order terms of an expansion of the signal in b, so the fitted numbers depend on which b-values are fitted: higher shells pull in higher-order terms and bias diffusivity downward. That is what was found, with HCP's 1500 and 3000 shells driving the diffusivity disagreement. The Standard Model instead assigns signal to impermeable axons and an extra-axonal space; Coelho and colleagues reported 1 to 4% repeatability for its parameters on an optimised protocol in 2022. Ning and colleagues showed in 2020 that harmonisation algorithms can bring cross-protocol variability to scan-rescan level; here acquisition-side b-value matching alone does that for mean and axial diffusivity, but not for fractional anisotropy, radial kurtosis or dispersion.",
+     "refs": [
+      {"title": "Reproducibility of the Standard Model of diffusion in white matter on clinical MRI systems", "source": "NeuroImage", "date": "2022-05-08", "url": "https://arxiv.org/abs/2202.02399"},
+      {"title": "Cross-scanner and cross-protocol multi-shell diffusion MRI data harmonization: algorithms and results", "source": "NeuroImage", "date": "2020-07-13", "url": "https://pubmed.ncbi.nlm.nih.gov/32673745/"}
+     ],
+     "take": "The message is specific and usable: datasets that share a maximum b-value pool with little penalty, and group ranking survives where absolute thresholds do not. Everything is one Siemens scanner in healthy adults with regional means only, so vendor effects and pathology are untested, and several authors hold shares in the company that licenses the processing tools. Read as the bioRxiv preprint; the publisher page was blocked.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "MWF-QALAS: T1, T2 and myelin water fraction at 1 mm in under five minutes, written in Pulseq for Siemens and GE",
+     "source": "Imaging Neuroscience",
+     "date": "2026-12-23",
+     "url": "https://doi.org/10.1162/imag.a.1539",
+     "type": "journal",
+     "brief": "The sequence adds a second, short T2-preparation (20 ms) and a sixth readout to 3D-QALAS, giving whole-brain T1, T2 and myelin water fraction at 1 mm isotropic in 4 min 41 s at 3 T, with a 31-second low-resolution scan for B1 and rigid motion estimated every 5.4 s from self-navigators inside a subspace reconstruction. In three healthy adults, myelin water fraction agreed moderately with a 10-minute multi-echo GRASE reference (intraclass correlation 0.732, 95% CI 0.613 to 0.819). Cross-scanner agreement across two Siemens systems and one GE was 0.934 for T1, 0.987 for T2 and 0.771 for myelin water fraction. Paediatric use is shown qualitatively only.",
+     "context": "Myelin water, trapped between bilayers, has a T2 under about 25 ms at 3 T, so a standard QALAS preparation of around 100 ms leaves almost no signal from it; the 20 ms preparation restores sensitivity. The fraction is then obtained by matching to a fixed three-pool dictionary with no exchange, not from the multi-exponential T2 spectrum of the reference method. Piredda and colleagues, whose GRASE method is the comparator, reported r = 0.83 against spin echo and scan-rescan r = 0.95; the new sequence is twice as fast at finer resolution but agrees with GRASE more loosely than GRASE agrees with spin echo. Fujita and colleagues showed vendor-neutral standard QALAS on five systems with repeatability of 0.4 to 2.6% in 2024; this extends it to myelin with lower reproducibility.",
+     "refs": [
+      {"title": "Fast and high-resolution myelin water imaging: accelerating multi-echo GRASE with CAIPIRINHA", "source": "Magnetic Resonance in Medicine", "date": "2020-07-27", "url": "https://pubmed.ncbi.nlm.nih.gov/32720406/"},
+      {"title": "Cross-vendor multiparametric mapping of the human brain using 3D-QALAS: a multicenter and multivendor study", "source": "Magnetic Resonance in Medicine", "date": "2024-01-09", "url": "https://pubmed.ncbi.nlm.nih.gov/38192263/"}
+     ],
+     "take": "A useful open package aimed at multi-vendor developmental studies, with sequence and reconstruction code public, but validated in three adults on two vendors with no scan-rescan figure for myelin and a phantom that still shows bias (T1 slope 1.13, T2 slope 0.86). 'Vendor-agnostic' still means a site-installed Pulseq interpreter and offline MATLAB reconstruction. Read as the arXiv preprint, main text only.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "A copper-ring metasurface built around the earphone lifts temporal-lobe transmit field 1.3-fold at 7 T",
+     "source": "NeuroImage",
+     "date": "2027-01-01",
+     "url": "https://doi.org/10.1016/j.neuroimage.2026.122428",
+     "type": "journal",
+     "brief": "A Weizmann Institute group describes a passive 'maze' metasurface, concentric copper rings with rotationally staggered gaps, that raises local transmit field at 7 T with no high-permittivity material or lumped components. An asymmetric version was shaped to lower the electric field near the earlobe and to fit around the earphone between head and coil, and is used off resonance as an add-on to an existing transmit coil. Simulation in a human model and in vivo scans showed a 1.3-fold increase in local B1+ and better temporal-lobe signal, most in diffusion-weighted and spin-echo imaging. The abstract gives no number of volunteers, no SAR values and no coil details.",
+     "context": "At 298 MHz the radiofrequency wavelength in brain is comparable to head size, so a volume coil produces a bright centre and weak transmit field in the temporal lobes; spin-echo and diffusion sequences lose most because their signal falls steeply when the refocusing flip angle is low. Dielectric pads correct this with displacement currents in a high-permittivity slurry; a metasurface uses conduction currents induced in a sub-wavelength metal pattern to add a local secondary field. The same group's earlier strip design still needed a dielectric and reached two-fold enhancement in phantom with raised peak SAR; Koloskov and colleagues' flexible metasurface gave a 5% homogeneity gain in three volunteers. This design is deliberately modest, dielectric-free and tested in vivo.",
+     "refs": [
+      {"title": "Shaping the RF transmit field in 7T MRI using a nonuniform metasurface constructed of short conducting strips", "source": "ACS Applied Materials & Interfaces", "date": "2024-08-31", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11403565/"},
+      {"title": "Flexible metasurface for improving brain imaging at 7T", "source": "Magnetic Resonance in Medicine", "date": "2024-03-12", "url": "https://arxiv.org/abs/2310.20019"}
+     ],
+     "take": "A 1.3-fold gain is what dielectric pads already deliver, so the case rests on practicality and on safety near the ear, which the abstract asserts without numbers. Sample size, local SAR and any comparison with pads or parallel transmit need the full text; the senior author is a guest editor of the special issue and is stated to have had no role in review.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "SMILE-UHURA: on 300-micrometre 7 T angiograms the winning vessel segmentation beats a 2022 baseline by two Dice points, and Dice does not track small-vessel quality",
+     "source": "Medical Image Analysis",
+     "date": "2026-12-31",
+     "url": "https://doi.org/10.1016/j.media.2026.104451",
+     "type": "journal",
+     "brief": "The report of a 2023 challenge on automatic vessel segmentation of 300 micrometre isotropic 7 T time-of-flight angiography, built on a newly annotated public dataset: 14 training and 4 test volumes from one cohort and 7 volumes from a second, withheld cohort acquired with prospective motion correction. Sixteen submissions from eight teams were compared with two baselines. The overall winner, an nnU-Net variant, reached a pooled Dice of 0.804 against 0.784 for the organisers' earlier DS6 network; the best Dice fell from 0.838 on the in-distribution test set to 0.716 on the withheld cohort. Expert ratings of small-vessel depiction did not follow the Dice ranking (Kendall tau -0.113 with small-vessel centreline recall).",
+     "context": "At 7 T, longer tissue T1 improves background suppression and higher signal allows 300 micrometre voxels, so time-of-flight shows perforating arteries one or two voxels wide. At that size a one-voxel boundary shift changes Dice substantially while a missed branch barely registers, which is why overlap and anatomical completeness come apart. The organisers' DS6 paper trained on 11 subjects with semi-automatic labels; the challenge replaces those with manually refined annotations and an external cohort, and shows that the older baseline remains within about two points of the winner. Changing only the source of training labels moved Dice by more than 20 points, more than any architecture choice.",
+     "refs": [
+      {"title": "DS6, Deformation-aware semi-supervised learning: application to small vessel segmentation with noisy training data", "source": "Journal of Imaging", "date": "2022-09-22", "url": "https://pubmed.ncbi.nlm.nih.gov/36286353/"}
+     ],
+     "take": "The lasting finding is about metrics: declare a centreline or branch-level criterion in advance, because Dice separates working from failing methods but not good from better for small vessels. The benchmark is 11 test volumes from healthy young adults with one annotator per volume and raters who agreed poorly (intraclass correlation 0.36 to 0.45), so it says nothing yet about small vessel disease. Read as the arXiv version.",
+     "confidence": "full text read"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "General AI",
+   "items": [
+    {
+     "title": "Google's 106-author paper on Gemini 4 in medicine: a lead over Claude Opus 5.5 that is not significant, and no MRI or CT interpretation",
+     "source": "arXiv (Google DeepMind, Google Research)",
+     "date": "2026-12-23",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "type": "preprint",
+     "brief": "The report evaluates four Gemini 4 models against Claude Opus 5.5 and GPT-6 Astra on 12 benchmark suites totalling 11,359 tasks. At peak effort Gemini 4 Neon averaged 67.05% across suites against 64.15% for Opus 5.5 and 60.56% for Astra. The margin over Opus was +2.90 points (95% CI -0.46 to +5.59, P = 0.10), which the authors state is not significant; over Astra it was +6.49 points (P = 0.027). The imaging component is 8,484 classification tasks on fundus photographs, skin photographs, pathology patches and chest radiographs.",
+     "context": "The statistics are a sign-flip permutation test over the 12 suite-level differences, so the unit of analysis is the suite, and one large loss can cancel eleven small wins. Four suites are internal to Google and the imaging suite is the evaluation set of its own MedGemma programme; on the seven external suites alone Neon beat Opus on all seven.",
+     "refs": [],
+     "take": "A vendor-run, vendor-funded comparison whose imaging evidence is 2D label classification; on the one radiology dataset, chest radiograph labels, all six models fall within 3.7 points. It says nothing about cross-sectional imaging or reporting. Today's AI deep dive covers it.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "FDA panel will vote on 25 January on software that would sign out non-suspicious screening mammograms with no radiologist read",
+     "source": "Federal Register; American College of Radiology",
+     "date": "2026-12-22",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26039.htm",
+     "type": "society",
+     "brief": "The FDA Radiological Devices Panel meets on 25 January 2027 to discuss and vote on a premarket approval application for WRClear, sponsored by Whiterabbit.ai. Under the proposed indication the software would identify screening mammograms it judges non-suspicious and generate and finalise the report, including breast density, on its own; for all other studies it would act as a detection aid to the interpreting physician. The docket is FDA-2026-N-15491, and comments received by 15 January reach the panel. The American College of Radiology said on 29 December that it will testify and called for rigorous clinical evidence and physician-led oversight.",
+     "context": "The precedent for software that issues a result without specialist review is IDx-DR for diabetic retinopathy, authorised through the De Novo route in April 2018. The European randomised evidence in mammography does not go this far: in the Swedish MASAI trial of about 106,000 women, AI triaged studies to single or double radiologist reading, cut reading workload by 44% and was followed by fewer interval cancers (82 against 93), but a radiologist read every study.",
+     "refs": [
+      {"title": "FDA Permits Marketing of First Autonomous Artificial Intelligence-Based Medical Device", "source": "Jones Day", "date": "2018-05", "url": "https://www.jonesday.com/en/insights/2018/05/fda-permits-marketing-of-first-autonomous-artifici"},
+      {"title": "AI support in breast cancer screening: fewer missed cancer cases", "source": "Lund University", "date": "2026-01-30", "url": "https://www.lunduniversity.lu.se/article/ai-support-breast-cancer-screening-fewer-missed-cancer-cases"}
+     ],
+     "take": "This would be a first for radiology and a template for any normal-study triage claim, head CT included. The sponsor's evidence is not public: FDA briefing material is due about two business days before the meeting, so the fraction of studies signed out, the negative predictive value and the missed cancers cannot yet be appraised.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Claim: River AI says four people trained an open 2.66-trillion-parameter base model in about 60 days for roughly $7.5 million",
+     "source": "River AI",
+     "date": "2026-12-31",
+     "url": "https://river.ai/river-1-base",
+     "type": "industry",
+     "brief": "River AI, led by xAI co-founder Igor Babuschkin, released River-1-Base on 31 December: a mixture-of-experts base language model with 2.66 trillion parameters, 52.8 billion of them active per token, and a one-million-token context. The company says four people built it using 2,304 GPUs, about 1.38 million GPU-hours and 15.42 trillion training tokens; the cost figure is its own estimate at an example rental rate, not a bill. The weights are on Hugging Face, ungated, as 254 files totalling about 5.3 terabytes. Every benchmark is the company's own, for example 59.91% against 44.40% for DeepSeek's base model on a software-engineering test; no independent reproduction and no named critic was found.",
+     "context": "In a mixture-of-experts model only a few expert sub-networks run for each token, here 16 of 1,536 per layer, so compute per token follows the 52.8 billion active parameters. The headline parameter count is therefore not comparable with that of a dense model. A base model is not instruction-tuned and completes text rather than answering questions.",
+     "refs": [],
+     "take": "What is verified is that a very large checkpoint exists and can be downloaded. The cost, team-size and efficiency claims are self-reported with no paper or training code, partly on a private test set, and the model has no use on a single workstation: the model card asks for about 1.7 tebibytes of GPU memory.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "ReportCLIP: aligning a whole brain MRI study to its report, including single sentences, retrieves the right study first a quarter of the time",
+     "source": "arXiv (Seoul National University)",
+     "date": "2026-12-31",
+     "url": "https://arxiv.org/abs/2612.50052",
+     "type": "preprint",
+     "brief": "ReportCLIP trains a 3D vision-language model that gives one embedding for a whole brain MRI study, aligned to full and partial radiology reports. On the MR-RATE test split of 5,549 studies, the correct study ranked first for 25.0% of reports against 15.4% for the best baseline trained on the same data, and in the top ten for 56.8% against 45.4%. From a single Findings sentence the right study was in the top ten for 18.6% of queries, against at most 9.9%. On an external set with machine-translated reports, top-one retrieval fell to 7.6%.",
+     "context": "Two training devices carry the gain: report sentences are shuffled and sometimes joined by the Impression so the model does not rely on order, and the model is also trained on subsets of one to four sentences while batch negatives whose reports contain the same sentence are dropped, so that a true match is not penalised. MR-RATE is a gated, research-only set of 98,334 brain and spine MRI studies with English reports from one Turkish institution.",
+     "refs": [
+      {"title": "MR-RATE dataset card", "source": "Hugging Face (Forithmus)", "date": "2026-03-18", "url": "https://huggingface.co/datasets/Forithmus/MR-RATE"}
+     ],
+     "take": "A better report-retrieval model, not a better diagnostic representation: on zero-shot classification it scores an AUC of 70.6, below public checkpoints trained elsewhere (about 74). The low absolute numbers are the story, one source institution limits transfer, and no code or weights are released, so it cannot be tried.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Open code: OHIF-AI puts nnInteractive in a browser DICOM viewer; 12 radiologists outlined tumours in 15 seconds with volumes twice as reproducible as diameters",
+     "source": "arXiv (Bonn, DKFZ)",
+     "date": "2026-12-10",
+     "url": "https://arxiv.org/abs/2612.19190",
+     "type": "preprint",
+     "brief": "A Bonn and DKFZ group benchmarked four promptable segmentation models on CT and MRI from 100 patients with ten solid tumour types, including ten brain tumours on MRI. After one prompt nnInteractive reached a median Dice of 0.90, against 0.66 for MedSAM2, 0.50 for SAM3 and 0.26 for SAM2, and responded in 0.1 to 0.2 seconds. In a reader study of 12 radiologists from nine institutions, final Dice was 0.91 at a median 15.1 seconds per case with a median of one correction. Volumes from the tool varied between readers by 2.7% against 5.2% for manual diameters, and reader pairs falsely met a progression criterion on an unchanged tumour in 0.5% against 2.8% of comparisons.",
+     "context": "nnInteractive is a native 3D network that turns a point, box, scribble or lasso drawn on one slice into a 3D mask and accepts corrections; the SAM-family models work slice by slice and propagate. OHIF-AI wraps the models in the OHIF web viewer with an Orthanc DICOM store and a MONAI Label server. Installation is Docker only: clone, run the start script, open the local address, upload DICOM. It needs an NVIDIA GPU with the container toolkit and CUDA 12.6; no minimum memory is stated, and the paper used an RTX A6000. Weights download automatically from Hugging Face. The shortest test is the bundled sample data, then a de-identified brain MRI series; the paper says the tool outputs volume, RECIST- and RANO-compatible diameters and DICOM-SEG.",
+     "refs": [
+      {"title": "nnInteractive: universal 3D segmentation from intuitive 2D prompts", "source": "arXiv", "date": "2025-03-11", "url": "https://arxiv.org/abs/2503.08373"},
+      {"title": "nnInteractive model card", "source": "Hugging Face", "date": "2025", "url": "https://huggingface.co/nnInteractive/nnInteractive"}
+     ],
+     "take": "Directly usable on brain tumour MRI and relevant to volumetric response assessment, with caveats: the winning model comes from co-authors, the reference masks were drawn by the senior author, the cases came from a company that employs or pays several authors, and the brain evidence is ten primary tumours with no metastases or multifocal disease. The repository is active (last push 29 December, 356 commits), but the nnInteractive weights are non-commercial and nothing in it is cleared for clinical use. The bundled report drafting was not evaluated in the paper. Not run here.",
+     "confidence": "full text read",
+     "code": {"url": "https://github.com/CCI-Bonn/OHIF-AI", "note": "Apache-2.0 code; nnInteractive weights CC BY-NC-SA 4.0, auto-downloaded from Hugging Face (SAM3 needs an access request); Docker stack on PyTorch and MONAI Label; expects DICOM CT or MRI; one NVIDIA GPU, CUDA 12.6."}
+    },
+    {
+     "title": "Open code: STRIVE splits follow-up chest radiograph reporting among three agents and doubles a change-tracking score, with training code but no trained weights",
+     "source": "arXiv (Korea University), AAAI 2027",
+     "date": "2026-12-23",
+     "url": "https://arxiv.org/abs/2608.24237",
+     "type": "preprint",
+     "brief": "STRIVE generates follow-up chest radiograph reports through three agents, for diagnosis, attributes and temporal change, whose explicit findings feed a frozen writer model and a validation step. On Longitudinal-MIMIC (test set of 266 patients and 2,058 studies) it reports a clinical-efficacy F1 of 0.620 against 0.515 for the best baseline. Its own Longitudinal Change Concordance metric roughly doubles, 0.394 against 0.193. Conventional report metrics are flat against the PriorRG baseline: RadGraph F1 tied at 0.270 and GREEN 0.342 against 0.341. The paper was first posted in August; version 3 and the code release date from December.",
+     "context": "The diagnosis agent fuses scores from seven frozen chest radiograph models into 14 CheXpert finding states; a second agent adds severity and location; the third labels each finding new, increased, stable, decreased or resolved. That agent is trained with a reinforcement reward that gives partial credit for the right direction of change and the lowest score for a reversal, and a rule-based gate removes contradictions such as an absent finding that 'increased'. To run it you install with conda and pip, then supply two backbones, three adapters you train yourself, served 27- and 31-billion-parameter language models, a CheXbert service and precomputed score files from credentialed MIMIC-CXR; training used two 48 GB GPUs. The only out-of-the-box test is the unit-test suite with mock models.",
+     "refs": [],
+     "take": "The change-tracking gain is real in ablation (removing the temporal agent drops the score to 0.148), but the metric is the authors' own, scored by a language-model extractor, on one benchmark. It does not transfer to neuroradiology reports without rebuilding, since it is wired to chest findings and chest expert models, and with no weights and no commits since 5 December a run is a multi-day reproduction. The parts worth borrowing are the ordered-progression reward, the consistency gate and the standalone change-concordance evaluator. Not run here.",
+     "confidence": "full text read",
+     "code": {"url": "https://github.com/ku-milab/STRIVE", "note": "MIT; no trained adapters released (train your own); PyTorch, Transformers/PEFT, LangGraph, vLLM; expects chest radiograph pairs plus precomputed files from MIMIC-CXR (credentialed); trained on two 48 GB GPUs, inference also serves 27B and 31B language models."}
+    },
+    {
+     "title": "Open code: PAVE, a DINOv3-derived medical image encoder with ungated MRI and CT weights that pretrains in 60% less memory; no brain task was tested",
+     "source": "arXiv (King's College London)",
+     "date": "2026-12-30",
+     "url": "https://arxiv.org/abs/2612.49350",
+     "type": "preprint",
+     "brief": "PAVE continues DINOv3 self-supervised training on medical images but drops the eight local crops, pairing one masked global view with one overlapping unmasked view. At 768 by 768 pixels peak GPU memory fell from 24.56 to 9.82 GiB and step time by 22%. With the encoder frozen, the authors report gains over the standard DINOv3 recipe on MRI, CT, ultrasound and chest radiograph benchmarks. A joint mixture-of-experts encoder of 179 million parameters, pretrained on 65 datasets, beat that recipe on 7 of 8 benchmarks, for example by 3.75 points on TotalSegmentator v2.",
+     "context": "The student network encodes only the visible patches of the masked view and a small predictor fills in the rest against targets from a slowly updated teacher; the unmasked view is supervised at overlapping locations from the same targets, which is where the memory saving comes from. To try it: pip install from the repository, download one of six checkpoints from Hugging Face with no data-use agreement, and load the MRI or joint model. Input is a tensor of 2D slices or a volume processed slice by slice, clipped to the 0.5th to 99.5th percentile and standardised; there is no DICOM or NIfTI loader, so you convert to arrays yourself. Inference runs on CPU or one GPU. The shortest brain test is to extract frozen features from a few volumes and fit a linear probe.",
+     "refs": [
+      {"title": "DINOv3", "source": "arXiv", "date": "2025-08-13", "url": "https://arxiv.org/abs/2508.10104"},
+      {"title": "DINOv3 License", "source": "Meta", "date": "2025-08-14", "url": "https://ai.meta.com/resources/models-and-libraries/dinov3-license/"}
+     ],
+     "take": "Treat it as a body-imaging encoder with unknown brain performance: the MRI pretraining pool is dominated by prostate, the MRI benchmarks are prostate and cardiac, and the only clear neuro exposure is 2,276 records from MR-RATE. It is slice-wise by design, the repository is days old with two commits and no independent replication, and the weights carry the DINOv3 licence, which allows research use and requires passing on its terms. The authors state the encoders are not clinically validated. Not run here.",
+     "confidence": "full text read",
+     "code": {"url": "https://github.com/Yiming-M/PAVE", "note": "Apache-2.0 code, weights under the DINOv3 License; six ungated checkpoints at huggingface.co/Yiming-M/PAVE; PyTorch and timm; expects arrays of 2D slices or slice-wise volumes (CT, MRI, ultrasound, radiograph); inference on CPU or one GPU."}
+    }
+   ]
+  }
+ ]
+}
