@@ -1,0 +1,661 @@
+{
+ "date": "2027-01-01",
+ "window": "2026-12-21 to 2027-01-01",
+ "lead": "The first issue of the year turns on what a number on a map actually contains. A Lund group's AJNR paper strips free water out of tumour diffusivity, and the deep dive explains why a standard ADC can read high over cellular glioma and what each remedy assumes; in the same spirit, a CT simulation shows a reconstruction raising pooled detectability while local detectability falls. In AI, Grok 5 shipped as a looped transformer with no model card, and California's two clinical-AI laws took effect today without an exemption for FDA-cleared imaging software, the subject of the second deep dive. Publisher sites again blocked full text for most imaging papers, so 8 of the 11 imaging items are marked abstract only.",
+ "deep": [
+  {
+   "beat": "Neuroradiology",
+   "title": "When ADC is high in and around a glioma, how much of that is water rather than tissue, and can the water be removed?",
+   "status": "Peer-reviewed, single group, no histological validation",
+   "summary": "A standard ADC map is a single-exponential fit to a voxel that often holds two things, tissue and fast-diffusing fluid, and even a 10% fluid share raises the number enough to hide cellular tumour. Three remedies exist: null the fluid by inversion recovery, model it as a second compartment, or diffusion-weight it away with high b-values, which is what the Lund group's new AJNR paper does in 60 tumour patients. Each rests on an assumption that oedema may violate, none has been validated against tissue in tumour, and RANO 2.0 still gives diffusion no formal role.",
+   "sections": [
+    {
+     "heading": "Why a little water moves ADC a lot",
+     "text": "In a voxel with a fluid signal fraction f, the signal is (1 - f) exp(-b D_tissue) + f exp(-b D_water), and free water at body temperature diffuses at about 3.0 square micrometres per millisecond. A two-point fit between b=0 and b=1,000 s/mm2 takes the logarithm of that sum, so the result sits above the tissue value. As an illustration of our own: tissue at 0.80 with 10% fluid signal reads about 0.89. The Lund group's simulations give a larger bias, about 0.15 for 10% CSF, and a maximum cortical error of 0.51 with a conventional b=0 and 1,000 protocol.\n\nTwo things make it worse in practice. Fluid has a long T2, so at clinical echo times its share of the signal exceeds its share of the volume. And the bias depends on the b-values chosen: about 22% of free-water signal survives at b=500, about 5% at 1,000 and about 1% at 1,500. The consensus brain tumour trial protocol (Ellingson, 2015) specifies b=0, 500 and 1,000, the combination most exposed to water."
+    },
+    {
+     "heading": "What ADC was supposed to mean, and how well it does",
+     "text": "The working assumption is that low ADC marks dense cellularity. Two meta-analyses support the direction and limit the strength: Chen (2013, 28 studies, 729 patients) pooled a correlation of -0.57 between ADC and cell density, and Surov (2017, 39 studies, 1,530 patients) found -0.56 overall and -0.66 in glioma (95% CI -0.85 to -0.47). ADC therefore explains less than half of the variance in cellularity even in its best tumour type.\n\nThe errors run both ways. Water pushes ADC up over cellular tumour, which is the problem today's paper addresses. But low ADC is not always tumour either. In patients on bevacizumab, Mong (AJNR 2012, 20 patients) found persistent restricted-diffusion lesions associated with longer survival and, in one case with histology, gelatinous necrosis, while Nguyen (AJNR 2016, 6 autopsies and 64 patients) found progressing restriction to be coagulative necrosis ringed by viable tumour, with the worst survival, and an ADC of 0.736 x 10^-3 mm2/s as the best divider between hypercellular tumour and necrosis. Removing water corrects only the falsely high direction."
+    },
+    {
+     "heading": "Three ways to take the water out",
+     "text": "Inversion recovery. FLAIR-prepared diffusion nulls fluid by its T1 (Falconer and Narayana, 1997). It assumes the fluid has the T1 of CSF, which proteinaceous or oedema fluid does not, and it costs signal and scan time. In the Lund group's 2025 volunteer study suppression was incomplete in every subject and the best inversion time was about 0.5 s shorter than calculated.\n\nModelling. Free-water elimination (Pasternak, 2009) fits a second, isotropic compartment with its diffusivity fixed at that of water. With a single non-zero b-value the fit is degenerate and depends on spatial regularisation and on where it starts: Golub, Henriques and Nunes (2021) showed that it cannot tell a change in free water from a change in tissue diffusivity in simulated lesions, and Hoy (2014) showed that two shells, around b=500 and 1,500, remove the degeneracy.\n\nDiffusion weighting. Leave out b=0 and fit only between high b-values, where fluid signal is already gone. Restriction spectrum imaging reaches the same end by modelling data up to b=4,000: White (AJNR 2013, 10 patients) reported tumour conspicuity AUC of 0.91 against 0.66 for ADC."
+    },
+    {
+     "heading": "What the Lund method does and what the new paper adds",
+     "text": "The group's method paper (Magnetic Resonance in Medicine, 2025; five volunteers, 3T with 80 mT/m gradients) computes mean diffusivity from signals at b=1,500 and 2,500 only. High b-values normally bias the estimate downward because signal decay is not Gaussian; spherical b-tensor encoding, which weights all directions within one shot, removes the part of that bias caused by fibre anisotropy. In cortex the spread of values fell from 0.17 to 0.06 square micrometres per millisecond, at the cost of an echo time of 110 ms, an estimated 30 to 40% signal loss, a prototype sequence and a residual negative bias of about 0.15.\n\nThe AJNR paper applies the idea to 60 patients, 55 diffuse gliomas and 5 metastases. Only its abstract could be read, and it gives no numbers: the tissue map showed low-diffusivity regions that ADC obscured, and regions where the two maps diverged widely were more frequent in IDH-wildtype glioblastoma. Whether the tumour protocol matches the cortical one, how large the divergence is, and whether any histology was compared are not known from the abstract."
+    },
+    {
+     "heading": "What is still missing",
+     "text": "No one outside Lund has reproduced the method in tumours, and no study has checked the new map against tissue. Independent work with other techniques points the same way but is small and single-centre: restriction spectrum imaging at UCSD, where ADC was more than 20 times as sensitive as the restricted signal to the fall in FLAIR abnormality on bevacizumab (Kothari, 2013, 12 patients), and free-water mapping in Freiburg, where the perilesional free-water fraction separated metastasis from glioblastoma with an AUC of only 0.70 (24 and 25 patients), no better than plain mean diffusivity at 0.67.\n\nThere is also a physics question that is our inference and not a finding. Vasogenic oedema fluid sits in the extracellular matrix and is hindered, not free; it diffuses more slowly than CSF. A method tuned to remove signal at 3 square micrometres per millisecond will remove it only in part, and a two-compartment model with water fixed at that value will misassign it. The IDH association adds little by itself, since IDH-wildtype tumours have more oedema and necrosis, and Yamashita (2016) found no ADC difference by IDH status within glioblastoma."
+    },
+    {
+     "heading": "What it means for reporting and for AI",
+     "text": "A normal or high ADC inside T2/FLAIR abnormality does not exclude cellular tumour when oedema or cyst shares the voxel; the high-b trace image is less contaminated than the ADC map and worth reading beside it. A fall in ADC between scans can be oedema resolving under steroids or bevacizumab, not cellularity rising, a caution the European GliMR position statement (2022) makes explicitly. Absolute thresholds depend on b-values, echo time and slice thickness and do not travel between protocols. RANO 2.0 (2023) says diffusion, perfusion and amino-acid PET may help separate progression from pseudoprogression but need validation before formal use.\n\nFor models trained on ADC maps, the input carries an acquisition-dependent water term. A classifier can learn oedema extent, steroid state or protocol as a stand-in for biology, and part of the published IDH signal in ADC may be exactly that. Learned free-water corrections from single-shell data inherit the degeneracy described above. No study testing this bias in deep-learning pipelines was found. Recording b-values and echo time with every training ADC map is the minimum defence."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Mapping Fluid-Suppressed Diffusivity in Brain Tumors (abstract only)",
+     "source": "AJNR",
+     "date": "2026-12-31",
+     "url": "https://doi.org/10.3174/ajnr.A9545"
+    },
+    {
+     "title": "Diffusion MRI in the cortex of the brain: Reducing partial volume effects from CSF and white matter in the mean diffusivity using high b-values and spherical b-tensor encoding",
+     "source": "Magnetic Resonance in Medicine",
+     "date": "2025-06-04",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202729/"
+    },
+    {
+     "title": "Free water elimination and mapping from diffusion MRI",
+     "source": "Magnetic Resonance in Medicine",
+     "date": "2009-09",
+     "url": "https://doi.org/10.1002/mrm.22055"
+    },
+    {
+     "title": "Free-water DTI estimates from single b-value data might seem plausible but must be interpreted with care",
+     "source": "arXiv; Magnetic Resonance in Medicine 2021",
+     "date": "2020-07-13",
+     "url": "https://arxiv.org/abs/2007.06359"
+    },
+    {
+     "title": "Optimization of a free water elimination two-compartment model for diffusion tensor imaging",
+     "source": "NeuroImage",
+     "date": "2014-12",
+     "url": "https://doi.org/10.1016/j.neuroimage.2014.09.053"
+    },
+    {
+     "title": "Improved conspicuity and delineation of high-grade primary and metastatic brain tumors using restriction spectrum imaging: quantitative comparison with high b-value DWI and ADC",
+     "source": "AJNR",
+     "date": "2013-05",
+     "url": "https://doi.org/10.3174/ajnr.A3327"
+    },
+    {
+     "title": "Correlation between tumor cellularity and ADC: a meta-analysis",
+     "source": "Oncotarget",
+     "date": "2017-08",
+     "url": "https://doi.org/10.18632/oncotarget.17752"
+    },
+    {
+     "title": "Differentiation of Perilesional Edema in Glioblastomas and Brain Metastases",
+     "source": "Cancers",
+     "date": "2022-12-26",
+     "url": "https://www.mdpi.com/2072-6694/15/1/129"
+    },
+    {
+     "title": "Progressing Bevacizumab-Induced Diffusion Restriction Is Associated with Coagulative Necrosis Surrounded by Viable Tumor and Decreased Overall Survival in Patients with Recurrent Glioblastoma",
+     "source": "AJNR",
+     "date": "2016-12",
+     "url": "https://doi.org/10.3174/ajnr.A4898"
+    },
+    {
+     "title": "RANO 2.0: Update to the Response Assessment in Neuro-Oncology Criteria for High- and Low-Grade Gliomas in Adults",
+     "source": "Journal of Clinical Oncology",
+     "date": "2023-09-29",
+     "url": "https://escholarship.org/content/qt1zv2z6bg/qt1zv2z6bg.pdf"
+    },
+    {
+     "title": "Consensus recommendations for a standardized Brain Tumor Imaging Protocol in clinical trials",
+     "source": "Neuro-Oncology",
+     "date": "2015-09",
+     "url": "https://escholarship.org/content/qt2dw3q7jq/qt2dw3q7jq.pdf?t=o6nn1a"
+    },
+    {
+     "title": "High-Grade Glioma Treatment Response Monitoring Biomarkers: A Position Statement on the Evidence Supporting the Use of Advanced MRI Techniques in the Clinic, Part 1: Perfusion and Diffusion Techniques",
+     "source": "Frontiers in Oncology",
+     "date": "2022-03-03",
+     "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2022.810263/full"
+    }
+   ]
+  },
+  {
+   "beat": "AI",
+   "title": "California's clinical-AI laws are in force today. What do they require of a radiology practice and of imaging-AI vendors?",
+   "status": "State law in force, no guidance or enforcement yet",
+   "summary": "AB 1979 and SB 503 cover any AI whose output aids diagnosis, timing of care or treatment, and neither exempts FDA-cleared devices, so on their plain words triage, detection and measurement software is included, although no regulator has said so. AB 1979 asks practices to keep the clinician able to overrule the software and forbids AI from doing a licensed function alone; SB 503 puts bias documentation on vendors and bias monitoring on practices. The duties are framed as reasonable steps and reasonable efforts, and SB 503 names no enforcer.",
+   "sections": [
+    {
+     "heading": "What the two texts say",
+     "text": "AB 1979 (Bonta; Chapter 854 of 2026) adds section 22758.5 to the Business and Professions Code. A health facility, clinic, physician's office or group practice \"shall take reasonable steps to ensure that a licensed health care provider, acting within their scope of practice, retains the ability to exercise independent professional judgment\" when care is informed by a clinical decision support system. It may not deploy AI to \"independently perform any clinical function that is required by law to be performed by a person with a professional license\", or to direct unlicensed staff in one. A separate part treats a business offering a consumer health chatbot as a provider under the state medical confidentiality act.\n\nSB 503 (Weber Pierson; Chapter 857) adds section 22758. Developers and deployers must make reasonable efforts to identify systems with a known or reasonably foreseeable risk of biased impact on people with protected characteristics. Developers must mitigate it and give deployers summaries of training data and its demographic representativeness, of how performance and bias were evaluated, and of intended use and monitoring. Deployers must \"regularly monitor\" identified systems. Both bills were signed on 30 September 2026."
+    },
+    {
+     "heading": "Is imaging AI covered?",
+     "text": "Both laws define a clinical decision support system as an AI system \"that produces a prediction, classification, recommendation, evaluation, or analysis that aids clinical decisionmaking related to timing of care, diagnosis, or treatment.\" Neither mentions imaging or radiology, and neither exempts software cleared by the FDA. A triage flag, a detection mark, an automated volume or a drafted impression is a classification or analysis that aids diagnosis, so each fits the words. That is a reading, not an official position: none of the law-firm alerts opened for this piece discusses imaging, and the Medical Board has issued no guidance.\n\nThe legislative record supports the reading. AdvaMed opposed both bills because the definition could capture FDA-regulated devices, imaging among them, and argued that FDA review already covers validation and bias; no exemption was added. The California Radiological Society opposed AB 1979 to the end, citing the long use of pattern analysis to assist image interpretation, and supported SB 503. AB 1979 exempts only documentation and communication tools that involve no professional judgment, which would not obviously shelter a tool that proposes findings."
+    },
+    {
+     "heading": "How the bills were narrowed, and why summaries disagree",
+     "text": "Several summaries in circulation describe a stricter AB 1979 than the one enacted. Senate amendments of 20 August 2026 removed a rule that no clinical decision be based solely on system output, and removed enforcement through the Unfair Competition Law and the Department of Public Health. What remains is a duty to keep the clinician able to exercise judgment. The words \"unprofessional conduct\" are not in the section; it says a physician's violation is subject to the jurisdiction of the Medical Board or the Osteopathic Medical Board, and a board may seek an injunction where a violation amounts to unlicensed practice. Law firms characterise that as unprofessional-conduct exposure. There is no fine and no private right of action in the section.\n\nSB 503 lost a third-party audit requirement and a three-year bias testing requirement before passage. The enacted section names no enforcing agency and no penalty, and adds that compliance is not a defence to a discrimination claim. The Medical Board took a neutral position on AB 1979 and noted that the Medical Practice Act does not prohibit a physician from using tools such as AI."
+    },
+    {
+     "heading": "The line behind it",
+     "text": "California has been building this in steps. SB 1120 (2024) regulated algorithms in health-plan utilization review. AB 3030 (in force since January 2025) required a disclaimer on generative-AI patient communications not reviewed by a licensed provider; AB 1979 borrows its definition of AI and its list of covered entities. AB 489 (2025) barred AI from using terms that imply a health care licence. On the day the two new bills were signed, the Governor vetoed a bill protecting clinicians who override AI.\n\nThe federal backdrop is moving the other way on transparency. A federal health IT rule released in October 2026 removes the model-card requirement that an earlier rule had placed on decision support in certified health records, according to a Holland and Knight summary, so SB 503 imposes on developers at state level a duty that is receding federally. A December 2025 executive order set up a Justice Department task force on state AI laws but does not itself preempt them, and no challenge to either California law was found. Colorado's revised act, also effective today, excludes FDA-regulated devices."
+    },
+    {
+     "heading": "What a practice and a vendor would actually do",
+     "text": "For a practice the text requires three things. Keep the radiologist able to overrule AI output, which a signed interpretation already does, though reasonable steps is undefined. Do not let software perform a licensed function alone or direct unlicensed staff in one, which would matter for any autonomous normal-study workflow. And, as a deployer under SB 503, make reasonable efforts to identify tools with foreseeable bias risk, monitor them regularly and take proportionate mitigation steps. Neither law requires telling patients that AI was used. Law firms additionally recommend an inventory of tools, a written review-and-override policy, contract terms securing the vendor documentation, and a named owner for bias monitoring; those are advice, not statute.\n\nFor vendors, SB 503's documentation duty applies whatever the FDA status, on request or at first sale and again on material updates; following recognised industry standards is an accepted route. A practice that builds or substantially modifies a tool becomes a developer only if it produces it for commercial or public use, and in-house tools get relief from the paperwork when equivalent information is at hand."
+    },
+    {
+     "heading": "What to watch",
+     "text": "First, whether anyone enforces: the Medical Board has published nothing on AB 1979, and SB 503 has no named enforcer, so its practical force may come through discrimination claims under existing law. Second, whether a clean-up bill adds the FDA-device exemption that AdvaMed sought and Colorado adopted. Third, federal preemption: the Justice Department has already intervened against Colorado's earlier act, and Congress has discussed but not passed a preemption statute. Fourth, malpractice: a defence attorney quoted by the Bay Area News Group expects more suits alleging over-reliance on AI, and the same report noted that sponsors gave no example of a current hospital use the law would ban.\n\nFor imaging AI research the consequence is concrete. Subgroup performance by age, sex, race and scanner, which many radiology AI papers still omit, is now the substance of a document a California customer can demand from a vendor, and of a monitoring duty the customer carries. Nothing here is legal advice."
+    }
+   ],
+   "sources": [
+    {
+     "title": "AB 1979, Chapter 854, Statutes of 2026: chaptered text",
+     "source": "California Legislative Information",
+     "date": "2026-09-30",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1979"
+    },
+    {
+     "title": "SB 503, Chapter 857, Statutes of 2026: chaptered text",
+     "source": "California Legislative Information",
+     "date": "2026-09-30",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB503"
+    },
+    {
+     "title": "AB 1979 bill analyses (Assembly concurrence, Senate floor, Senate Health)",
+     "source": "California Legislative Information",
+     "date": "2026-08-27",
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260AB1979"
+    },
+    {
+     "title": "SB 503 bill analyses (Senate and Assembly floor)",
+     "source": "California Legislative Information",
+     "date": "2026-08-21",
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB503"
+    },
+    {
+     "title": "California's nation-leading AI framework just got stronger",
+     "source": "Office of the Governor of California",
+     "date": "2026-09-30",
+     "url": "https://www.gov.ca.gov/2026/09/30/californias-nation-leading-ai-framework-just-got-stronger/"
+    },
+    {
+     "title": "Legislative analysis of AB 1979, agenda item 7F",
+     "source": "Medical Board of California",
+     "date": "2026-08-20",
+     "url": "https://www.mbc.ca.gov/About/Meetings/Material/31627/brd-AgendaItem7F-20260820.pdf"
+    },
+    {
+     "title": "Newsom Approves 3 Health Care AI Bills, Vetoes 2",
+     "source": "California Health Care Foundation",
+     "date": "2026-10-08",
+     "url": "https://chcf.org/blog/2026/10/08/newsom-approves-3-health-care-ai-bills-vetoes-2"
+    },
+    {
+     "title": "Keeping Humans in the Loop: California Sets New Ground Rules for AI in Healthcare",
+     "source": "Holland and Knight",
+     "date": "2026-10-15",
+     "url": "https://www.hklaw.com/en/insights/publications/2026/10/keeping-humans-in-the-loop-california-sets-new-ground-rules"
+    },
+    {
+     "title": "New California Laws Regulate AI Use in Health Care",
+     "source": "Reed Smith",
+     "date": "2026-10-08",
+     "url": "https://www.reedsmith.com/our-insights/blogs/health-industry-washington-watch/102o4v9/new-california-laws-regulate-ai-use-in-health-care/"
+    },
+    {
+     "title": "Countdown to January 1, 2027: California's AB 1979",
+     "source": "Epstein Becker Green",
+     "date": "2026-12-16",
+     "url": "https://www.ebglaw.com/health-law-advisor/countdown-to-january-1-2027-californias-ab-1979-reemphasizes-the-line-between-clinical-ai-and-the-clinician"
+    },
+    {
+     "title": "California bans AI from making medical decisions on its own",
+     "source": "Bay Area News Group via Governing",
+     "date": "2026-10-13",
+     "url": "https://www.governing.com/artificial-intelligence/california-bans-ai-from-making-medical-decisions-on-its-own"
+    },
+    {
+     "title": "Update: Colorado's three-front AI healthcare landscape has shifted",
+     "source": "Snell and Wilmer",
+     "date": "2026-06-08",
+     "url": "https://www.swlaw.com/publication/update-colorados-three-front-ai-healthcare-landscape-has-shifted-what-changed-and-what-it-means/"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "neuro-onc",
+   "title": "Neuro-oncology imaging AI",
+   "items": [
+    {
+     "title": "Mapping fluid-suppressed diffusivity in brain tumors",
+     "source": "AJNR",
+     "date": "2026-12-31",
+     "url": "https://doi.org/10.3174/ajnr.A9545",
+     "type": "journal",
+     "brief": "A Lund University group evaluated a diffusion method that maps mean diffusivity in tissue with the free-water signal suppressed, using high b-value spherical b-tensor encoding at 3T, in simulations and in 60 patients (55 adult-type diffuse gliomas, 5 metastases). The comparator was the conventional ADC map and the clinical anchor was IDH status. The tissue map showed areas of low diffusivity that ADC obscured; regions where it was much lower than ADC were more frequent in IDH-wildtype glioblastoma than in IDH-mutant tumours, and it was significantly associated with IDH status. The abstract gives no effect sizes, AUCs, confidence intervals or acquisition parameters.",
+     "context": "Free water in CSF or vasogenic oedema diffuses at about 3 square micrometres per millisecond, so its signal has almost vanished by b of about 1,500 s/mm2; a diffusivity estimated between two high b-values (1,500 and 2,500 in the group's earlier cortical paper) therefore reflects mainly the tissue compartment. High b-values normally bring kurtosis bias, and spherical encoding, which weights all directions within one shot, removes the part of that bias that comes from anisotropy. In the group's 2025 method paper in five volunteers this cut the maximum simulated error in cortical mean diffusivity from 0.51 to 0.01 and the in vivo spread from 0.17 to 0.06 square micrometres per millisecond, and Brabec and colleagues (2022, 25 gliomas) showed that spherical encoding at b=2,000 raised lesion-to-white-matter signal ratio from a median of 1.4 to 1.9. The new paper takes the idea from cortex and qualitative conspicuity to a quantitative tumour map; today's deep dive covers the problem it addresses.",
+     "refs": [
+      {
+       "title": "Diffusion MRI in the cortex of the brain: Reducing partial volume effects from CSF and white matter in the mean diffusivity using high b-values and spherical b-tensor encoding",
+       "source": "Magnetic Resonance in Medicine",
+       "date": "2025-06-04",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202729/"
+      },
+      {
+       "title": "Separating Glioma Hyperintensities From White Matter by Diffusion-Weighted Imaging With Spherical Tensor Encoding",
+       "source": "Frontiers in Neuroscience",
+       "date": "2022-04-21",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/35527815/"
+      }
+     ],
+     "take": "The physics is sound and the problem is real: oedema raising ADC over cellular tumour is an everyday reading difficulty. But with no diagnostic numbers in the abstract, the IDH association cannot be weighed against plain ADC, FLAIR-prepared DWI or free-water elimination, and IDH status largely tracks grade and necrosis. The sequence is a research prototype from a single centre, and the long echo time such waveforms need was not verifiable because the publisher blocked the full text.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Beyond average Dice: published missing-sequence segmentation methods do not reduce dependence on contrast-enhanced T1",
+     "source": "Research Square",
+     "date": "2026-12-22",
+     "url": "https://www.researchsquare.com/article/rs-12203678/v1",
+     "type": "preprint",
+     "brief": "A two-author preprint re-analyses published Dice tables from brain tumour segmentation papers that claim robustness to missing MRI sequences: 112 complete profiles from 45 of 66 reports, plus 54 paired baseline-versus-modified comparisons from 19 reports, nearly all on BraTS 2018, 2020 and 2023. No models were trained. Removing contrast-enhanced T1 cost 15.6 to 34.4 Dice points for enhancing tumour in every one of 38 main profiles. Of 25 comparisons in which a new method improved enhancing-tumour Dice on all 15 input combinations, 10 (40%) showed a larger penalty for withholding contrast, though every increase above one point traced to baseline tables reused across papers. None of 42 fusion-operator ablations documented fully matched conditions.",
+     "context": "Missing-modality networks such as RFNet and mmFormer keep a separate encoder for each sequence and fuse features so that the model runs on any subset of T1, post-contrast T1, T2 and FLAIR; they are ranked by Dice averaged over all 15 subsets. The review separates two quantities that average hides: the loss when one sequence is removed from a complete exam, and whether a new method shrinks that loss. It finds that gains are usually as large or larger with contrast present, so a higher average does not mean less reliance on gadolinium. That fits the physiology, since enhancement reflects blood-brain barrier breakdown that T2 and FLAIR do not encode, and it is partly built in, because the BraTS enhancing label is drawn from the post-contrast image.",
+     "refs": [
+      {
+       "title": "mmFormer: Multimodal Medical Transformer for Incomplete Multimodal Learning of Brain Tumor Segmentation",
+       "source": "arXiv",
+       "date": "2022-06-06",
+       "url": "https://arxiv.org/abs/2206.02425"
+      },
+      {
+       "title": "Identifying the Best Machine Learning Algorithms for Brain Tumor Segmentation, Progression Assessment, and Overall Survival Prediction in the BRATS Challenge",
+       "source": "arXiv",
+       "date": "2018-11-05",
+       "url": "https://arxiv.org/abs/1811.02629"
+      }
+     ],
+     "take": "A useful corrective when reading contrast-free or missing-sequence claims, and its reporting checklist is worth adopting. It is an unreviewed, non-systematic analysis of rounded aggregate tables with no patient-level variance, on missingness simulated by dropping sequences from complete exams, and one author co-wrote an included paper; the effects are fractions of a Dice point, so treat it as a caution, not an effect estimate.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "A Raman array with deep learning for intraoperative IDH1 genotyping and 2-hydroxyglutarate mapping in glioma",
+     "source": "Cell Reports Methods",
+     "date": "2026-12-24",
+     "url": "https://doi.org/10.1016/j.crmeth.2026.101702",
+     "type": "journal",
+     "brief": "A group at Fudan University and Huashan Hospital describes a nanostructured surface-enhanced Raman array, read by a deep-learning model, that maps D-2-hydroxyglutarate on intact resected tumour surfaces in about 30 seconds. In 37 patients with glioma it classified IDH1 mutation with a pooled AUC of 0.9965 counted per measurement; the abstract gives no confidence interval, no per-patient accuracy and no reference assay. The maps were registered pixel by pixel to whole-slide histology, where local enrichment of the metabolite correlated with nuclear measures of architectural disorder. The senior author has a patent pending.",
+     "context": "Mutant IDH1 converts alpha-ketoglutarate to D-2-hydroxyglutarate, which accumulates in tumour and is the same metabolite that edited MR spectroscopy looks for at 2.25 ppm. Surface-enhanced Raman scattering amplifies a molecule's weak vibrational signal at a nanostructured metal surface, giving a fast optical readout without a mass spectrometer. The benchmark is intraoperative mass spectrometry of the 2-hydroxyglutarate to glutamate ratio, which Hua and colleagues (PNAS 2024) reported as 100% sensitive and specific on tumour-core biopsies in cohorts of 31 and 74 patients. The same Fudan group's 2025 Raman work inferred IDH1 status indirectly from a redox probe in about 7 minutes (AUC 0.985, 31 patients); the new device measures the metabolite directly, faster, and with a spatial map.",
+     "refs": [
+      {
+       "title": "Artificial Intelligent-Enhanced Metabolite Profiling for Intraoperative IDH1 Genotyping in Glioma Using an Orthogonally Responsive SERS Probe",
+       "source": "Advanced Science",
+       "date": "2025-04-02",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12245123/"
+      },
+      {
+       "title": "Rapid detection of IDH mutations in gliomas by intraoperative mass spectrometry",
+       "source": "PNAS",
+       "date": "2024-06-04",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/38805277/"
+      }
+     ],
+     "take": "A per-measurement AUC from 37 patients is almost certainly optimistic, because repeated spectra from one patient are not independent and the abstract does not say the split was by patient or that there was external validation. For a neuroradiologist the interest is as a tissue-level counterpart to 2HG spectroscopy and a possible spatial ground truth for it; non-canonical IDH mutations, low-cellularity margins and any effect on resection are unaddressed in what could be read.",
+     "confidence": "abstract only"
+    }
+   ]
+  },
+  {
+   "id": "clinical",
+   "title": "Clinical neuroradiology",
+   "items": [
+    {
+     "title": "Vessel wall MRI versus DSA for surveillance of intracranial in-stent restenosis and ischemic recurrence",
+     "source": "Radiology",
+     "date": "2026-12-31",
+     "url": "https://doi.org/10.1148/radiol.260749",
+     "type": "journal",
+     "brief": "A retrospective analysis of a prospectively kept database covered 121 patients stented for symptomatic intracranial atherosclerotic disease (2021 to 2025) who had follow-up vessel wall MRI and DSA, with DSA as the reference for restenosis. DSA showed in-stent restenosis in 42 (34.7%), and 31 (25.6%) had recurrent ischemic events over a median 6.8 months. MRI agreed with DSA on diameter stenosis (ICC 0.93, 95% CI 0.90 to 0.95) with a negative predictive value of 97.3% (90.6 to 99.3%), and discriminated recurrent events as well as DSA (AUC 0.92 vs 0.89, P=.314). Among patients with restenosis, wall enhancement was more frequent in those with events (15/18 vs 6/16, P=.012), and it was the only marker that persisted in a 20-patient long-term subgroup.",
+     "context": "Vessel wall MRI is a black-blood 3D fast spin-echo acquisition: flowing blood loses signal, and the train of refocusing pulses recovers the susceptibility dephasing that erases the lumen inside a metal stent on gradient-echo time-of-flight angiography, so the stented lumen and its wall stay visible. Kim and colleagues (AJNR 2018, 47 patients after stent-assisted coiling, 3T, 0.49 mm in-plane) found full concordance with DSA for parent-artery patency against 28% for time-of-flight MRA, but with only four stenoses. A meta-analysis by Peng (AJNR 2020, 51 studies, 5,043 patients) put restenosis after stenting for atherosclerotic stenosis at 14.8% (95% CI 11.9 to 17.9%), and Tian (JNIS 2022, 64 patients) showed that baseline plaque enhancement predicted later restenosis (OR 3.57). The new study extends the technique from aneurysm stents and pre-procedural prediction to surveillance after stenting for atherosclerosis.",
+     "refs": [
+      {
+       "title": "Usefulness of Vessel Wall MR Imaging for Follow-Up after Stent-Assisted Coil Embolization of Intracranial Aneurysms",
+       "source": "AJNR",
+       "date": "2018-09-27",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7655352/"
+      },
+      {
+       "title": "Incidence and Risk Factors of In-Stent Restenosis for Symptomatic Intracranial Atherosclerotic Stenosis: A Systematic Review and Meta-Analysis",
+       "source": "AJNR",
+       "date": "2020-07-30",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7658901/"
+      },
+      {
+       "title": "Baseline vessel wall magnetic resonance imaging characteristics associated with in-stent restenosis for intracranial atherosclerotic stenosis",
+       "source": "Journal of NeuroInterventional Surgery",
+       "date": "2022-03-01",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9985703/"
+      }
+     ],
+     "take": "A restenosis rate more than twice the pooled figure suggests the cohort was enriched by who received both tests, probably the symptomatic, which flatters performance and weakens the surveillance claim. The enhancement finding rests on 34 patients whose subgroup denominators do not match in the abstract, and enhancement inside a stent may be healing or neointima, not active plaque. Field strength, sequence, stent types and the restenosis threshold are not in the abstract, which is all that could be read.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Thrombectomy versus best medical management in childhood posterior circulation stroke",
+     "source": "Radiology",
+     "date": "2026-12-30",
+     "url": "https://doi.org/10.1148/radiol.253647",
+     "type": "journal",
+     "brief": "A secondary analysis of the prospective international Save ChildS Pro registry compared thrombectomy (35) with best medical therapy alone (15) in 50 children with imaging-confirmed basilar, vertebral, posterior cerebral or proximal superior cerebellar artery occlusion (median age 8 years). The thrombectomy group was sicker at baseline: higher pediatric NIHSS, lower posterior circulation ASPECTS and more basilar occlusion. Recanalization of eTICI 2b or better was achieved in 31 of 34 (91.2%), with dissection in 2 of 35 and vasospasm in 1. Unadjusted 90-day mRS did not differ (P=.67); after adjustment for baseline severity thrombectomy was associated with mRS of 2 or less (P=.02), but the abstract gives no odds ratios or confidence intervals.",
+     "context": "Posterior circulation occlusion threatens the brainstem through its perforators, and because a randomized trial in children is considered impractical, registries carry the evidence. The retrospective Save ChildS study (Sporns, JAMA Neurology 2020, 73 children) included only 10 posterior circulation cases and reported no outcomes for them separately. The parent Save ChildS Pro registry (Lancet Child and Adolescent Health 2024, 208 children) found better 90-day mRS with thrombectomy than medical treatment (median 1 vs 2, P=0.020), and a 2020 literature review by Macdonald-Laurs reported good outcome in 82% of 34 thrombectomy-treated children with basilar occlusion against 42% of 111 natural-history cases. The new paper carries the registry's overall signal into the posterior circulation, with recanalization and complication rates that match the earlier series.",
+     "refs": [
+      {
+       "title": "Feasibility, Safety, and Outcome of Endovascular Recanalization in Childhood Stroke: The Save ChildS Study",
+       "source": "JAMA Neurology",
+       "date": "2020-01-01",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802048/"
+      },
+      {
+       "title": "Endovascular thrombectomy for childhood stroke (Save ChildS Pro): an international, multicentre, prospective registry study",
+       "source": "Lancet Child and Adolescent Health",
+       "date": "2024-10-11",
+       "url": "https://doi.org/10.1016/s2352-4642(24)00233-5"
+      },
+      {
+       "title": "Endovascular clot retrieval for acute ischaemic stroke due to basilar artery occlusion in childhood",
+       "source": "Developmental Medicine and Child Neurology",
+       "date": "2020-01-03",
+       "url": "https://doi.org/10.1111/dmcn.14449"
+      }
+     ],
+     "take": "The benefit appears only after adjustment, with 15 controls, confounding by indication and penalised models fitted on few events, so the adjusted estimates are fragile and the abstract withholds the numbers needed to judge them. The firmer contribution is safety and technical success: a 91% recanalization rate with few complications in children.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "Repeat diffusion-weighted MRI after an initially negative examination: how often a lesion appears, and when",
+     "source": "European Journal of Radiology",
+     "date": "2026-12-25",
+     "url": "https://doi.org/10.1016/j.ejrad.2026.113445",
+     "type": "journal",
+     "brief": "A single-centre retrospective study screened 18,477 brain DWI examinations (June 2021 to March 2026) and analysed 401 initially negative episodes that had a repeat DWI within 72 hours. A lesion appeared on the repeat in 65 (16.2%), in the posterior circulation in 33 of the 61 with an assignable territory. Each additional hour from onset to the first scan lowered the odds of later detection (OR 0.943, 95% CI 0.901 to 0.987), though discrimination was weak (AUC 0.581), and none of 31 episodes first imaged beyond 24 hours converted (upper 95% bound 11.2%). A first scan on the site's 3T system was associated with higher odds of a lesion on repeat (adjusted OR 2.56, 1.19 to 5.50), which the authors could not separate from protocol differences.",
+     "context": "DWI shows ischemia through restricted water diffusion from cytotoxic oedema, and it can be falsely negative when the infarct is very small, when imaging comes before energy failure is complete, or in the brainstem, where susceptibility distortion and tiny perforator infarcts lower conspicuity. The meta-analysis by Edlow (Neurology 2017, 12 studies, 3,236 patients) put DWI-negative acute ischemic stroke at 6.8% (95% CI 4.9 to 9.3), five times more likely in the posterior circulation (OR 5.1). A 2026 single-centre series in Frontiers in Neurology found delayed detection in 17 of 151 (11.3%) initially negative patients. The new study confirms the time dependence and the posterior excess in a larger sample; the 3T association is new and runs against the expectation that higher field should reduce initial misses.",
+     "refs": [
+      {
+       "title": "Diagnosis of DWI-negative acute ischemic stroke: A meta-analysis",
+       "source": "Neurology",
+       "date": "2017-06-14",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5513816/"
+      },
+      {
+       "title": "The clinical utility of follow-up MRI in suspected acute ischemic stroke: who benefits most?",
+       "source": "Frontiers in Neurology",
+       "date": "2026",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13841466/"
+      }
+     ],
+     "take": "The 16.2% is a yield among patients rescanned because suspicion stayed high, not a false-negative rate for DWI, and it counts episodes, not patients. The practical points are that a negative scan within hours of onset in a suspected posterior circulation stroke does not close the question, and that a negative scan beyond 24 hours nearly does; the 3T finding is most likely confounding by protocol, era and case mix.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "MRI-induced setting changes in the Certas Plus programmable shunt valve",
+     "source": "AJNR",
+     "date": "2026-12-28",
+     "url": "https://doi.org/10.3174/ajnr.A9790",
+     "type": "journal",
+     "brief": "A single-institution retrospective review followed 53 consecutive patients with Codman Certas Plus programmable valves through 155 MRI examinations, with the setting verified before and on the same day after each scan. Six examinations (3.9%) in six patients (11.3%) produced an unintended change, about 2.4 events per 100 shunt-years. Field strength, indication and urgency were not associated with events. The abstract gives no confidence intervals, direction of change or clinical consequences.",
+     "context": "A programmable valve sets its opening pressure with a magnetic rotor that an external magnet turns; in the scanner the static field exerts torque on that rotor, and designs sold as MRI-resistant, Certas Plus among them, add a mechanical lock that must be overcome before the rotor can move. For this valve the earlier data conflict: a randomized study (Holmgren, 2025) saw no change in 156 examinations in 45 patients, while a prospective paediatric series (O'Neill, 2026) saw 14 of 115 (12.2%). A 2026 systematic review of 11 studies across valve types found 24.4% of valves needing reprogramming and no significant difference between 1.5T and 3T. The new 3.9% sits between the two Certas Plus estimates and contradicts the finding of none.",
+     "refs": [
+      {
+       "title": "The effect of magnetic interference by magnetic resonance imaging on programmable shunt valves in patients with normal pressure hydrocephalus: a systematic review",
+       "source": "Fluids and Barriers of the CNS",
+       "date": "2026-08-14",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13476912/"
+      },
+      {
+       "title": "Programmable shunt valve stability after MRI: a 2-year institutional experience across valve types and field strengths",
+       "source": "Child's Nervous System",
+       "date": "2026-08-07",
+       "url": "https://doi.org/10.1007/s00381-026-07409-3"
+      },
+      {
+       "title": "A Randomized Double-Blinded Clinical Study of Early Volumetric Changes After Shunt Surgery and MRI-Resistance of the Codman Certas Plus Shunt Valve",
+       "source": "World Neurosurgery",
+       "date": "2025-08-29",
+       "url": "https://doi.org/10.1016/j.wneu.2025.124424"
+      }
+     ],
+     "take": "With six events the null results for field strength and indication say nothing, and the per-scan rate ignores repeat scans within a patient. The message is practical: a locking valve is not immune, so the post-MRI setting check cannot be dropped. Whether a change came from the scan or from error in reading the setting cannot be judged from the abstract.",
+     "confidence": "abstract only"
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Imaging methodology",
+   "items": [
+    {
+     "title": "A frequency-split reconstruction lifts pooled lesion detectability in simulated wide-cone head CT while local detectability falls",
+     "source": "arXiv (eess.IV)",
+     "date": "2026-12-25",
+     "url": "https://arxiv.org/abs/2612.42375",
+     "type": "preprint",
+     "brief": "A pure simulation study, with no patients and no human readers, modelled 320-row helical head CT (half-cone angle 9.17 degrees, pitch 1, 120 kVp, no scatter) in two analytical head phantoms and scored a 6 mm, +10 HU sphere at six posterior fossa sites and eight tube start angles, 5,888 noisy scans in all. From identical projections it compared weighted filtered backprojection with a hybrid that takes frequencies below 0.10 cycles/mm from an exact reconstruction. For a non-prewhitening observer referenced to a fixed brain HU value, pooled AUC rose from 0.701 to 0.995 (difference 0.293, 95% CI 0.291 to 0.296). Lesion contrast did not change (8.72 vs 8.77 HU), and detectability at a matched site and angle fell, d-prime 5.90 to 4.69 (ratio 0.794, 95% CI 0.779 to 0.811).",
+     "context": "Task-based image quality scores each image with a template and summarises how well lesion-present and lesion-absent scores separate, as AUC or d-prime. A template referenced to a fixed HU value carries any local background offset into its score, so pooling across sites mixes cone-beam shading with lesion signal: here the lesion-free background error ranged over 50.1 HU with filtered backprojection and 5.6 HU with the hybrid, and swapping in the hybrid's background offsets alone gave filtered backprojection a pooled AUC of 0.999. Shechter and colleagues, who introduced frequency splitting in 2004, reported artifact removal with signal-to-noise ratio hardly degraded; this paper finds noise power below 0.10 cycles/mm 1.87 times higher although pixel SD rose only 1.3%. Rolland and Barrett showed in 1992 that the non-prewhitening model predicts a collapse in non-uniform backgrounds that human observers do not show, which is why the pooled gain cannot be read as a reader benefit.",
+     "refs": [
+      {
+       "title": "The frequency split method for helical cone-beam reconstruction",
+       "source": "Medical Physics",
+       "date": "2004-08",
+       "url": "https://doi.org/10.1118/1.1773622"
+      },
+      {
+       "title": "Effect of random background inhomogeneity on observer detection performance",
+       "source": "Journal of the Optical Society of America A",
+       "date": "1992-05",
+       "url": "https://doi.org/10.1364/JOSAA.9.000649"
+      }
+     ],
+     "take": "The value is methodological: a clean demonstration that a pooled figure of merit can improve entirely through background offsets while local detectability worsens, and that pixel SD and contrast-to-noise ratio miss it. The size of the effect belongs to a stress-test geometry that matches no clinical head mode, a scatter-free simulation, one synthetic skull and an offset-sensitive observer; the gain vanished for observers that subtract local background and at a 1.85 degree cone angle.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Centiloid-based quantitative software and reader performance in amyloid PET: a multi-reader multi-case study",
+     "source": "Clinical Nuclear Medicine",
+     "date": "2026-12-21",
+     "url": "https://doi.org/10.1097/rlu.0000000000006840",
+     "type": "journal",
+     "brief": "In a reader-blinded crossover study, four readers from neurology and nuclear medicine read 190 amyloid PET scans (87 positive, 103 negative; florbetaben, florbetapir and flutemetamol) without and then with a quantitative report, at least four weeks apart. The report gave global Centiloid, regional SUVR and SUVR surface maps, with no cutoff and no automated call. Against a dual-expert consensus read, sensitivity rose from 87.1% to 94.3% (P=0.003) and specificity from 75.7% to 88.1% (P<0.001); agreement (Gwet AC2) rose from 0.464 to 0.847, while the AUC change from 0.88 to 0.95 was not significant (P=0.054). The abstract gives no confidence intervals and does not name the software.",
+     "context": "The Centiloid scale linearly rescales each tracer's and pipeline's cortical uptake ratio onto one axis, anchored at 0 for young amyloid-negative controls and 100 for typical Alzheimer's disease, so that a number means the same thing across tracers. Jovalekic and colleagues (2023; florbetaben, 15 pipelines, histopathology in 91 cases) found Centiloid methods 96.1% sensitive and 97.4% specific, against 94.5% and 75.0% for newly trained visual readers, a specificity almost identical to the unassisted 75.7% here. The AMYPAD study (Collij, 2025) showed that disclosing Centiloid and regional z-scores raised five-reader kappa from 0.65 to 0.74 in 101 difficult cases. The new study extends those results from agreement to accuracy in a washout crossover design.",
+     "refs": [
+      {
+       "title": "Validation of quantitative assessment of florbetaben PET scans as an adjunct to visual assessment across 15 software methods",
+       "source": "European Journal of Nuclear Medicine and Molecular Imaging",
+       "date": "2023-06-10",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10542295"
+      },
+      {
+       "title": "Quantification Supports Amyloid PET Visual Assessment of Challenging Cases: Results from the AMYPAD Diagnostic and Patient Management Study",
+       "source": "Journal of Nuclear Medicine",
+       "date": "2025-01-03",
+       "url": "https://doi.org/10.2967/jnumed.124.268119"
+      }
+     ],
+     "take": "The reference standard is expert visual consensus, not histopathology, so the gain is convergence of less expert readers toward expert reading, not proven accuracy. Four readers, a non-significant AUC change and a bundled report cannot show which component helps, and any vendor affiliation of the authors could not be checked from the abstract.",
+     "confidence": "abstract only"
+    },
+    {
+     "title": "High-resolution mean apparent propagator MRI at 900 micrometres on the NexGen 7T",
+     "source": "bioRxiv",
+     "date": "2026-12-30",
+     "url": "https://doi.org/10.64898/2026.12.18.775242",
+     "type": "preprint",
+     "brief": "A feasibility preprint from NIH, UCSF and Berkeley scanned five healthy adults on the NexGen 7T (head-only gradient, 200 mT/m and 900 T/m/s, 64-channel receive) with single-shot spin-echo EPI at 900 micrometre isotropic resolution: 279 diffusion volumes over ten shells to b=3000 s/mm2, TE 52 ms, in 25 min 35 s, fitted with a fourth-order propagator model. There was no ground truth; comparators were the same data summed to 1.8 mm, a T1-weighted segmentation and FreeSurfer parcels. Segmentation from the return-to-axis probability agreed only partly with T1-weighted segmentation (Dice 0.61 CSF, 0.69 grey matter, 0.78 white matter). A deep-cortical band of high return-to-plane probability (6.53 deep vs 6.14 superficial, in units of 100 per mm) appeared in all five, with borders that visually followed some parcel boundaries. All analyses were descriptive.",
+     "context": "Mean apparent propagator MRI expands the multi-shell signal in Gauss-Hermite basis functions aligned with the local diffusion tensor, which gives the displacement probability distribution analytically. Its scalars are the probabilities that water returns to its origin, to an axis or to a plane (restriction in three, two and one dimensions), plus non-Gaussianity and propagator anisotropy. The group's 2016 clinical feasibility paper used 3T, 3 mm voxels, b up to 6000 s/mm2, order 6 and 72 minutes, and found bias negligible only above an SNR of 75. The new protocol shrinks voxel volume about 37-fold by relying on 7T and strong gradients, at the price of half the maximum b-value and a lower-order fit, and unlike the group's ex vivo work it has no histological reference.",
+     "refs": [
+      {
+       "title": "Clinical feasibility of using mean apparent propagator (MAP) MRI to characterize brain tissue microstructure",
+       "source": "NeuroImage",
+       "date": "2015-11-14",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4755846"
+      }
+     ],
+     "take": "A credible hardware-enabled demonstration with candid caveats, but every anatomical claim is visual and unrated, and the one quantitative agreement figure is modest. Gradient nonlinearity was not corrected, so the b-value varies across the head and biases the tabulated values regionally; with denoising, partial Fourier and a 29.7 ms readout, the true resolution is probably coarser than 900 micrometres and was not measured.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "Contrastive learning for robust MR fingerprinting reconstruction",
+     "source": "Magnetic Resonance in Medicine",
+     "date": "2026-12-30",
+     "url": "https://doi.org/10.1002/mrm.70688",
+     "type": "journal",
+     "brief": "This methods paper trains two one-dimensional residual networks, one on measured complex fingerprinting signals and one on Bloch-simulated signal evolutions, with a contrastive loss that pulls matched pairs together in a shared embedding. Tissue parameters are then assigned by similarity in that learned space instead of by inner product in the signal domain. Evaluation used numerical knee phantoms and prospective in vivo knee data. The abstract reports that the method substantially outperforms dictionary matching and voxel-wise deep learning and approaches methods that use spatial priors or implicit neural representations, but gives no numbers, subject counts, field strength or acceleration factor.",
+     "context": "MR fingerprinting (Ma, 2013) varies flip angle and timing pseudo-randomly so that each tissue produces a distinctive signal evolution, which is matched to a simulated dictionary to give T1 and T2 together. Under heavy undersampling, aliasing corrupts each voxel's signal and inner-product matching degrades. DRONE (Cohen, 2018) replaced matching with a network trained on simulated signals and reported errors under 10% above 25 dB SNR; the new method keeps the dictionary but learns a matching metric that is robust to aliasing. In the authors' 2025 ISMRM precursor (3D FISP, acceleration 15, one test phantom) T1 and T2 errors were 8.40% and 11.98%, against 16.43% and 21.92% for dictionary matching, but low-rank dictionary matching did better on T2 (7.58%).",
+     "refs": [
+      {
+       "title": "Contrastive Learning for Accelerated MR Fingerprinting",
+       "source": "Proceedings of the ISMRM",
+       "date": "2025-05",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12346756"
+      },
+      {
+       "title": "Magnetic resonance fingerprinting",
+       "source": "Nature",
+       "date": "2013-03",
+       "url": "https://doi.org/10.1038/nature11971"
+      },
+      {
+       "title": "MR fingerprinting Deep RecOnstruction NEtwork (DRONE)",
+       "source": "Magnetic Resonance in Medicine",
+       "date": "2018-04-06",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/29624736/"
+      }
+     ],
+     "take": "A sensible idea that stays voxel-wise and needs no anatomy-specific training data, but the abstract itself concedes it only approaches spatial-prior methods, and whether it now beats low-rank matching on T2 cannot be checked without the full text. The evidence is knee only; nothing is shown in brain.",
+     "confidence": "abstract only"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "General AI",
+   "items": [
+    {
+     "title": "Grok 5 launches in beta as a looped transformer; independent scores put it just behind the leaders",
+     "source": "SpaceXSI; Artificial Analysis",
+     "date": "2026-12-31",
+     "url": "https://spacexsi.com/news/grok-5",
+     "type": "industry",
+     "brief": "SpaceXSI released Grok 5 in beta on 31 December and describes it as a 1.8-trillion-parameter looped transformer trained on 100 trillion tokens on 220,000 GPUs in 11 days; all of that is company-reported and unverified. Artificial Analysis independently scores it 60 on its Intelligence Index, 25 points above Grok 4.7, with 68% on Terminal-Bench 4.1 (Grok 4.7: 25%) and a 6% hallucination rate on its Omniscience test. The vendor's own table places it behind Claude Opus 5.6 on HLE-Diamond (60.2% vs 75.9%) and Terminal-Bench 4.1. No model card has been published; access is by application, with the API priced at 2 dollars per million input tokens and 6 dollars output.",
+     "context": "A looped transformer applies the same block of layers several times before emitting each token, so depth of computation is decoupled from the number of distinct parameters. The idea dates to the Universal Transformer (2018), which added adaptive halting per position, and the Ouro looped language models (2025) reported 1.4 to 2.6 billion parameter looped models matching conventional models of up to 12 billion. For such a model the parameter count does not say how much computation each token costs, and the extra reasoning happens in internal states, not in readable text. The issue of 28 December covered the claim that Grok 4.8 would be looped; this is the first frontier release to ship the design.",
+     "refs": [
+      {
+       "title": "Universal Transformers",
+       "source": "arXiv",
+       "date": "2018-07-10",
+       "url": "https://arxiv.org/abs/1807.03819"
+      },
+      {
+       "title": "Scaling Latent Reasoning via Looped Language Models",
+       "source": "arXiv",
+       "date": "2025-10-29",
+       "url": "https://arxiv.org/abs/2510.25741"
+      },
+      {
+       "title": "Grok 5 independent evaluation",
+       "source": "Artificial Analysis",
+       "date": "2026-12-31",
+       "url": "https://artificialanalysis.ai/articles/grok-5"
+      }
+     ],
+     "take": "The only solid numbers are the independent ones: a large jump over Grok 4.7 at a low cost per task, but not the lead. The architecture and training claims cannot be checked until a paper or model card appears (loop count, which layers are shared and whether halting is adaptive are all undisclosed), and shipping a latent-recurrence model with no statement on whether its reasoning can be monitored is the real gap.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "California's AB 1979 and SB 503 on clinical AI take effect; neither exempts FDA-cleared imaging software",
+     "source": "California Legislative Information",
+     "date": "2027-01-01",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1979",
+     "type": "society",
+     "brief": "Two California laws signed on 30 September 2026 are in force from today. AB 1979 (Chapter 854) requires a health facility, clinic, physician's office or group practice to take reasonable steps so that a licensed provider retains the ability to exercise independent professional judgment when care is informed by a clinical decision support system, and bars deploying AI to perform independently a clinical function that law reserves to a licensee. SB 503 (Chapter 857) requires developers and deployers to make reasonable efforts to identify systems with a foreseeable risk of biased impact, obliges developers to give deployers documentation on training data and evaluation, and obliges deployers to monitor. Both define the covered system as AI whose output aids decisions on timing of care, diagnosis or treatment, and neither names imaging or exempts FDA-regulated devices.",
+     "context": "The effective date comes from law-firm and foundation summaries; neither text has an operative-date clause, so the default of 1 January applies. Colorado's replacement AI act, effective the same day, excludes FDA-regulated medical devices, which is the carve-out the device trade group AdvaMed sought in California and did not get. Today's AI deep dive sets out what the texts say and what is inference.",
+     "refs": [
+      {
+       "title": "SB 503, Chapter 857, Statutes of 2026: chaptered text",
+       "source": "California Legislative Information",
+       "date": "2026-09-30",
+       "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB503"
+      },
+      {
+       "title": "Countdown to January 1, 2027: California's AB 1979",
+       "source": "Epstein Becker Green",
+       "date": "2026-12-16",
+       "url": "https://www.ebglaw.com/health-law-advisor/countdown-to-january-1-2027-californias-ab-1979-reemphasizes-the-line-between-clinical-ai-and-the-clinician"
+      }
+     ],
+     "take": "For a radiologist who signs every report, AB 1979 restates existing practice; the new work is SB 503's bias identification and monitoring duty on the practice, which names no enforcing agency and no penalty. That imaging AI is covered is a reading of the definitions supported by AdvaMed's objection in the legislative record, not a statement by any regulator. This is reporting, not legal advice.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "First specific critique of a Claude Conjecture: the mass arithmetic fits, the biochemistry is doubted",
+     "source": "Wang, Tang and Hou (Harvard, Stanford); The Decoder",
+     "date": "2026-12-31",
+     "url": "https://rethinking-conjecture-163.github.io/",
+     "type": "preprint",
+     "brief": "Three researchers at Harvard and Stanford published a point-by-point critique of entry 163 in Anthropic's catalogue of model-generated biology hypotheses; The Decoder reported it on 31 December. The conjecture holds that the 386-residue E. coli enzyme YgiC alone builds a chain of alternating spermidine and dicarboxylic acid units on the tail of the protein YgiB. The critics accept the evidence as real, including a mass shift of 1,099.78 Da in 243.158 Da steps, but argue that one active site would have to recognise two different building blocks and control chain length, which no cited precedent enzyme does, and that YgiB is an outer-membrane lipoprotein while YgiC is cytoplasmic. They ran no experiments, and no response from Anthropic was found.",
+     "context": "Earlier issues reported that no specific error in the catalogue had been published. The catalogue entries are untested leads, so this is an argument about the plausibility of one hypothesis, not the refutation of a claimed discovery. The critics also note that the model listed the compartment problem among its own limitations and then did not weigh it.",
+     "refs": [],
+     "take": "A careful literature argument, not a falsification; the critics' simpler alternative is equally untested. The general lesson carries to imaging AI: an exact numerical fit can sit alongside a weak mechanism, and a model that names a limitation has not thereby accounted for it. The critique page is undated and The Decoder article was readable only in part.",
+     "confidence": "full text read"
+    },
+    {
+     "title": "SecondLook: can a chest radiograph report generator check its own findings against the image?",
+     "source": "arXiv (cs.AI)",
+     "date": "2026-12-31",
+     "url": "https://arxiv.org/abs/2612.50182",
+     "type": "preprint",
+     "brief": "SecondLook examines each affirmed finding in a generated chest radiograph report after generation and deletes those it judges unsupported, combining three signals by logistic regression fitted on about 1,000 calibration reports: the model's track record for that finding type, yes/no re-questions asked with the image alone, and token entropy. With MedGemma-4B on IU-Xray (992 test reports) the unsupported-finding rate fell from 51.9% to 43.4% with recall essentially unchanged (33.8% to 33.2%); on CheXpert Plus (1,000 studies) it fell only from 77.2% to 75.7%. Deleting findings at random in proportion to each type's error rate reached 44.0% on IU-Xray and was statistically tied on CheXpert Plus. Support is judged by RadGraph matching against the reference report, with no radiologist review.",
+     "context": "Grounding methods such as visual contrastive decoding compare the model's token probabilities given the real image and a distorted one, and down-weight tokens that do not depend on the image. The paper's diagnostic finding is that this contrast is near chance at the finding word itself (AUROC 0.53) and appears at qualifiers such as 'mild' (0.66 to 0.70), which explains why such decoders do not suppress invented findings. The useful device is a blank-image filter: any re-question that the model answers 'yes' on an empty image is discarded, and for LLaVA-Med every phrasing failed it. To run it: pip install from the repository, a Hugging Face token with the gated MedGemma licence accepted, and one GPU (the paper reports 0.45 s of overhead per report on an A100); IU-Xray downloads automatically, CheXpert Plus needs the Stanford data-use agreement.",
+     "refs": [],
+     "take": "An unusually honest paper: its own controls show that a per-type prior delivers most of the effect, and more than 40% of findings remain unsupported after correction, so these generators are far from usable. For this reader the transferable parts are the blank-image filter and the calibration recipe, which could be tried on any report generator with about 500 labelled reports; the code covers chest radiographs only, the extractor handles 19 finding types, and the repository has no licence file, so reuse rights are not granted and the authors should be asked. The repository was last pushed on 6 November 2026.",
+     "confidence": "full text read",
+     "code": {
+      "url": "https://github.com/coding-pumpkin/SecondLook",
+      "note": "No licence file; no new weights (wraps existing models, MedGemma gated on Hugging Face); PyTorch and Transformers; expects chest radiographs with reference reports (IU-Xray public, CheXpert Plus under data-use agreement); single GPU."
+     }
+    },
+    {
+     "title": "SlicerDSpace: a full diffusion MRI workflow in 3D Slicer that needs no T1-weighted image",
+     "source": "arXiv (eess.IV)",
+     "date": "2026-12-19",
+     "url": "https://arxiv.org/abs/2612.32230",
+     "type": "preprint",
+     "brief": "SlicerDSpace, from the University of Electronic Science and Technology of China, is a 3D Slicer extension that runs preprocessing, microstructure maps, tractography, bundle identification and connectomes from diffusion data alone. Anatomical priors come from the group's earlier networks applied to diffusion-derived maps in native diffusion space: tissue classes, 101 Desikan-Killiany and subcortical regions, and white and pial surfaces. This is a software paper: validation is numerical equivalence of reimplementations and runtime on 16 Human Connectome Project subjects (GPU tractography 2,015.6 s on a 16-core CPU vs about 330 s on an RTX 4090; priors in about 1.2 minutes on GPU), not new accuracy testing. The authors state that the models were trained on healthy brains and may fail with tumours, stroke, resections, severe atrophy and in children.",
+     "context": "Parcellation for tract or connectome analysis is normally computed on a T1-weighted image and registered to the diffusion data, which imports echo-planar distortion error and needs a second sequence. These networks instead learned, from data in which both exist, to predict FreeSurfer-style labels directly from diffusion parameter maps, so labels sit on the diffusion grid with no cross-modal registration. To run it: install 3D Slicer 5.10, add the extension, and let it download about 1 GB of weights from the GitHub release (no data-use agreement); input is a diffusion series as DICOM, NIfTI or NRRD with b-values and b-vectors and at least one b=0 volume. It needs 16 to 32 GB of RAM; a GPU with 8 GB is optional, and it falls back to CPU or Apple Silicon. A 61 MB example dataset gives the shortest first test, and a command line handles batches.",
+     "refs": [],
+     "take": "The most immediately usable release today: brain MRI, a graphical interface, inference out of the box on a workstation or a Mac, permissive code licence and an active repository (742 commits, last push 23 December). The healthy-brain training is the caveat that matters: parcels and surfaces near a tumour, infarct or cavity should be assumed unreliable until checked case by case, the paper shows no accuracy against T1-based FreeSurfer, and it does not state the minimum shells or directions, so clinical single-shell data is untested territory. There is no training code, so the models cannot be adapted to pathology.",
+     "confidence": "full text read",
+     "code": {
+      "url": "https://github.com/NeuroDMRI/SlicerDSpace",
+      "note": "BSD-3-Clause code (weights and atlases under separate terms, research use); weights released, about 1 GB from the GitHub release, no data-use agreement; PyTorch inside 3D Slicer 5.10; expects brain diffusion MRI (DICOM, NIfTI or NRRD with b-values and b-vectors); 16-32 GB RAM, GPU optional (8 GB or more)."
+     }
+    },
+    {
+     "title": "Deflate3D: rewriting a trained 3D segmentation network's kernels so it runs on thick-slice MRI without retraining",
+     "source": "GitHub (ScomicsLab)",
+     "date": "2026-12-23",
+     "url": "https://github.com/ScomicsLab/Deflate3D",
+     "type": "preprint",
+     "brief": "Deflate3D is a training-free, closed-form change to the weights of a frozen 3D convolutional segmentation network so that it runs on the native thick-slice grid instead of a volume resampled to isotropic. There is no public manuscript (the README says it is under review at Medical Image Analysis), so every number is the authors' own. With official nnU-Net checkpoints at 8 mm slices the README reports heart Dice of 0.131 on the native grid, 0.921 after full trilinear resampling and 0.889 with Deflate3D, which runs 3.4 times faster with 48% less memory; for hippocampus at 3 mm the figures are 0.139, 0.856 and 0.806. On a BraTS 2021 residual U-Net at 8 mm it reports 0.736 against 0.703 for resampling.",
+     "context": "A 3x3x3 kernel trained on roughly 1 mm voxels encodes through-plane structure at that spacing; on 5 to 8 mm slices it spans several times the distance and the network's through-plane strides over-compress an already coarse axis, which is why accuracy collapses on the native grid. The usual answers are to resample to isotropic, which costs compute and feeds the network interpolated data, or to train for any resolution, as SynthSeg does with synthetic images. Deflate3D instead splits each kernel along depth into symmetric and antisymmetric parts, rescales the antisymmetric part with a model of how features decorrelate with slice distance, and collapses the through-plane strides. To run it: a conda environment and pip install, then one command on a 3D NIfTI file; it downloads the nnU-Net heart and hippocampus checkpoints from Hugging Face without a data-use agreement and runs on a modest GPU or on CPU.",
+     "refs": [
+      {
+       "title": "SynthSeg: Segmentation of brain MRI scans of any contrast and resolution without retraining",
+       "source": "arXiv; Medical Image Analysis 2023",
+       "date": "2021-07-20",
+       "url": "https://arxiv.org/abs/2107.09559"
+      }
+     ],
+     "take": "Relevant because most routine brain MRI is thick-slice 2D, but by the authors' own table it loses to plain resampling on both nnU-Net tasks, so today's case is speed and memory, not accuracy. The thick-slice data appear to be simulated from thin-slice public sets, and the README concedes it underperforms resampling when there are inter-slice gaps, which is the clinical situation. Only the hippocampus model is a ready brain test on a thick T1; tumour or lesion models mean wrapping your own network through the Python API. Apache-2.0, but a two-commit repository with no paper: treat as unverified.",
+     "confidence": "full text read",
+     "code": {
+      "url": "https://github.com/ScomicsLab/Deflate3D",
+      "note": "Apache-2.0; no weights of its own, auto-downloads official nnU-Net heart and hippocampus checkpoints from Hugging Face; PyTorch 2.x; expects 3D NIfTI thick-slice MRI and a 3x3x3-convolution segmentation network; modest single GPU or CPU (not stated by authors)."
+     }
+    }
+   ]
+  }
+ ]
+}
